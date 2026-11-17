@@ -1,0 +1,30 @@
+{
+  "demoMode": true,
+  "domain": "nabil-store.vercel.app",
+  "defaults": {
+    "identity": {
+      "name": "Nabil Store",
+      "shortName": "Nabil",
+      "tagline": "Smartphones & gadgets",
+      "logoLight": null,
+      "logoDark": null
+    },
+    "theme": {
+      "accent": "#111827",
+      "dark": "#111827",
+      "highlight": "#F4B32E"
+    },
+    "contact": {
+      "phone": "",
+      "whatsapp": "",
+      "email": "",
+      "address": "",
+      "mapsUrl": "",
+      "mapsQuery": ""
+    },
+    "seo": {
+      "title": "Nabil Store — Smartphones & gadgets",
+      "description": "Nabil Store : prix en dirhams, paiement à la livraison partout au Maroc."
+    }
+  }
+}

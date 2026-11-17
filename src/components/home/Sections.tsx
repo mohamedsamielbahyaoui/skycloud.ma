@@ -1,0 +1,327 @@
+import fs from "node:fs";
+import path from "node:path";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, ChevronRight, Clock, MapPin, Phone, Star } from "lucide-react";
+import { categoryStats, toCard, type Category, type Product } from "@/lib/catalog";
+import type { Store } from "@/lib/store";
+import { telLink, whatsappUrl } from "@/lib/format";
+import { t } from "@/lib/i18n";
+import { ConfigIcon, WhatsAppIcon } from "../Icon";
+import { AutoScroller } from "./AutoScroller";
+import { ProductCard } from "../shop/ProductCard";
+import { StoreMap } from "../shop/StoreMap";
+import { Rail } from "./Rail";
+
+export function SectionTitle({ title, href, linkLabel }: { title: string; href?: string; linkLabel?: string }) {
+  return (
+    <div className="flex min-w-0 flex-1 items-baseline justify-between gap-4">
+      <h2 className="text-[22px] font-bold leading-tight tracking-[-0.015em] md:text-[30px]">{title}</h2>
+      {href && (
+        <Link href={href} className="group flex shrink-0 items-center gap-0.5 text-[14px] font-semibold text-accent-ink">
+          <span className="link-underline pb-0.5">{linkLabel ?? t("Tout voir")}</span> <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
+        </Link>
+      )}
+    </div>
+  );
+}
+
+/** Deux encarts photo à côté de la bannière : nouveautés et contact. */
+export function SideTiles({ store }: { store: Store }) {
+  const tiles = [
+    { href: "/boutique?tri=nouveautes", image: store.home.scenes?.nouveautes || "/brand/scenes/nouveautes.webp", title: t("Nouveautés"), text: t("Les derniers produits arrivés en magasin."), cta: t("Découvrir") },
+    { href: "/contact", image: store.home.scenes?.contact || "/brand/scenes/contact.webp", title: t("Contactez-nous"), text: store.contact.phone ? `${t("Un conseil avant d'acheter ?")} \u2066${store.contact.phone}\u2069` : t("Un conseil avant d'acheter ?"), cta: t("Nous écrire") },
+  ];
+  return (
+    <div className="grid grid-cols-2 gap-2.5 max-lg:mt-2.5 max-md:px-4 md:gap-4 md:max-lg:mt-4 lg:grid-cols-1">
+      {tiles.map((x) => (
+        <Link key={x.href} href={x.href} className="group relative isolate flex min-h-[230px] flex-col justify-end overflow-hidden rounded-card bg-dark p-4 text-white md:min-h-[190px] md:p-6">
+          <Image src={x.image} alt="" fill sizes="(min-width:1024px) 340px, 50vw" className="-z-20 object-cover object-[68%_30%] transition-transform duration-700 ease-out group-hover:scale-105" />
+          <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+          <h2 className="text-[17px] font-bold leading-tight md:text-[22px]">{x.title}</h2>
+          <p className="mt-1 line-clamp-2 text-[12.5px] text-white/85 md:text-[14px]">{x.text}</p>
+          <span className="mt-2.5 flex items-center gap-1 text-[13px] font-semibold md:text-[14px]">
+            {x.cta} <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+export function CategoryGrid({ categories, products }: { categories: Category[]; products: Product[] }) {
+  const cats = categories
+    .map((c) => ({ ...c, ...categoryStats(products, c.slug), image: c.image ?? products.find((p) => p.category === c.slug)?.images[0] ?? null }))
+    .filter((c) => c.count > 0);
+  if (!cats.length) return null;
+  return (
+    <section className="container-x mt-12 md:mt-16">
+      <div className="mb-5 flex md:mb-7">
+        <SectionTitle title={t("Catégories")} href="/boutique" linkLabel={t("Tout le catalogue")} />
+      </div>
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+        {cats.map((c, i) => (
+          <li key={c.slug}>
+            <Link
+              href={`/categorie/${c.slug}`}
+              className="group relative flex aspect-[1/1.05] flex-col overflow-hidden rounded-[28px] p-4 transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-pop md:rounded-[32px] md:p-6"
+              style={{ backgroundColor: `color-mix(in srgb, var(--accent) ${[7, 11, 5, 9][i % 4]}%, white)` }}
+            >
+              <span className="relative z-10">
+                <span className="block text-[15.5px] font-bold leading-tight md:text-[20px]">{t(c.name)}</span>
+                <span className="mt-0.5 block text-[12px] text-ink/75 md:text-[13.5px]">{c.count > 1 ? t("{n} produits", { n: c.count }) : t("1 produit")}</span>
+              </span>
+              <span className="relative mt-auto block h-[62%] w-full">
+                {c.image && <Image src={c.image} alt="" fill sizes="(min-width:768px) 280px, 46vw" className="object-contain object-bottom mix-blend-multiply transition-transform duration-500 ease-out group-hover:-rotate-3 group-hover:scale-110" />}
+              </span>
+              <span className="absolute bottom-3 end-3 z-10 grid size-9 place-items-center rounded-full bg-white text-ink shadow-soft transition duration-300 group-hover:bg-accent group-hover:text-on-accent md:bottom-5 md:end-5 md:size-10">
+                <ArrowUpRight className="size-[18px] rtl:-scale-x-100" />
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Rail de produits réutilisable (nouveautés, promotions, petits prix…). */
+export function ProductRail({ title, href, products }: { title: string; href?: string; products: Product[] }) {
+  if (products.length < 3) return null;
+  return (
+    <section className="container-x mt-12 md:mt-16">
+      <Rail header={<SectionTitle title={title} href={href} />}>
+        {products.map((p) => (
+          <li key={p.slug} className="w-[46%] shrink-0 sm:w-[31%] md:w-[23.4%] lg:w-[18.7%]">
+            <ProductCard product={toCard(p)} />
+          </li>
+        ))}
+      </Rail>
+    </section>
+  );
+}
+
+/** Logo officiel d'une marque s'il est présent dans public/brands, sinon son nom. */
+const BRAND_LOGOS = (() => {
+  try {
+    return new Map(fs.readdirSync(path.join(process.cwd(), "public", "brands")).map((f) => [f.replace(/\.\w+$/, ""), `/brands/${f}`]));
+  } catch {
+    return new Map<string, string>();
+  }
+})();
+
+export function BrandGrid({ brands }: { brands: { slug: string; name: string; logo?: string | null }[] }) {
+  if (brands.length < 4) return null;
+  return (
+    <section className="container-x mt-12 md:mt-16" aria-label={t("Nos marques")}>
+      <div className="mb-5 flex md:mb-7">
+        <SectionTitle title={t("Nos marques")} />
+      </div>
+      {/* Défilé continu (liste doublée pour boucler) : on peut aussi le faire défiler à la main, il reprend ensuite tout seul. */}
+      <AutoScroller className="-my-3 cursor-grab py-6 [mask-image:linear-gradient(90deg,transparent,#000_7%,#000_93%,transparent)]">
+          {[0, 1].map((copy) => (
+            <ul key={copy} aria-hidden={copy === 1 || undefined} className="flex shrink-0 items-center">
+              {brands.map((b) => {
+                const logo = b.logo || BRAND_LOGOS.get(b.slug);
+                return (
+                  <li key={b.slug} className="px-2 md:px-3">
+                    <Link
+                      href={`/boutique?marque=${b.slug}`}
+                      title={b.name}
+                      tabIndex={copy === 1 ? -1 : undefined}
+                      className="group grid h-[76px] w-[150px] place-items-center rounded-[22px] px-5 transition duration-300 ease-out hover:-translate-y-1.5 hover:scale-105 hover:bg-white hover:shadow-pop focus-visible:bg-white focus-visible:shadow-pop md:h-[96px] md:w-[190px]"
+                    >
+                      {logo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={logo} alt={b.name} loading="lazy" className="max-h-9 max-w-full object-contain transition duration-300 group-hover:scale-105 md:max-h-11" />
+                      ) : (
+                        <span className="text-center text-[15px] font-extrabold uppercase tracking-[0.06em] text-ink transition duration-300 group-hover:text-accent md:text-[18px]">{b.name}</span>
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          ))}
+      </AutoScroller>
+    </section>
+  );
+}
+
+const GoogleG = ({ className = "" }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden>
+    <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.400 3.600v3h3.900c2.300-2.100 3.500-5.200 3.500-8.700z" />
+    <path fill="#34A853" d="M12 24c3.200 0 6-1.100 8-2.900l-3.900-3c-1.100.7-2.500 1.200-4.100 1.200-3.100 0-5.800-2.100-6.700-5H1.300v3.100A12 12 0 0 0 12 24z" />
+    <path fill="#FBBC05" d="M5.300 14.300a7.200 7.200 0 0 1 0-4.600V6.600H1.300a12 12 0 0 0 0 10.800l4-3.100z" />
+    <path fill="#EA4335" d="M12 4.800c1.800 0 3.300.6 4.600 1.800l3.400-3.400A12 12 0 0 0 1.300 6.600l4 3.100c.9-2.900 3.600-4.900 6.700-4.900z" />
+  </svg>
+);
+const Stars = ({ value, className = "" }: { value: number; className?: string }) => (
+  <span className={`flex gap-0.5 text-[#F5A300] ${className}`} role="img" aria-label={`${value}/5`}>
+    {[1, 2, 3, 4, 5].map((n) => (
+      <Star key={n} className={`size-[1em] ${n <= Math.round(value) ? "fill-current" : "fill-none opacity-40"}`} strokeWidth={1.5} />
+    ))}
+  </span>
+);
+
+/** Avis Google : note générale et avis recopiés de la fiche du magasin (réglés dans la configuration). */
+export function Reviews({ store }: { store: Store }) {
+  const r = store.home.reviews;
+  if (!r || !r.count) return null;
+  return (
+    <section className="container-x mt-12 md:mt-16">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 md:mb-7">
+        <div>
+          <h2 className="text-[22px] font-bold leading-tight tracking-[-0.015em] md:text-[30px]">{t("Les clients parlent de {name}", { name: store.identity.name })}</h2>
+          <p className="mt-1 text-[14px] text-muted">{t("Avis publiés sur Google.")}</p>
+        </div>
+        {r.url && (
+          <a href={r.url} target="_blank" rel="noopener" className="btn btn-outline">
+            <GoogleG className="size-5" /> {t("Tous les avis Google")} <ArrowUpRight className="size-4 rtl:-scale-x-100" />
+          </a>
+        )}
+      </div>
+      <div className="grid gap-4 md:grid-cols-[220px_1fr] md:gap-6">
+        <div className="flex flex-col items-center justify-center rounded-card bg-surface px-5 py-7 text-center">
+          <p className="text-[15px] font-bold">{t("Votre confiance")}</p>
+          <p className="tabular mt-2 text-[44px] font-bold leading-none text-success">
+            {r.rating.toFixed(1).replace(".", ",")}
+            <span className="text-[17px] font-medium text-muted">/5</span>
+          </p>
+          <Stars value={r.rating} className="mt-2.5 text-[22px]" />
+          <p className="mt-2.5 text-[13.5px] text-ink/75">{r.count > 1 ? t("{n} avis Google", { n: r.count }) : t("1 avis Google")}</p>
+          <GoogleG className="mt-3 size-7" />
+        </div>
+        <ul className="rail flex gap-4 overflow-x-auto pb-2">
+          {r.items.map((it) => (
+            <li key={it.author + it.text} className="flex w-[86%] shrink-0 flex-col rounded-card bg-surface p-5 sm:w-[360px] md:p-6">
+              <div className="flex items-center gap-3">
+                <span className="grid size-10 place-items-center rounded-full bg-white text-[13px] font-bold text-accent-ink">
+                  {it.author
+                    .split(/\s+/)
+                    .slice(0, 2)
+                    .map((w) => w[0])
+                    .join("")
+                    .toUpperCase()}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[15px] font-semibold">{it.author}</span>
+                  {it.date && <span className="block text-[12.5px] text-muted">{t(it.date)}</span>}
+                </span>
+                <GoogleG className="size-6 shrink-0" />
+              </div>
+              <p className="mt-3.5 flex items-center gap-2 text-[13px] font-medium text-muted">
+                <Stars value={it.rating} className="text-[17px]" /> {it.rating}/5
+              </p>
+              <p className="mt-2.5 text-[15px] leading-relaxed" dir="auto">
+                {it.text}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function Reassurance({ items }: { items: Store["reassurance"] }) {
+  if (!items.length) return null;
+  return (
+    <section className="container-x mt-12 md:mt-16">
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-6 lg:grid-cols-4">
+        {items.map((r) => (
+          <li key={r.title} className="flex flex-col items-center gap-2.5 text-center md:flex-row md:gap-3.5 md:text-start">
+            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-accent-soft text-accent md:size-14">
+              <ConfigIcon name={r.icon} className="size-6" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-[13.5px] font-bold leading-tight md:text-[15px]">{t(r.title)}</span>
+              <span className="mt-0.5 block text-[12.5px] text-muted md:text-[13.5px]">{t(r.text)}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Bloc « Une équipe près de chez vous » : texte à gauche, photo du magasin à droite. Masqué sans photo. */
+export function StoreTeaser({ store }: { store: Store }) {
+  const photo = store.home.scenes?.store;
+  if (!photo) return null;
+  const { identity, contact } = store;
+  return (
+    <section className="container-x mt-12 md:mt-16">
+      <div className="grid overflow-hidden rounded-card bg-surface lg:grid-cols-[1.15fr_1fr]">
+        <div className="flex flex-col justify-center p-6 md:p-12">
+          <p className="text-[13px] font-semibold uppercase tracking-wide text-muted">
+            {identity.name}
+            {contact.address && ` · ${contact.address.split(",").pop()!.trim()}`}
+          </p>
+          <h2 className="mt-3 text-[26px] font-bold leading-[1.1] tracking-[-0.02em] md:text-[40px]">{t("Une équipe près de chez vous")}</h2>
+          <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-ink/75 md:text-[17px]">{t("Retrouvez-nous au magasin pour vos questions sur nos produits et services.")}</p>
+          <Link href="/contact" className="btn btn-outline mt-6 w-fit text-accent-ink">
+            {t("Nous contacter")} <ArrowRight className="size-[18px] rtl:rotate-180" />
+          </Link>
+        </div>
+        <div className="relative min-h-[240px] lg:min-h-[420px]">
+          <Image src={photo} alt={identity.name} fill sizes="(min-width:1024px) 600px, 100vw" className="object-cover" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function StoreSection({ store }: { store: Store }) {
+  const { contact, identity } = store;
+  return (
+    <section className="container-x mt-12 md:mt-16">
+      <div className="mb-5 flex md:mb-7">
+        <SectionTitle title={t("Notre magasin")} href="/contact" linkLabel={t("Contact")} />
+      </div>
+      <div className="grid gap-4 lg:grid-cols-[400px_1fr] lg:gap-6">
+        <div className="rounded-card bg-surface p-6 md:p-8">
+          <h3 className="text-[19px] font-bold">{identity.name}</h3>
+          {contact.address && (
+            <p className="mt-3 flex items-start gap-2.5 text-[14.5px] text-ink/80">
+              <MapPin className="mt-0.5 size-[18px] shrink-0 text-accent" /> {contact.address}
+            </p>
+          )}
+          {contact.hours.length > 0 && (
+            <div className="mt-4 flex items-start gap-2.5">
+              <Clock className="mt-0.5 size-[18px] shrink-0 text-accent" />
+              <dl className="grid flex-1 grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 text-[14.5px]">
+                {contact.hours.map((h) => (
+                  <div key={h.days} className="contents">
+                    <dt className="text-ink/80">{t(h.days)}</dt>
+                    <dd className="tabular text-end font-semibold">{t(h.time)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+          <div className="mt-6 grid gap-2.5">
+            {contact.whatsapp && (
+              <a href={whatsappUrl(contact.whatsapp, "Bonjour, j'ai une question.")} target="_blank" rel="noopener" className="btn bg-[#0D7A3E] text-white hover:bg-[#0A6534]">
+                <WhatsAppIcon className="size-5" /> {t("Écrire sur WhatsApp")}
+              </a>
+            )}
+            {contact.phone && (
+              <a href={telLink(contact.phone)} className="btn bg-white text-ink hover:bg-white/70">
+                <Phone className="size-[18px]" /> <span dir="ltr">{contact.phone}</span>
+              </a>
+            )}
+            {contact.mapsUrl && (
+              <a href={contact.mapsUrl} target="_blank" rel="noopener" className="btn btn-dark">
+                <MapPin className="size-[18px]" /> {t("Itinéraire")}
+              </a>
+            )}
+          </div>
+        </div>
+        <div className="relative min-h-[300px] overflow-hidden rounded-card bg-surface lg:min-h-[400px]">
+          {contact.mapsQuery ? <StoreMap query={contact.mapsQuery} name={identity.name} className="absolute inset-0 h-full" /> : <div className="grid h-full place-items-center p-8 text-center text-sm text-muted">{contact.address}</div>}
+        </div>
+      </div>
+    </section>
+  );
+}
