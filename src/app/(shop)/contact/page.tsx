@@ -43,7 +43,7 @@ export default async function ContactPage() {
         )}
       </div>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
+      <div className={`mt-4 grid gap-4 ${contact.hours.length > 0 ? "md:grid-cols-2" : ""}`}>
         <div className="rounded-card bg-white shadow-soft p-6">
           <h2 className="flex items-center gap-2 text-lg font-bold">
             <MapPin className="size-5 text-accent" /> {t("Adresse")}
@@ -55,6 +55,7 @@ export default async function ContactPage() {
             </a>
           )}
         </div>
+        {contact.hours.length > 0 && (
         <div className="rounded-card bg-white shadow-soft p-6">
           <h2 className="flex items-center gap-2 text-lg font-bold">
             <Clock className="size-5 text-accent" /> {t("Horaires")}
@@ -68,6 +69,7 @@ export default async function ContactPage() {
             ))}
           </ul>
         </div>
+        )}
       </div>
       {contact.mapsQuery && (
         <div className="mt-4 overflow-hidden rounded-card bg-white shadow-soft">
