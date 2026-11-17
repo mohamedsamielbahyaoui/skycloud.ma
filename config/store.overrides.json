@@ -18,9 +18,9 @@
       "phone": "06 22 07 74 48",
       "whatsapp": "212622077448",
       "email": "",
-      "address": "",
-      "mapsUrl": "",
-      "mapsQuery": "",
+      "address": "Galerie Commerciale Al-Maârid, Sala Al Jadida",
+      "mapsUrl": "https://maps.app.goo.gl/mKoafBtMC3PyqhN56",
+      "mapsQuery": "33.9997787,-6.7455237",
       "hours": []
     },
     "seo": {
@@ -32,9 +32,16 @@
       "storePickup": false,
       "shippingZones": [
         {
+          "id": "local",
+          "name": "Rabat, Témara et Sala Al Jadida",
+          "fee": 30,
+          "freeAbove": null,
+          "delay": ""
+        },
+        {
           "id": "maroc",
-          "name": "Partout au Maroc",
-          "fee": 40,
+          "name": "Autres villes du Maroc",
+          "fee": 50,
           "freeAbove": null,
           "delay": ""
         }

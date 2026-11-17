@@ -72,7 +72,7 @@ const errors = [];
   check(true, "téléphone invalide refusé");
   await page.fill("#phone", "06 12 34 56 78");
   await page.check('input[name="cgv"]');
-  check(await page.locator("text=998").first().isVisible(), "total avec livraison : 958 + 40 = 998 DH");
+  check(await page.locator("text=988").first().isVisible(), "total avec livraison : 958 + 30 = 988 DH");
   await shot(page, "m-commande", true);
   await page.click('button:has-text("Confirmer ma commande")');
   await page.waitForURL("**/commande/confirmation/**", { timeout: 30000 });
