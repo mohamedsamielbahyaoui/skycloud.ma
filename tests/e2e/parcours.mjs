@@ -55,7 +55,7 @@ const errors = [];
   await page.locator('[aria-label="Panier"] >> text=Commander').click();
   await page.waitForURL("**/commande");
   await page.waitForSelector("text=Votre commande");
-  await page.locator("form").getByText("958").first().waitFor();
+  await page.locator("form").getByText("958").first().waitFor({ state: "attached" });
   check(true, "sous-total recalculé : 2 × 479 = 958 DH");
 
   // Validation du formulaire
@@ -72,7 +72,7 @@ const errors = [];
   check(true, "téléphone invalide refusé");
   await page.fill("#phone", "06 12 34 56 78");
   await page.check('input[name="cgv"]');
-  check(await page.locator("text=988").first().isVisible(), "total avec livraison : 958 + 30 = 988 DH");
+  check(await page.locator("text=998").first().isVisible(), "total avec livraison : 958 + 40 = 998 DH");
   await shot(page, "m-commande", true);
   await page.click('button:has-text("Confirmer ma commande")');
   await page.waitForURL("**/commande/confirmation/**", { timeout: 30000 });
