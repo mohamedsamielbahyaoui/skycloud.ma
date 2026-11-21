@@ -1,0 +1,49 @@
+{
+  "name": "nabil-store",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "db:setup": "tsx scripts/db-setup.ts",
+    "admin:create": "tsx scripts/create-admin.ts",
+    "catalog:import": "node scripts/import-catalog.mjs",
+    "store:create": "node scripts/create-store.mjs",
+    "zip": "node scripts/make-zip.mjs",
+    "vercel-build": "tsx scripts/db-setup.ts --if-configured && next build",
+    "test:e2e": "node tests/e2e/parcours.mjs",
+    "db:backup": "tsx scripts/db-backup.ts",
+    "db:restore": "tsx scripts/db-backup.ts restore"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.16",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/noto-sans-arabic": "^5.3.0",
+    "clsx": "^2.1.1",
+    "jose": "^6.2.17",
+    "lucide-react": "^1.73.0",
+    "next": "15.5.29",
+    "postgres": "^4.1.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "axe-core": "^4.14.0",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.29",
+    "simple-icons": "^16.38.0",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.0"
+  }
+}

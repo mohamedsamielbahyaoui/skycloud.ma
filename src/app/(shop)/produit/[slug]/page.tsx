@@ -1,0 +1,236 @@
+import { t } from "@/lib/i18n";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Banknote, PackageCheck, Truck, Store } from "lucide-react";
+import { discountPercent, effectivePrice, getCatalog, toCard } from "@/lib/catalog";
+import { getStore } from "@/lib/store";
+import { formatPrice } from "@/lib/format";
+import { Price } from "@/components/Price";
+import { Breadcrumb } from "@/components/shop/Listing";
+import { Gallery } from "@/components/shop/Gallery";
+import { BuyBox } from "@/components/shop/BuyBox";
+import { ProductCard } from "@/components/shop/ProductCard";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const p = (await getCatalog()).products.find((x) => x.slug === slug);
+  if (!p) return {};
+  const description = (p.shortDescription || p.description).slice(0, 160);
+  return {
+    title: p.name,
+    description,
+    alternates: { canonical: `/produit/${slug}` },
+    openGraph: { title: p.name, description, images: p.images[0] ? [{ url: p.images[0] }] : undefined },
+  };
+}
+
+export default async function ProductPage({ params }: Props) {
+  const { slug } = await params;
+  const [store, { products, categories }] = await Promise.all([getStore(), getCatalog()]);
+  const p = products.find((x) => x.slug === slug);
+  if (!p) notFound();
+
+  const cat = categories.find((c) => c.slug === p.category);
+  const price = effectivePrice(p);
+  const discount = discountPercent(p);
+  const out = p.stock <= 0;
+  const low = !out && p.stock <= 3;
+  const variants = p.variantGroup ? products.filter((x) => x.variantGroup === p.variantGroup) : [];
+  const related = products.filter((x) => x.category === p.category && x.slug !== p.slug && x.variantGroup !== (p.variantGroup ?? "—")).slice(0, 5);
+  const specs = Object.entries(p.attributes).filter(([, v]) => v);
+  const url = `https://${store.domain}/produit/${p.slug}`;
+  const zones = store.commerce.shippingZones;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: p.name,
+    sku: p.sku || undefined,
+    brand: p.brandName ? { "@type": "Brand", name: p.brandName } : undefined,
+    description: p.shortDescription || p.description,
+    image: p.images.map((i) => (i.startsWith("http") ? i : `https://${store.domain}${i}`)),
+    offers: {
+      "@type": "Offer",
+      url,
+      priceCurrency: "MAD",
+      price: price.toFixed(2),
+      availability: out ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+    },
+  };
+
+  return (
+    <div className="container-x pt-5 md:pt-7">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <Breadcrumb items={[{ label: "Catalogue", href: "/boutique" }, ...(cat ? [{ label: cat.name, href: `/categorie/${cat.slug}` }] : []), { label: p.name }]} />
+
+      <div className="grid gap-7 lg:grid-cols-[1.08fr_1fr] lg:gap-14">
+        <div className="lg:sticky lg:top-[150px] lg:self-start">
+          <Gallery
+            images={p.images}
+            name={p.name}
+            badge={discount > 0 ? <span className="rounded bg-danger px-2 py-1 text-sm font-bold text-white">-{discount} %</span> : undefined}
+          />
+        </div>
+
+        <div>
+          {p.brandName && (
+            <Link href={`/boutique?marque=${p.brand}`} className="text-[13px] font-semibold uppercase tracking-wide text-accent-ink hover:underline">
+              {p.brandName}
+            </Link>
+          )}
+          <h1 className="mt-2 text-[26px] font-bold leading-[1.12] tracking-[-0.01em] md:text-[36px]">{p.name}</h1>
+          <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-muted">
+            {p.sku && (
+              <span>
+                {t("Réf.")} <span className="tabular text-ink/80">{p.sku}</span>
+              </span>
+            )}
+            <span>
+              {t("État :")} <span className="text-ink/80">{t("neuf")}</span>
+            </span>
+          </p>
+          {p.shortDescription && <p className="mt-3 text-[15px] leading-relaxed text-muted md:text-base">{p.shortDescription}</p>}
+
+          <div className="mt-6 flex flex-wrap items-end gap-x-4 gap-y-1">
+            <Price value={price} size="xl" className={discount > 0 ? "text-danger" : ""} />
+            {discount > 0 && <span className="tabular pb-1.5 text-lg text-muted line-through">{formatPrice(p.price)}</span>}
+            <span className="pb-2 text-xs text-muted">TTC</span>
+          </div>
+          <p className={`mt-3 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[13px] font-semibold ${out ? "bg-surface text-muted" : low ? "bg-amber-50 text-amber-800" : "bg-emerald-50 text-success"}`}>
+            <span className={`size-2 rounded-full ${out ? "bg-muted" : low ? "bg-amber-500" : "bg-success"}`} />
+            {out ? t("Rupture de stock") : low ? t("Plus que {n} en stock", { n: p.stock }) : t("En stock")}
+          </p>
+
+          {variants.length > 1 && (
+            <div className="mt-6">
+              <p className="text-[13px] font-semibold">
+                {t("Version :")} <span className="font-normal text-muted">{p.variantLabel}</span>
+              </p>
+              <ul className="mt-2.5 flex flex-wrap gap-2">
+                {variants.map((v) => (
+                  <li key={v.slug}>
+                    <Link
+                      href={`/produit/${v.slug}`}
+                      scroll={false}
+                      aria-current={v.slug === p.slug}
+                      className={`flex h-11 items-center rounded-btn px-4 text-sm font-semibold transition ${
+                        v.slug === p.slug ? "bg-ink text-white" : v.stock <= 0 ? "border border-dashed border-line text-muted line-through" : "border border-line hover:border-ink"
+                      }`}
+                    >
+                      {v.variantLabel}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div className="mt-7">
+            <BuyBox slug={p.slug} name={p.name} price={price} image={p.images[0] ?? null} stock={p.stock} url={url} />
+          </div>
+
+          <ul className="mt-6 divide-y divide-line rounded-card bg-white shadow-soft text-sm">
+            <li className="flex gap-3.5 p-4">
+              <Truck className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.7} />
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold">{t("Livraison à domicile")}</p>
+                <ul className="mt-1.5 space-y-1 text-muted">
+                  {zones.map((z) => (
+                    <li key={z.id} className="flex justify-between gap-4">
+                      <span>
+                        {z.name}
+                        {z.delay && ` · ${z.delay}`}
+                      </span>
+                      <span className="tabular font-semibold text-ink">{z.fee === 0 ? t("Offerte") : formatPrice(z.fee)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+            {store.commerce.storePickup && (
+              <li className="flex gap-3.5 p-4">
+                <Store className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.7} />
+                <div>
+                  <p className="font-semibold">{t("Retrait en magasin gratuit")}</p>
+                  <p className="mt-0.5 text-muted">{store.contact.address || store.identity.name}. Paiement sur place.</p>
+                </div>
+              </li>
+            )}
+            {store.commerce.cashOnDelivery && (
+              <li className="flex gap-3.5 p-4">
+                <Banknote className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.7} />
+                <div>
+                  <p className="font-semibold">{t("Paiement à la livraison")}</p>
+                  <p className="mt-0.5 text-muted">{t("Vous payez en espèces à la réception. Aucun compte à créer.")}</p>
+                </div>
+              </li>
+            )}
+            <li className="flex gap-3.5 p-4">
+              <PackageCheck className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.7} />
+              <div>
+                <p className="font-semibold">{t("Produit neuf")}</p>
+                <p className="mt-0.5 text-muted">
+                  {t("Référence d'origine.")}{" "}
+                  <Link href="/retours" className="font-medium text-ink underline underline-offset-2">
+                    {t("Retours et garanties")}
+                  </Link>
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      {(p.description || specs.length > 0) && (
+        <div className="mt-10 grid gap-10 border-t border-line pt-8 md:mt-14 md:pt-10 lg:grid-cols-[1.08fr_1fr] lg:gap-14">
+          {p.description && (
+            <section>
+              <h2 className="text-[22px] font-bold tracking-[-0.01em] md:text-[28px]">{t("Description")}</h2>
+              <div className="mt-4 space-y-3 text-[15px] leading-[1.75] text-ink/80">
+                {p.description.split(/\n+/).map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
+              </div>
+            </section>
+          )}
+          {specs.length > 0 && (
+            <section>
+              <h2 className="text-[22px] font-bold tracking-[-0.01em] md:text-[28px]">{t("Caractéristiques")}</h2>
+              <dl className="mt-4 overflow-hidden rounded-card bg-white shadow-soft text-sm">
+                {specs.map(([k, v]) => (
+                  <div key={k} className="grid grid-cols-[42%_1fr] odd:bg-surface/70">
+                    <dt className="px-4 py-3 text-muted">{k}</dt>
+                    <dd className="px-4 py-3 font-medium">{v}</dd>
+                  </div>
+                ))}
+                {p.sku && (
+                  <div className="grid grid-cols-[42%_1fr] odd:bg-surface/70">
+                    <dt className="px-4 py-3 text-muted">{t("Référence")}</dt>
+                    <dd className="px-4 py-3 font-medium">{p.sku}</dd>
+                  </div>
+                )}
+              </dl>
+            </section>
+          )}
+        </div>
+      )}
+
+      {related.length > 0 && (
+        <div className="mt-10 md:mt-14">
+          <h2 className="mb-5 text-[22px] font-bold tracking-[-0.01em] md:mb-7 md:text-[28px]">{t("Dans la même catégorie")}</h2>
+          <ul className="rail -mx-4 flex gap-2.5 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 lg:grid-cols-5">
+            {related.map((r) => (
+              <li key={r.slug} className="w-[47%] shrink-0 sm:w-[31%] md:w-auto">
+                <ProductCard product={toCard(r)} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}

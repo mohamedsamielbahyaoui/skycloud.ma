@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+/* Couleurs de marque : remplacées par celles de la boutique (back-office → Paramètres) */
+:root {
+  --accent: #1f5fd6;
+  --on-accent: #ffffff;
+  --dark: #2b3133;
+  --highlight: #f4b32e;
+  --on-highlight: #16191a;
+  --ink: #15191a;
+  --surface: #f4f5f6;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", "Noto Sans Arabic Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Inter Variable", "Noto Sans Arabic Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-accent: var(--accent);
+  --color-accent-hover: color-mix(in srgb, var(--accent) 84%, black);
+  --color-accent-soft: color-mix(in srgb, var(--accent) 8%, white);
+  --color-accent-ink: color-mix(in srgb, var(--accent) 74%, black);
+  --color-on-accent: var(--on-accent);
+  --color-dark: var(--dark);
+  --color-dark-soft: color-mix(in srgb, var(--dark) 90%, white);
+  --color-highlight: var(--highlight);
+  --color-highlight-soft: color-mix(in srgb, var(--highlight) 18%, white);
+  --color-on-highlight: var(--on-highlight);
+  --color-ink: var(--ink);
+  --color-surface: color-mix(in srgb, var(--accent) 5%, white);
+  --color-muted: #667073;
+  --color-line: #e9ecee;
+  --color-success: #0a7a40;
+  --color-danger: #c62828;
+
+  --radius-card: 24px;
+  --radius-btn: 14px;
+
+  --shadow-soft: 0 1px 2px rgb(20 25 26 / 0.04), 0 4px 14px -6px rgb(20 25 26 / 0.1);
+  --shadow-pop: 0 2px 6px rgb(20 25 26 / 0.06), 0 14px 32px -14px rgb(20 25 26 / 0.22);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-fade-up: fade-up 0.7s var(--ease-out-expo) both;
+  --animate-fade-in: fade-in 0.4s ease both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-pop: pop 0.45s var(--ease-out-expo);
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.35);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 140px;
+}
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, white);
+}
+
+@layer components {
+  /* Boutons : une seule forme sur tout le site */
+  .btn {
+    display: inline-flex;
+    height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 0 22px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      color 0.15s,
+      transform 0.1s;
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 84%, black);
+  }
+  .btn-dark {
+    background: var(--ink);
+    color: #fff;
+  }
+  .btn-dark:hover {
+    background: #000;
+  }
+  .btn-outline {
+    border: 1px solid #cfd4d6;
+    background: #fff;
+    color: var(--ink);
+  }
+  .btn-outline:hover {
+    border-color: var(--ink);
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.container-x {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 28px;
+  }
+}
+
+/* Apparition au défilement (voir components/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    transform 0.7s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Rails horizontaux */
+.rail {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.rail > * {
+  scroll-snap-align: start;
+}
+
+/* Lien avec soulignement animé */
+.link-underline {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.3s var(--ease-out-expo);
+}
+.link-underline:hover {
+  background-size: 100% 1.5px;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #eef0f1 25%, #f7f8f8 37%, #eef0f1 63%) 0 0 / 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Barre de progression liée au défilement (navigateurs récents ; invisible ailleurs) */
+.scroll-progress {
+  transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+.hero-progress {
+  transform-origin: left;
+  animation: progress linear both;
+}
+
+.field {
+  width: 100%;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid #dfe3e6;
+  background: #fff;
+  padding: 0 14px;
+  font-size: 15px;
+  outline: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+textarea.field {
+  height: auto;
+  padding: 11px 14px;
+  line-height: 1.5;
+}
+.field:hover {
+  border-color: #cfd4d6;
+}
+.field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.field[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+/* En couche « base » pour que les utilitaires (outline-none…) puissent le remplacer */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

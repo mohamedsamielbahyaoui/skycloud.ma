@@ -1,0 +1,59 @@
+{
+  "demoMode": true,
+  "domain": "nabil-store-ma.vercel.app",
+  "defaults": {
+    "identity": {
+      "name": "Nabil Store",
+      "shortName": "Nabil",
+      "tagline": "Smart phone & gadget",
+      "logoLight": "/brand/nabil-lockup.png",
+      "logoDark": "/brand/nabil-lockup-white.png"
+    },
+    "theme": {
+      "accent": "#111111",
+      "dark": "#0B0B0C",
+      "highlight": "#F4B32E"
+    },
+    "contact": {
+      "phone": "06 22 07 74 48",
+      "whatsapp": "212622077448",
+      "email": "",
+      "address": "Galerie Commerciale Al-Maârid, Sala Al Jadida",
+      "mapsUrl": "https://maps.app.goo.gl/mKoafBtMC3PyqhN56",
+      "mapsQuery": "33.9997787,-6.7455237",
+      "hours": []
+    },
+    "seo": {
+      "title": "Nabil Store — Smart phone & gadget",
+      "description": "Smartphones, montres connectées, écouteurs, chargeurs et accessoires. Prix en dirhams, paiement à la livraison partout au Maroc."
+    },
+    "commerce": {
+      "cashOnDelivery": true,
+      "storePickup": false,
+      "shippingZones": [
+        {
+          "id": "local",
+          "name": "Rabat, Témara et Sala Al Jadida",
+          "fee": 30,
+          "freeAbove": null,
+          "delay": ""
+        },
+        {
+          "id": "maroc",
+          "name": "Autres villes du Maroc",
+          "fee": 50,
+          "freeAbove": null,
+          "delay": ""
+        }
+      ]
+    },
+    "home": {
+      "reviews": {
+        "rating": 0,
+        "count": 0,
+        "url": "",
+        "items": []
+      }
+    }
+  }
+}

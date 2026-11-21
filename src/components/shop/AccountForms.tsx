@@ -1,0 +1,130 @@
+"use client";
+
+import { useActionState, useState } from "react";
+import { AlertCircle, Check, Loader2 } from "lucide-react";
+import { loginCustomerAction, registerCustomerAction, updateProfileAction } from "@/app/actions/account";
+import { useT } from "@/lib/i18n-client";
+
+const lab = "mb-1.5 block text-[13.5px] font-semibold";
+function Alert({ state }: { state: { error?: string; ok?: string } | undefined }) {
+  const t = useT();
+  if (state?.error)
+    return (
+      <p className="flex items-start gap-2 rounded-[14px] bg-red-50 p-3 text-[13.5px] font-medium text-danger" role="alert">
+        <AlertCircle className="mt-0.5 size-4 shrink-0" /> {t(state.error)}
+      </p>
+    );
+  if (state?.ok)
+    return (
+      <p className="flex items-center gap-2 rounded-[14px] bg-emerald-50 p-3 text-[13.5px] font-medium text-success" role="status">
+        <Check className="size-4" /> {t(state.ok)}
+      </p>
+    );
+  return null;
+}
+
+/** Connexion et création de compte dans une même carte, avec deux onglets. */
+export function AuthCard({ next }: { next?: string }) {
+  const t = useT();
+  const [tab, setTab] = useState<"login" | "register">("login");
+  const [login, loginAction, loginPending] = useActionState(loginCustomerAction, undefined);
+  const [reg, regAction, regPending] = useActionState(registerCustomerAction, undefined);
+  return (
+    <div className="mx-auto mt-6 max-w-md rounded-card bg-white p-5 shadow-pop md:p-7">
+      <div role="tablist" className="grid grid-cols-2 rounded-full bg-surface p-1 text-[14px] font-semibold">
+        {(["login", "register"] as const).map((k) => (
+          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`h-10 rounded-full transition ${tab === k ? "bg-white shadow-soft" : "text-muted"}`}>
+            {k === "login" ? t("Se connecter") : t("Créer un compte")}
+          </button>
+        ))}
+      </div>
+      {tab === "login" ? (
+        <form action={loginAction} className="mt-5 grid gap-3.5">
+          <input type="hidden" name="next" value={next ?? ""} />
+          <div>
+            <label htmlFor="l-phone" className={lab}>
+              {t("Téléphone")}
+            </label>
+            <input id="l-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required defaultValue={login?.values?.phone} placeholder="06 12 34 56 78" className="field" />
+          </div>
+          <div>
+            <label htmlFor="l-pass" className={lab}>
+              {t("Mot de passe")}
+            </label>
+            <input id="l-pass" name="password" type="password" autoComplete="current-password" required className="field" />
+          </div>
+          <Alert state={login} />
+          <button disabled={loginPending} className="btn btn-primary mt-1 h-[50px]">
+            {loginPending && <Loader2 className="size-5 animate-spin" />} {t("Se connecter")}
+          </button>
+        </form>
+      ) : (
+        <form action={regAction} className="mt-5 grid gap-3.5">
+          <input type="hidden" name="next" value={next ?? ""} />
+          <div>
+            <label htmlFor="r-name" className={lab}>
+              {t("Nom et prénom")}
+            </label>
+            <input id="r-name" name="name" autoComplete="name" required defaultValue={reg?.values?.name} className="field" />
+          </div>
+          <div>
+            <label htmlFor="r-phone" className={lab}>
+              {t("Téléphone")}
+            </label>
+            <input id="r-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required defaultValue={reg?.values?.phone} placeholder="06 12 34 56 78" className="field" />
+          </div>
+          <div>
+            <label htmlFor="r-pass" className={lab}>
+              {t("Mot de passe (8 caractères minimum)")}
+            </label>
+            <input id="r-pass" name="password" type="password" autoComplete="new-password" minLength={8} required className="field" />
+          </div>
+          <Alert state={reg} />
+          <button disabled={regPending} className="btn btn-primary mt-1 h-[50px]">
+            {regPending && <Loader2 className="size-5 animate-spin" />} {t("Créer mon compte")}
+          </button>
+          <p className="text-center text-[12.5px] text-muted">{t("Le compte est facultatif : vous pouvez aussi commander sans vous inscrire.")}</p>
+        </form>
+      )}
+    </div>
+  );
+}
+
+export function ProfileForm({ customer }: { customer: { name: string; phone: string; city: string; address: string } }) {
+  const t = useT();
+  const [state, action, pending] = useActionState(updateProfileAction, undefined);
+  return (
+    <form action={action} className="grid gap-3.5">
+      <div className="grid gap-3.5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="p-name" className={lab}>
+            {t("Nom et prénom")}
+          </label>
+          <input id="p-name" name="name" required defaultValue={customer.name} className="field" />
+        </div>
+        <div>
+          <label htmlFor="p-phone" className={lab}>
+            {t("Téléphone")}
+          </label>
+          <input id="p-phone" value={customer.phone} readOnly dir="ltr" className="field bg-surface text-muted" />
+        </div>
+        <div>
+          <label htmlFor="p-city" className={lab}>
+            {t("Ville")}
+          </label>
+          <input id="p-city" name="city" defaultValue={customer.city} autoComplete="address-level2" className="field" />
+        </div>
+        <div>
+          <label htmlFor="p-address" className={lab}>
+            {t("Adresse complète")}
+          </label>
+          <input id="p-address" name="address" defaultValue={customer.address} autoComplete="street-address" className="field" />
+        </div>
+      </div>
+      <Alert state={state} />
+      <button disabled={pending} className="btn btn-primary w-fit">
+        {pending && <Loader2 className="size-5 animate-spin" />} {t("Enregistrer")}
+      </button>
+    </form>
+  );
+}
