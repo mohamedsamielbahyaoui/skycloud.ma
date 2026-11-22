@@ -25,6 +25,7 @@ export const AUDIT_LABELS: Record<string, string> = {
   "marque.logo": "Logo de marque",
   "parametres": "Paramètres enregistrés",
   "demo.reinitialise": "Démonstration réinitialisée",
+  "demo.commandes": "Commandes de démonstration",
   "import.produits": "Import de produits",
   "acces.invite": "Invitation envoyée",
   "acces.active": "Accès activé",

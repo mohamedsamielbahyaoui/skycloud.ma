@@ -306,13 +306,13 @@ export async function getOrder(
 
 export async function listOrders(
   q: Query,
-  opts: { status?: OrderStatus; search?: string; limit?: number; unpaid?: boolean } = {},
+  opts: { status?: OrderStatus; search?: string; limit?: number; unpaid?: boolean; includeDemo?: boolean } = {},
 ) {
   const where: string[] = [];
   const params: unknown[] = [];
   if (opts.status) where.push(`status = $${params.push(opts.status)}`);
   // « À encaisser » : expédiées ou livrées, argent pas encore récupéré
-  if (opts.unpaid) where.push(`status IN ('expediee','livree') AND paid_at IS NULL AND returned_at IS NULL AND NOT is_demo`);
+  if (opts.unpaid) where.push(`status IN ('expediee','livree') AND paid_at IS NULL AND returned_at IS NULL${opts.includeDemo ? "" : " AND NOT is_demo"}`);
   if (opts.search?.trim()) {
     const i = params.push(`%${opts.search.trim()}%`);
     where.push(

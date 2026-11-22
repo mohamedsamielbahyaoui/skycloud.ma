@@ -3,6 +3,7 @@ import { AutoRefresh } from "@/components/admin/AutoRefresh";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { getDb } from "@/lib/db";
+import { isDemoMode } from "@/lib/store";
 import {
   listOrders,
   ORDER_STATUSES,
@@ -27,13 +28,13 @@ export default async function OrdersPage({
     : undefined;
   const db = await getDb();
   const [orders, counts] = await Promise.all([
-    listOrders(db.query, { status, search: q, unpaid }),
+    listOrders(db.query, { status, search: q, unpaid, includeDemo: isDemoMode() }),
     db.query<{ status: OrderStatus; n: number }>(
       `SELECT status, count(*)::int AS n FROM orders GROUP BY status`,
     ),
   ]);
   const [{ n: unpaidCount }] = await db.query<{ n: number }>(
-    `SELECT count(*)::int AS n FROM orders WHERE status IN ('expediee','livree') AND paid_at IS NULL AND returned_at IS NULL AND NOT is_demo`,
+    `SELECT count(*)::int AS n FROM orders WHERE status IN ('expediee','livree') AND paid_at IS NULL AND returned_at IS NULL${isDemoMode() ? "" : " AND NOT is_demo"}`,
   );
   const countOf = (s: OrderStatus) =>
     counts.find((c) => c.status === s)?.n ?? 0;
