@@ -1,7 +1,8 @@
 # Commandes fictives du modèle
 
-**420 commandes de démonstration** (fin mars → fin novembre 2026, 563 articles du catalogue de démonstration),
-pour présenter un tableau de bord et des statistiques vivants.
+**420 commandes de démonstration** (fin mars → fin novembre 2026, 580 articles du catalogue de démonstration),
+pour présenter un tableau de bord et des statistiques vivants. Ce sont celles de la démo en ligne
+https://modele-boutique.vercel.app.
 
 | Fichier | Rôle |
 |---|---|

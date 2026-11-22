@@ -1,421 +1,421 @@
 ﻿numero,date,statut,client,telephone,ville,adresse,zone,articles,sous_total,livraison,total,encaissee_le
-C2603-00001,2026-03-28 09:28,Expédiée,Bilal El Fassi,0600133833,Rabat,"Hay Riad, rue 12",Zone locale,1 × UGREEN LightBuds Magic,579,30,609,
-C2603-00002,2026-03-28 14:37,Livrée,Reda El Mansouri,0600958261,Mohammédia,Av. des FAR,Autres villes du Maroc,2 × Anker Zolo USB-C vers USB-C tressé 240 W | 1 × Riversong PowerKub G65 Pro 65 W,547,50,597,2026-04-01
-C2603-00003,2026-03-28 16:35,Livrée,Adil Haddad,0600450244,Salé,"Lotissement Al Wifaq, n° 45",Zone locale,1 × Samsung Power Adapter 25 W,139,30,169,2026-04-01
-C2603-00004,2026-03-29 12:46,Livrée,Anas Benali,0600035883,Rabat,"Quartier Agdal, rue Oued Fès",Zone locale,1 × SOUNDPEATS C30 | 1 × Anker Zolo 20 W,448,30,478,2026-04-02
-C2603-00005,2026-03-29 19:36,Livrée,Nadia Alaoui,0600828506,Rabat,Bd Hassan II,Zone locale,1 × Anker USB-A vers USB-C tressé,89,30,119,2026-04-01
-C2603-00006,2026-03-31 07:16,Livrée,Hajar El Fassi,0600274505,Mohammédia,Bd Hassan II,Autres villes du Maroc,1 × ANKER soundcore R50i — Blanc,299,50,349,2026-04-03
-C2604-00007,2026-04-02 14:07,Annulée,Karim El Mansouri,0600285688,El Jadida,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,249,50,299,
-C2604-00008,2026-04-04 12:40,Livrée,Asmae Tazi,0600740855,Kénitra,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Anker USB-C vers USB-C tressé 100 W | 1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,339,50,389,2026-04-09
-C2604-00009,2026-04-04 21:21,Expédiée,Ayoub Benali,0600353805,Rabat,"Lotissement Al Wifaq, n° 45",Zone locale,2 × QCY Buds ANC | 1 × UGREEN Studio Plus,697,30,727,
-C2604-00010,2026-04-05 20:53,Livrée,Hajar Sefrioui,0600078529,Mohammédia,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Riversong Motive 10 GT — Noir,599,50,649,2026-04-08
-C2604-00011,2026-04-06 19:19,Livrée,Asmae Benali,0600899406,Rabat,Av. Mohammed V,Zone locale,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",319,30,349,
-C2604-00012,2026-04-06 20:26,Livrée,Hamza Bouzid,0600007097,Salé,"Quartier Agdal, rue Oued Fès",Zone locale,1 × Riversong Lotus 10 | 1 × Samsung Power Adapter 25 W,208,30,238,2026-04-10
-C2604-00013,2026-04-06 20:57,Livrée,Reda Alaoui,0600035502,Salé,Rue Ibn Sina,Zone locale,1 × Goui GaN 20,149,30,179,2026-04-09
-C2604-00014,2026-04-07 13:05,Livrée,Kenza El Amrani,0600136418,Meknès,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × SOUNDPEATS C30 | 2 × SOUNDPEATS Air5 Pro,1577,50,1627,2026-04-12
-C2604-00015,2026-04-08 20:56,Livrée,Amine Tazi,0600453407,Rabat,Av. des FAR,Zone locale,"1 × Apple Watch Series 11 GPS — 46 mm, aluminium noir de jais, bracelet Sport noir M/L",4199,30,4229,2026-04-11
-C2604-00016,2026-04-09 00:23,Livrée,Soufiane Tazi,0600940311,Fès,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × ANKER soundcore R50i — Blanc | 1 × Samsung Galaxy Fit3 — Pink Gold,719,50,769,2026-04-12
-C2604-00017,2026-04-09 17:45,Expédiée,Anas Tazi,0600221980,Meknès,Bd Zerktouni,Autres villes du Maroc,1 × QCY MeloBuds Pro | 1 × Anker USB-A vers USB-C tressé,488,50,538,
-C2604-00018,2026-04-10 07:45,Livrée,Hamza Sefrioui,0600574677,Témara,Bd Hassan II,Zone locale,1 × Anker USB-A vers USB-C tressé | 1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh | 1 × Kieslect Pura ELE — Rose,837,30,867,2026-04-13
-C2604-00019,2026-04-10 09:26,Livrée,Fatima Zahra El Amrani,0600120613,Tanger,"Hay Riad, rue 12",Autres villes du Maroc,"2 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",638,50,688,
-C2604-00020,2026-04-10 17:34,Livrée,Sara Rami,0600934854,Oujda,"Hay Riad, rue 12",Autres villes du Maroc,2 × Anker 322 USB-C vers USB-C tressé 60 W,198,50,248,
-C2604-00021,2026-04-10 19:17,Livrée,Hajar Tazi,0600239633,Salé,Bd Zerktouni,Zone locale,1 × USAMS Fast Charger Kit PD 20 W | 2 × SOUNDPEATS C30,687,30,717,2026-04-15
-C2604-00022,2026-04-11 06:06,Livrée,Soufiane Alaoui,0600858349,Agadir,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,"1 × Apple Watch Series 11 GPS — 46 mm, aluminium noir de jais, bracelet Sport noir M/L",4199,50,4249,2026-04-15
-C2604-00023,2026-04-11 11:45,Expédiée,Hajar Sefrioui,0600004797,El Jadida,Rue Ibn Sina,Autres villes du Maroc,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",319,50,369,
-C2604-00024,2026-04-11 23:01,Expédiée,Sara Zouaoui,0600155961,Agadir,Av. des FAR,Autres villes du Maroc,1 × Kieslect Pura ELE — Rose,499,50,549,
-C2604-00025,2026-04-12 07:47,Livrée,Salma Lahlou,0600865300,Tétouan,Bd Hassan II,Autres villes du Maroc,1 × Anker 322 USB-C vers USB-C tressé 60 W,99,50,149,2026-04-15
-C2604-00026,2026-04-14 15:30,Livrée,Ghita Haddad,0600062945,Rabat,Rue Ibn Sina,Zone locale,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,249,30,279,2026-04-18
-C2604-00027,2026-04-15 11:29,Livrée,Omar Rami,0600046851,Témara,Bd Hassan II,Zone locale,2 × Anker USB-A vers USB-C tressé,178,30,208,2026-04-19
-C2604-00028,2026-04-15 18:30,Livrée,Loubna El Amrani,0600608301,El Jadida,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Xiaomi TV Box S (3e génération) 4K,699,50,749,2026-04-19
-C2604-00029,2026-04-16 09:13,Livrée,Khadija Haddad,0600244984,Témara,Bd Zerktouni,Zone locale,1 × ANKER soundcore R50i NC,399,30,429,2026-04-21
-C2604-00030,2026-04-16 20:42,Livrée,Bilal Bennani,0600485831,Témara,Av. Mohammed V,Zone locale,1 × UGREEN Studio Plus,299,30,329,2026-04-19
-C2604-00031,2026-04-17 06:27,Livrée,Reda Haddad,0600603603,Salé,"Quartier Agdal, rue Oued Fès",Zone locale,1 × USAMS Fast Charger Kit PD 20 W,129,30,159,2026-04-20
-C2604-00032,2026-04-17 19:06,Annulée,Asmae Kettani,0600285383,El Jadida,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Xiaomi TV Box S (3e génération) 4K,699,50,749,
-C2604-00033,2026-04-18 16:24,Livrée,Youssef El Amrani,0600707810,Témara,Av. des FAR,Zone locale,1 × JBL Tune 520BT,479,30,509,2026-04-21
-C2604-00034,2026-04-18 18:34,Livrée,Loubna El Fassi,0600066473,Tanger,Bd Zerktouni,Autres villes du Maroc,2 × JBL Tune 520BT | 1 × SOUNDPEATS C30,1237,50,1287,2026-04-22
-C2604-00035,2026-04-19 07:30,Livrée,Hajar Haddad,0600870025,Tanger,Bd Zerktouni,Autres villes du Maroc,1 × Anker USB-A vers USB-C tressé,89,50,139,2026-04-22
-C2604-00036,2026-04-20 18:18,Livrée,Imane El Idrissi,0600277378,Rabat,Rue Ibn Sina,Zone locale,1 × SOUNDPEATS Air5 Pro,649,30,679,2026-04-23
-C2604-00037,2026-04-20 22:54,Livrée,Ilyas Alaoui,0600792270,Khémisset,Rue Ibn Sina,Autres villes du Maroc,1 × Space Pro,570,50,620,2026-04-25
-C2604-00038,2026-04-21 08:41,Annulée,Fatima Zahra Alaoui,0600542722,Fès,Av. des FAR,Autres villes du Maroc,1 × QCY T13 Pro,249,50,299,
-C2604-00039,2026-04-21 10:19,Livrée,Houda Naciri,0600255147,Agadir,Rue Ibn Sina,Autres villes du Maroc,2 × USAMS Fast Charger Kit PD 20 W,258,50,308,2026-04-24
-C2604-00040,2026-04-22 12:52,Livrée,Bilal Lahlou,0600299271,Tanger,"Hay Riad, rue 12",Autres villes du Maroc,2 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,498,50,548,2026-04-24
-C2604-00041,2026-04-22 18:37,Livrée,Hajar El Idrissi,0600009065,Témara,Av. Mohammed V,Zone locale,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,249,30,279,2026-04-25
-C2604-00042,2026-04-22 19:44,Livrée,Salma Sefrioui,0600104085,Tanger,Rue Ibn Sina,Autres villes du Maroc,1 × SOUNDPEATS C30,279,50,329,2026-04-27
-C2604-00043,2026-04-24 07:17,Livrée,Zakaria Tazi,0600973007,Rabat,Av. des FAR,Zone locale,1 × UGREEN LightBuds Magic | 2 × QCY T13 Pro | 1 × QCY H3 Pro,1576,30,1606,2026-04-27
-C2604-00044,2026-04-25 18:45,Livrée,Hamza Bouzid,0600131145,Kénitra,Av. des FAR,Autres villes du Maroc,1 × Riversong Motive Glow — Rose Gold | 1 × Kieslect Pura ELE — Rose,998,50,1048,2026-04-30
-C2604-00045,2026-04-26 07:02,Livrée,Mehdi El Idrissi,0600763892,Oujda,Av. des FAR,Autres villes du Maroc,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU | 1 × Riversong Hercules C6,398,50,448,2026-05-01
-C2604-00046,2026-04-26 19:21,Livrée,Zakaria El Fassi,0600135894,Khémisset,Av. des FAR,Autres villes du Maroc,1 × QCY T13 Pro,249,50,299,2026-05-01
-C2604-00047,2026-04-28 13:15,Livrée,Meryem Zouaoui,0600548474,Salé,"Lotissement Al Wifaq, n° 45",Zone locale,1 × Riversong Lotus 10,69,30,99,2026-05-03
-C2604-00048,2026-04-30 07:51,Livrée,Salma Kettani,0600458747,Témara,Bd Zerktouni,Zone locale,"1 × Goui G-Pods Plus | 2 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray | 1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",1276,30,1306,2026-05-04
-C2605-00049,2026-05-01 15:08,Expédiée,Adil Bennani,0600397407,Témara,Rue Ibn Sina,Zone locale,1 × Anker USB-A vers USB-C tressé,89,30,119,
-C2605-00050,2026-05-01 18:14,Annulée,Soufiane Berrada,0600003783,Salé,Av. des FAR,Zone locale,2 × QCY H3 Pro | 1 × Riversong SafeKub D3 20 W,1097,30,1127,
-C2605-00051,2026-05-01 18:23,Livrée,Reda El Amrani,0600414139,Rabat,Av. des FAR,Zone locale,1 × QCY T13 Pro,249,30,279,2026-05-04
-C2605-00052,2026-05-02 21:24,Annulée,Hajar Tazi,0600864448,Khémisset,Av. des FAR,Autres villes du Maroc,"1 × Apple Watch Series 11 GPS — 46 mm, aluminium noir de jais, bracelet Sport noir M/L",4199,50,4249,
-C2605-00053,2026-05-03 06:28,Livrée,Meryem Berrada,0600267800,Salé,"Hay Riad, rue 12",Zone locale,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,349,30,379,2026-05-07
-C2605-00054,2026-05-03 11:09,Livrée,Kenza Ouazzani,0600842334,Fès,Rue Ibn Sina,Autres villes du Maroc,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",319,50,369,2026-05-08
-C2605-00055,2026-05-03 16:39,Livrée,Hamza Alaoui,0600850305,Témara,"Quartier Agdal, rue Oued Fès",Zone locale,1 × ANKER soundcore R50i — Blanc,299,30,329,
-C2605-00056,2026-05-04 06:39,Livrée,Mehdi Naciri,0600142495,Tétouan,Rue Ibn Sina,Autres villes du Maroc,1 × Xiaomi TV Box S (3e génération) 4K,699,50,749,2026-05-08
-C2605-00057,2026-05-04 09:26,Livrée,Soufiane Amrani,0600109996,Salé,Av. Mohammed V,Zone locale,1 × QCY MeloBuds Pro,399,30,429,2026-05-06
-C2605-00058,2026-05-04 18:21,Livrée,Omar Sefrioui,0600846784,Casablanca,"Hay Riad, rue 12",Autres villes du Maroc,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,299,50,349,2026-05-09
-C2605-00059,2026-05-05 05:26,Livrée,Zakaria Alaoui,0600146221,Témara,"Lotissement Al Wifaq, n° 45",Zone locale,1 × RIVERSONG Rhythm M6,299,30,329,2026-05-07
-C2605-00060,2026-05-05 22:20,Livrée,Nadia Ouazzani,0600508195,Kénitra,Bd Hassan II,Autres villes du Maroc,2 × QCY MeloBuds Pro,798,50,848,2026-05-09
-C2605-00061,2026-05-07 17:37,Livrée,Youssef Alaoui,0600892376,Agadir,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × QCY T13 Pro | 1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,598,50,648,2026-05-12
-C2605-00062,2026-05-07 19:13,Expédiée,Karim Chraibi,0600785804,Témara,Bd Zerktouni,Zone locale,1 × Riversong Motive Glow — Rose Gold | 1 × Anker USB-A vers USB-C tressé,588,30,618,
-C2605-00063,2026-05-08 08:05,Livrée,Ilyas Kettani,0600207227,Témara,Rue Ibn Sina,Zone locale,1 × Riversong Motive 10 GT — Noir | 1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray | 1 × Goui GaN 35 Plus,1127,30,1157,
-C2605-00064,2026-05-08 11:12,Livrée,Loubna Lahlou,0600255087,Rabat,Rue Ibn Sina,Zone locale,"2 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W",758,30,788,2026-05-13
-C2605-00065,2026-05-08 11:23,Livrée,Zakaria Amrani,0600319640,Kénitra,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × QCY Air — Écouteurs sans fil,179,50,229,2026-05-11
-C2605-00066,2026-05-10 12:15,Livrée,Mehdi Alaoui,0600229492,El Jadida,Bd Hassan II,Autres villes du Maroc,1 × USAMS Fast Charger Kit PD 20 W,129,50,179,2026-05-15
-C2605-00067,2026-05-11 17:59,Livrée,Ayoub Amrani,0600057135,Oujda,"Hay Riad, rue 12",Autres villes du Maroc,1 × Goui GaN 20,149,50,199,2026-05-14
-C2605-00068,2026-05-12 00:44,Livrée,Asmae Rami,0600572808,Témara,Av. des FAR,Zone locale,1 × UGREEN Studio Plus,299,30,329,2026-05-16
-C2605-00069,2026-05-12 20:46,Livrée,Fatima Zahra Bouzid,0600207363,Oujda,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,2 × Riversong PowerKub G65 Pro 65 W,498,50,548,2026-05-15
-C2605-00070,2026-05-14 20:30,Livrée,Reda Bennani,0600955887,Marrakech,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,299,50,349,2026-05-18
-C2605-00071,2026-05-15 19:41,Livrée,Loubna Alaoui,0600593946,Témara,Bd Zerktouni,Zone locale,1 × Anker USB-A vers USB-C tressé,89,30,119,2026-05-20
-C2605-00072,2026-05-16 13:38,Annulée,Imane El Fassi,0600151070,Rabat,Av. des FAR,Zone locale,1 × USAMS Fast Charger Kit PD 20 W,129,30,159,
-C2605-00073,2026-05-16 13:56,Livrée,Mehdi El Amrani,0600319331,Salé,"Hay Riad, rue 12",Zone locale,"1 × ESSAGER Digital Display Fast Charging Power Bank 10 000 mAh — 22,5 W | 1 × QCY Air — Écouteurs sans fil",478,30,508,2026-05-20
-C2605-00074,2026-05-16 16:31,Livrée,Hajar El Amrani,0600980394,Salé,Av. des FAR,Zone locale,1 × Kieslect Pura ELE — Rose,499,30,529,
-C2605-00075,2026-05-17 19:32,Livrée,Ghita Zouaoui,0600667270,Casablanca,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,2 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,598,50,648,2026-05-21
-C2605-00076,2026-05-17 20:11,Expédiée,Kenza Ouazzani,0600608989,Fès,Av. Mohammed V,Autres villes du Maroc,1 × Kieslect Balance 3 Pro — Noir | 1 × Riversong Motive 10 GT — Noir,948,50,998,
-C2605-00077,2026-05-17 20:17,Livrée,Hamza Tazi,0600947272,Témara,Av. des FAR,Zone locale,1 × QCY Air — Écouteurs sans fil,179,30,209,
-C2605-00078,2026-05-18 12:50,Livrée,Meryem Ouazzani,0600824237,Fès,Rue Ibn Sina,Autres villes du Maroc,"1 × Riversong Motive Glow — Rose Gold | 1 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W",878,50,928,2026-05-20
-C2605-00079,2026-05-21 10:09,Livrée,Asmae Amrani,0600258450,Salé,"Lotissement Al Wifaq, n° 45",Zone locale,1 × Anker Zolo USB-C vers USB-C tressé 240 W,149,30,179,2026-05-25
-C2605-00080,2026-05-22 15:56,Livrée,Omar Zouaoui,0600084173,Salé,Bd Zerktouni,Zone locale,1 × UGREEN LightBuds Magic | 1 × QCY T13 Pro,828,30,858,2026-05-25
-C2605-00081,2026-05-23 13:10,Livrée,Salma Tazi,0600629733,Salé,Rue Ibn Sina,Zone locale,1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir | 1 × SOUNDPEATS Air5 Pro,898,30,928,2026-05-26
-C2605-00082,2026-05-23 20:26,Livrée,Rania Sefrioui,0600478871,Tétouan,Bd Hassan II,Autres villes du Maroc,1 × QCY Air — Écouteurs sans fil | 1 × Riversong PowerKub G65 Pro 65 W,428,50,478,2026-05-28
-C2605-00083,2026-05-24 16:41,Livrée,Omar Ouazzani,0600754585,Oujda,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × QCY H3 Pro | 2 × Xiaomi TV Box S (3e génération) 4K,1897,50,1947,2026-05-28
-C2605-00084,2026-05-25 16:43,Livrée,Asmae El Idrissi,0600655403,Salé,Bd Hassan II,Zone locale,2 × Anker USB-C vers USB-C tressé 100 W,180,30,210,2026-05-30
-C2605-00085,2026-05-26 08:33,Livrée,Reda Amrani,0600685979,Casablanca,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,2 × Riversong SafeKub D3 20 W,198,50,248,2026-05-28
-C2605-00086,2026-05-26 18:24,Livrée,Zakaria Ouazzani,0600960140,Salé,Bd Hassan II,Zone locale,1 × Kieslect Pura ELE — Rose | 1 × USAMS Fast Charger Kit PD 20 W,628,30,658,2026-05-31
-C2605-00087,2026-05-27 21:11,Annulée,Fatima Zahra El Amrani,0600448721,Fès,Av. des FAR,Autres villes du Maroc,1 × Kieslect Pura ELE — Rose,499,50,549,
-C2605-00088,2026-05-27 21:16,Annulée,Hamza Kettani,0600256231,Kénitra,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Goui GaN 20,149,50,199,
-C2605-00089,2026-05-29 06:40,Livrée,Ayoub Naciri,0600971804,Salé,"Quartier Agdal, rue Oued Fès",Zone locale,1 × Goui GaN 20,149,30,179,
-C2605-00090,2026-05-29 21:55,Livrée,Nisrine Chraibi,0600830943,Témara,Bd Hassan II,Zone locale,"1 × ESSAGER Digital Display Fast Charging Power Bank 10 000 mAh — 22,5 W",299,30,329,2026-06-01
-C2605-00091,2026-05-30 10:34,Livrée,Nisrine El Idrissi,0600085079,Mohammédia,Bd Zerktouni,Autres villes du Maroc,2 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,598,50,648,2026-06-01
-C2605-00092,2026-05-30 15:11,Livrée,Hamza Kettani,0600784983,Casablanca,Av. des FAR,Autres villes du Maroc,"1 × QCY H3 Pro | 1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",818,50,868,2026-06-03
-C2605-00093,2026-05-30 16:47,Expédiée,Youssef Bennani,0600126913,Salé,"Hay Riad, rue 12",Zone locale,1 × Kieslect Actor Leading — Noir,849,30,879,
-C2605-00094,2026-05-30 21:02,Livrée,Salma Chraibi,0600200322,Témara,Bd Hassan II,Zone locale,"1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU | 2 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W",1007,30,1037,2026-06-03
-C2605-00095,2026-05-30 23:42,Livrée,Sara Chraibi,0600291855,El Jadida,Av. Mohammed V,Autres villes du Maroc,2 × JBL Tune 520BT,958,50,1008,2026-06-04
-C2605-00096,2026-05-31 17:55,Livrée,Ghita Bouzid,0600557574,Casablanca,Av. Mohammed V,Autres villes du Maroc,1 × Goui G-Pods Plus | 1 × Anker USB-C vers USB-C tressé 100 W | 2 × Anker Zolo USB-C vers USB-C tressé 240 W,647,50,697,2026-06-04
-C2605-00097,2026-05-31 18:49,Livrée,Ilyas Kettani,0600807227,Kénitra,Av. Mohammed V,Autres villes du Maroc,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,249,50,299,2026-06-04
-C2605-00098,2026-05-31 19:45,Livrée,Zakaria Sefrioui,0600835438,Salé,Av. des FAR,Zone locale,2 × Samsung Power Adapter 45 W avec câble,658,30,688,2026-06-05
-C2606-00099,2026-06-02 11:17,Annulée,Kenza Amrani,0600756393,Mohammédia,Rue Ibn Sina,Autres villes du Maroc,1 × QCY H3 Pro | 1 × Kieslect Actor Leading — Noir | 1 × Goui GaN 20,1497,50,1547,
-C2606-00100,2026-06-03 20:04,Livrée,Rania El Fassi,0600149926,Témara,Av. Mohammed V,Zone locale,2 × QCY T13 Pro,498,30,528,2026-06-08
-C2606-00101,2026-06-03 20:12,Livrée,Zakaria Bennani,0600184226,Agadir,Av. Mohammed V,Autres villes du Maroc,"1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU | 2 × ESSAGER Digital Display Fast Charging Power Bank 10 000 mAh — 22,5 W",847,50,897,2026-06-07
-C2606-00102,2026-06-04 08:04,Expédiée,Mehdi El Mansouri,0600123989,Fès,Rue Ibn Sina,Autres villes du Maroc,"1 × Riversong Hercules C6 | 1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",418,50,468,
-C2606-00103,2026-06-04 08:18,Annulée,Othmane El Idrissi,0600707543,Kénitra,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Goui GaN 20 | 2 × Goui Pen Stylus pour iPad,947,50,997,
-C2606-00104,2026-06-04 10:46,Livrée,Houda El Mansouri,0600617837,Salé,"Hay Riad, rue 12",Zone locale,1 × QCY Crossky C30,379,30,409,
-C2606-00105,2026-06-06 12:15,Livrée,Reda Sefrioui,0600976855,Casablanca,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × ANKER soundcore R50i — Blanc,299,50,349,2026-06-10
-C2606-00106,2026-06-06 20:19,Livrée,Karim El Fassi,0600992252,Témara,"Hay Riad, rue 12",Zone locale,1 × Samsung Power Adapter 25 W,139,30,169,2026-06-09
-C2606-00107,2026-06-07 20:45,Livrée,Imane Zouaoui,0600920369,Agadir,"Hay Riad, rue 12",Autres villes du Maroc,1 × QCY T13 Pro | 1 × Riversong Motive 10 GT — Noir,848,50,898,2026-06-10
-C2606-00108,2026-06-08 18:01,Livrée,Zakaria Alaoui,0600020390,El Jadida,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Samsung Power Adapter 25 W,139,50,189,2026-06-13
-C2606-00109,2026-06-08 19:53,Livrée,Houda Naciri,0600566971,Tanger,Bd Zerktouni,Autres villes du Maroc,2 × JBL Tune 520BT,958,50,1008,2026-06-11
-C2606-00110,2026-06-08 21:17,Annulée,Sara El Amrani,0600854061,El Jadida,Rue Ibn Sina,Autres villes du Maroc,1 × USAMS Fast Charger Kit PD 20 W,129,50,179,
-C2606-00111,2026-06-09 15:53,Livrée,Rania Tazi,0600688051,Kénitra,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,2 × QCY T13 Pro,498,50,548,2026-06-12
-C2606-00112,2026-06-09 19:04,Livrée,Salma Sefrioui,0600655935,Salé,Bd Zerktouni,Zone locale,1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,249,30,279,2026-06-12
-C2606-00113,2026-06-10 19:33,Livrée,Sara Amrani,0600305361,Khémisset,Av. des FAR,Autres villes du Maroc,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",319,50,369,2026-06-13
-C2606-00114,2026-06-10 20:12,Livrée,Loubna Lahlou,0600530794,Tanger,Bd Hassan II,Autres villes du Maroc,2 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray | 1 × JBL Tune 520BT,1177,50,1227,2026-06-13
-C2606-00115,2026-06-12 15:36,Annulée,Salma Berrada,0600991955,Salé,Bd Hassan II,Zone locale,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,299,30,329,
-C2606-00116,2026-06-13 09:09,Livrée,Nisrine Rami,0600639716,Salé,"Lotissement Al Wifaq, n° 45",Zone locale,1 × Riversong Hercules C6,99,30,129,2026-06-16
-C2606-00117,2026-06-13 16:48,Livrée,Khadija Chraibi,0600875376,Fès,Bd Hassan II,Autres villes du Maroc,1 × UGREEN Studio Plus,299,50,349,
-C2606-00118,2026-06-14 09:11,Expédiée,Kenza Amrani,0600528262,Salé,"Lotissement Al Wifaq, n° 45",Zone locale,1 × Kieslect Actor Leading — Noir,849,30,879,
-C2606-00119,2026-06-14 11:57,Livrée,Zakaria El Mansouri,0600836672,Témara,Av. Mohammed V,Zone locale,1 × Kieslect Pura ELE — Rose | 1 × Kieslect Actor Leading — Noir,1348,30,1378,2026-06-18
-C2606-00120,2026-06-14 17:07,Annulée,Ghita El Amrani,0600391053,Meknès,"Hay Riad, rue 12",Autres villes du Maroc,1 × UGREEN Studio Plus,299,50,349,
-C2606-00121,2026-06-17 08:32,Livrée,Anas El Fassi,0600637824,Témara,Rue Ibn Sina,Zone locale,1 × Anker USB-C vers USB-C tressé 100 W | 2 × Goui GaN 20 | 1 × QCY T13 Pro,637,30,667,2026-06-19
-C2606-00122,2026-06-18 11:02,Livrée,Bilal Benali,0600306128,Salé,Bd Hassan II,Zone locale,1 × SOUNDPEATS C30,279,30,309,2026-06-22
-C2606-00123,2026-06-19 16:37,Livrée,Rania Zouaoui,0600317390,Rabat,Rue Ibn Sina,Zone locale,"1 × ESSAGER Digital Display Fast Charging Power Bank 10 000 mAh — 22,5 W",299,30,329,2026-06-22
-C2606-00124,2026-06-19 20:32,Livrée,Omar Ouazzani,0600946120,Témara,Av. des FAR,Zone locale,2 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,498,30,528,2026-06-22
-C2606-00125,2026-06-19 20:48,Livrée,Houda Sefrioui,0600877310,Kénitra,Av. Mohammed V,Autres villes du Maroc,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,299,50,349,2026-06-24
-C2606-00126,2026-06-19 21:15,Livrée,Reda Bennani,0600763023,Tétouan,Av. des FAR,Autres villes du Maroc,2 × Riversong PowerKub G65 Pro 65 W,498,50,548,2026-06-22
-C2606-00127,2026-06-20 15:57,Livrée,Bilal Naciri,0600221546,Kénitra,Bd Zerktouni,Autres villes du Maroc,1 × Kieslect Pura ELE — Rose,499,50,549,2026-06-25
-C2606-00128,2026-06-20 17:30,Livrée,Zakaria Amrani,0600103538,Salé,"Quartier Agdal, rue Oued Fès",Zone locale,1 × UGREEN Zapix 20 W,149,30,179,2026-06-24
-C2606-00129,2026-06-20 17:57,Livrée,Soufiane Alaoui,0600578992,El Jadida,Av. des FAR,Autres villes du Maroc,1 × Riversong Motive Glow — Rose Gold,499,50,549,2026-06-24
-C2606-00130,2026-06-20 18:10,Livrée,Zakaria Amrani,0600114578,Rabat,Bd Zerktouni,Zone locale,1 × Anker 322 USB-C vers USB-C tressé 60 W | 1 × RIVERSONG Rhythm M6,398,30,428,2026-06-25
-C2606-00131,2026-06-21 01:53,Livrée,Rania Chraibi,0600625337,Tétouan,Bd Zerktouni,Autres villes du Maroc,1 × Riversong Vision 20SE Pro — 20 000 mAh | 1 × ANKER soundcore R50i NC,698,50,748,2026-06-23
-C2606-00132,2026-06-21 10:52,Livrée,Amine El Fassi,0600091325,Tétouan,Av. des FAR,Autres villes du Maroc,1 × Anker USB-A vers USB-C tressé | 1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,338,50,388,2026-06-25
-C2606-00133,2026-06-21 14:12,Expédiée,Adil Lahlou,0600179872,Meknès,"Hay Riad, rue 12",Autres villes du Maroc,2 × UGREEN Zapix 20 W,298,50,348,
-C2606-00134,2026-06-21 23:01,Livrée,Zakaria Chraibi,0600869842,Mohammédia,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Riversong Motive Glow — Rose Gold | 2 × Samsung Power Adapter 25 W,777,50,827,2026-06-25
-C2606-00135,2026-06-22 11:23,Livrée,Nadia El Fassi,0600588835,Salé,"Quartier Agdal, rue Oued Fès",Zone locale,2 × SOUNDPEATS C30,558,30,588,2026-06-27
-C2606-00136,2026-06-22 11:57,Livrée,Othmane Ouazzani,0600778529,Salé,Rue Ibn Sina,Zone locale,1 × Anker Zolo 30 W,220,30,250,
-C2606-00137,2026-06-22 14:04,Livrée,Anas El Amrani,0600878521,Oujda,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,2 × Riversong Motive 10 GT — Noir,1198,50,1248,2026-06-25
-C2606-00138,2026-06-23 20:06,Livrée,Othmane Berrada,0600035397,Témara,Av. Mohammed V,Zone locale,1 × Riversong Motive Glow — Rose Gold,499,30,529,2026-06-26
-C2606-00139,2026-06-24 14:51,Livrée,Nadia Amrani,0600509134,Rabat,Rue Ibn Sina,Zone locale,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,249,30,279,2026-06-26
-C2606-00140,2026-06-24 15:00,Livrée,Ghita El Mansouri,0600306286,Agadir,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Anker 322 USB-C vers USB-C tressé 60 W,99,50,149,2026-06-29
-C2606-00141,2026-06-24 15:45,Livrée,Hamza Ouazzani,0600538827,Tanger,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Kieslect Balance 3 Pro — Noir,349,50,399,2026-06-26
-C2606-00142,2026-06-25 11:51,Livrée,Imane Kettani,0600421073,Agadir,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,249,50,299,2026-06-29
-C2606-00143,2026-06-25 21:52,Livrée,Fatima Zahra El Amrani,0600516112,Tanger,Rue Ibn Sina,Autres villes du Maroc,1 × Riversong SafeKub D3 20 W | 1 × Kieslect Actor Leading — Noir,948,50,998,2026-06-30
-C2606-00144,2026-06-27 09:42,Livrée,Ayoub Haddad,0600596632,Agadir,Rue Ibn Sina,Autres villes du Maroc,1 × Goui G-Pods Plus | 1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,508,50,558,2026-07-01
-C2606-00145,2026-06-28 10:46,Livrée,Omar El Mansouri,0600334532,Rabat,Bd Hassan II,Zone locale,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",319,30,349,2026-07-01
-C2606-00146,2026-06-28 20:34,Expédiée,Loubna Lahlou,0600179907,Mohammédia,Rue Ibn Sina,Autres villes du Maroc,1 × Samsung Power Adapter 45 W avec câble,329,50,379,
-C2606-00147,2026-06-29 18:03,Livrée,Zakaria Naciri,0600747959,Casablanca,Bd Hassan II,Autres villes du Maroc,1 × Kieslect Actor Leading — Noir,849,50,899,2026-07-04
-C2606-00148,2026-06-30 06:48,Expédiée,Ghita Kettani,0600742535,Meknès,Bd Hassan II,Autres villes du Maroc,1 × Kieslect Pura ELE — Rose,499,50,549,
-C2606-00149,2026-06-30 07:16,Livrée,Nisrine Alaoui,0600369521,El Jadida,"Hay Riad, rue 12",Autres villes du Maroc,"1 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W",379,50,429,2026-07-03
-C2607-00150,2026-07-01 18:25,Livrée,Fatima Zahra Haddad,0600614485,Marrakech,Bd Hassan II,Autres villes du Maroc,1 × Samsung Power Adapter 25 W | 1 × JBL Tune 520BT,618,50,668,
-C2607-00151,2026-07-01 22:33,Livrée,Amine Ouazzani,0600341077,Kénitra,Av. des FAR,Autres villes du Maroc,1 × USAMS Fast Charger Kit PD 20 W,129,50,179,2026-07-05
-C2607-00152,2026-07-02 17:59,Livrée,Loubna Sefrioui,0600499559,Rabat,Rue Ibn Sina,Zone locale,1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,249,30,279,2026-07-06
-C2607-00153,2026-07-03 00:17,Livrée,Amine El Mansouri,0600063332,Salé,"Quartier Agdal, rue Oued Fès",Zone locale,1 × Riversong Motive 10 GT — Noir,599,30,629,2026-07-05
-C2607-00154,2026-07-03 19:53,Expédiée,Youssef El Idrissi,0600650918,Salé,"Hay Riad, rue 12",Zone locale,1 × Anker USB-C vers USB-C tressé 100 W,90,30,120,
-C2607-00155,2026-07-03 20:46,Livrée,Adil Bouzid,0600843644,Fès,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Riversong Motive Glow — Rose Gold | 1 × Goui G-Pods Plus,758,50,808,2026-07-06
-C2607-00156,2026-07-04 14:43,Livrée,Ghita Benali,0600220074,Khémisset,Bd Hassan II,Autres villes du Maroc,1 × UGREEN Studio Plus,299,50,349,2026-07-08
-C2607-00157,2026-07-04 16:09,Livrée,Imane Haddad,0600529924,Casablanca,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,"2 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",638,50,688,2026-07-09
-C2607-00158,2026-07-04 18:00,Annulée,Othmane El Amrani,0600898852,Mohammédia,Rue Ibn Sina,Autres villes du Maroc,1 × QCY H3 Pro,499,50,549,
-C2607-00159,2026-07-05 17:54,Livrée,Zakaria Naciri,0600530987,Meknès,Av. Mohammed V,Autres villes du Maroc,1 × ANKER soundcore R50i NC,399,50,449,2026-07-10
-C2607-00160,2026-07-06 18:38,Annulée,Adil Kettani,0600497366,Khémisset,Bd Zerktouni,Autres villes du Maroc,"1 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W",379,50,429,
-C2607-00161,2026-07-08 06:54,Annulée,Ghita Kettani,0600845467,Salé,Rue Ibn Sina,Zone locale,1 × Goui GaN 20,149,30,179,
-C2607-00162,2026-07-08 11:26,Livrée,Imane El Idrissi,0600959931,Khémisset,Av. Mohammed V,Autres villes du Maroc,1 × Riversong Lotus 10 | 1 × QCY T13 Pro | 1 × Kieslect Pura ELE — Rose,817,50,867,2026-07-13
-C2607-00163,2026-07-09 15:57,Livrée,Khadija Alaoui,0600121235,Salé,"Quartier Agdal, rue Oued Fès",Zone locale,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",319,30,349,2026-07-13
-C2607-00164,2026-07-09 18:38,Livrée,Hamza Bouzid,0600316026,Salé,Bd Zerktouni,Zone locale,1 × UGREEN LightBuds Magic | 1 × Riversong PowerKub G65 Pro 65 W,828,30,858,2026-07-12
-C2607-00165,2026-07-09 19:20,Livrée,Khadija Rami,0600013947,Salé,"Lotissement Al Wifaq, n° 45",Zone locale,2 × RIVERSONG Rhythm M6,598,30,628,2026-07-14
-C2607-00166,2026-07-10 09:30,Livrée,Omar Rami,0600378282,Fès,Av. Mohammed V,Autres villes du Maroc,2 × Riversong Motive 10 GT — Noir | 1 × Kieslect Pura ELE — Rose,1697,50,1747,2026-07-14
-C2607-00167,2026-07-10 17:05,Livrée,Houda Rami,0600886111,Kénitra,Bd Hassan II,Autres villes du Maroc,"1 × ESSAGER Digital Display Fast Charging Power Bank 10 000 mAh — 22,5 W",299,50,349,2026-07-14
-C2607-00168,2026-07-11 15:08,Livrée,Karim Sefrioui,0600446619,Rabat,"Quartier Agdal, rue Oued Fès",Zone locale,1 × QCY H3 Pro,499,30,529,2026-07-14
-C2607-00169,2026-07-11 16:57,Livrée,Mehdi Ouazzani,0600748170,Marrakech,Rue Ibn Sina,Autres villes du Maroc,1 × Xiaomi TV Box S (3e génération) 4K,699,50,749,2026-07-15
-C2607-00170,2026-07-11 20:31,Livrée,Hamza Benali,0600045358,Rabat,"Hay Riad, rue 12",Zone locale,1 × Anker Zolo USB-C vers USB-C tressé 240 W,149,30,179,2026-07-14
-C2607-00171,2026-07-11 20:55,Livrée,Adil Haddad,0600827148,El Jadida,Rue Ibn Sina,Autres villes du Maroc,1 × QCY T13 Pro,249,50,299,2026-07-14
-C2607-00172,2026-07-11 22:58,Livrée,Hamza Haddad,0600805013,Témara,Bd Zerktouni,Zone locale,"1 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W",379,30,409,2026-07-16
-C2607-00173,2026-07-12 07:50,Expédiée,Rania Naciri,0600116917,Salé,Av. Mohammed V,Zone locale,1 × ANKER soundcore R50i — Blanc | 2 × JBL Tune 520BT,1257,30,1287,
-C2607-00174,2026-07-12 19:36,Livrée,Nisrine Haddad,0600753783,Salé,Av. des FAR,Zone locale,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,349,30,379,2026-07-17
-C2607-00175,2026-07-12 20:28,Annulée,Rania Ouazzani,0600699538,Salé,"Hay Riad, rue 12",Zone locale,2 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,498,30,528,
-C2607-00176,2026-07-13 07:28,Livrée,Sara Bouzid,0600523540,Témara,Rue Ibn Sina,Zone locale,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,249,30,279,
-C2607-00177,2026-07-13 18:49,Livrée,Ayoub El Idrissi,0600332154,Salé,Av. Mohammed V,Zone locale,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,249,30,279,2026-07-18
-C2607-00178,2026-07-14 20:15,Expédiée,Anas El Amrani,0600290194,Salé,"Lotissement Al Wifaq, n° 45",Zone locale,2 × Anker Zolo USB-C vers USB-C tressé 240 W | 1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,647,30,677,
-C2607-00179,2026-07-15 11:43,Livrée,Hajar Alaoui,0600123489,Fès,Bd Zerktouni,Autres villes du Maroc,1 × Space Pro,570,50,620,2026-07-18
-C2607-00180,2026-07-16 03:27,Livrée,Fatima Zahra Rami,0600875575,Témara,Bd Hassan II,Zone locale,1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir | 1 × QCY Crossky C30,628,30,658,2026-07-18
-C2607-00181,2026-07-19 00:02,Livrée,Hamza Haddad,0600501349,Salé,Av. Mohammed V,Zone locale,2 × UGREEN Studio Plus,598,30,628,2026-07-23
-C2607-00182,2026-07-19 08:49,Livrée,Salma Tazi,0600034057,Salé,Av. Mohammed V,Zone locale,1 × QCY T13 Pro,249,30,279,2026-07-23
-C2607-00183,2026-07-20 20:14,Expédiée,Anas Berrada,0600242200,Agadir,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Riversong SafeKub D3 20 W,99,50,149,
-C2607-00184,2026-07-21 12:54,Livrée,Nisrine Rami,0600255585,Mohammédia,Bd Hassan II,Autres villes du Maroc,1 × Riversong Motive Glow — Rose Gold,499,50,549,2026-07-23
-C2607-00185,2026-07-21 21:50,Livrée,Zakaria Berrada,0600427456,Salé,Bd Zerktouni,Zone locale,1 × JBL Tune 520BT,479,30,509,2026-07-26
-C2607-00186,2026-07-22 19:24,Annulée,Soufiane Ouazzani,0600358966,Salé,Av. des FAR,Zone locale,1 × Riversong Motive 10 GT — Noir | 1 × Anker USB-C vers USB-C tressé 100 W,689,30,719,
-C2607-00187,2026-07-23 21:50,Annulée,Karim Bennani,0600288039,Agadir,Av. Mohammed V,Autres villes du Maroc,2 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,498,50,548,
-C2607-00188,2026-07-24 14:31,Livrée,Kenza Naciri,0600844001,Salé,Bd Hassan II,Zone locale,1 × Samsung Power Adapter 25 W | 1 × ANKER soundcore R50i — Blanc,438,30,468,2026-07-27
-C2607-00189,2026-07-25 10:29,Livrée,Loubna El Mansouri,0600353162,Tanger,Av. Mohammed V,Autres villes du Maroc,1 × Riversong Motive Glow — Rose Gold,499,50,549,
-C2607-00190,2026-07-25 22:49,Livrée,Hajar Benali,0600999706,Agadir,Bd Zerktouni,Autres villes du Maroc,"1 × Apple Watch Series 11 GPS — 46 mm, aluminium noir de jais, bracelet Sport noir M/L | 1 × Goui GaN 20",4348,50,4398,2026-07-30
-C2607-00191,2026-07-27 08:20,Livrée,Zakaria Naciri,0600385743,Témara,Av. Mohammed V,Zone locale,1 × Space Pro | 1 × JBL Tune 520BT,1049,30,1079,2026-07-30
-C2607-00192,2026-07-27 13:19,Annulée,Mehdi Kettani,0600534307,Marrakech,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Riversong SafeKub D3 20 W,99,50,149,
-C2607-00193,2026-07-28 22:51,Livrée,Amine Naciri,0600040799,Salé,Rue Ibn Sina,Zone locale,1 × Goui Pen Stylus pour iPad,399,30,429,2026-07-31
-C2607-00194,2026-07-31 08:04,Livrée,Youssef El Amrani,0600167426,Tanger,"Hay Riad, rue 12",Autres villes du Maroc,1 × QCY MeloBuds Pro,399,50,449,2026-08-04
-C2607-00195,2026-07-31 12:41,Annulée,Zakaria Alaoui,0600699903,Khémisset,Rue Ibn Sina,Autres villes du Maroc,1 × Goui GaN 20,149,50,199,
-C2608-00196,2026-08-01 10:30,Annulée,Imane El Amrani,0600570571,Salé,Bd Hassan II,Zone locale,1 × Samsung Power Adapter 45 W avec câble,329,30,359,
-C2608-00197,2026-08-01 10:48,Livrée,Ilyas El Mansouri,0600716221,Rabat,Av. des FAR,Zone locale,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,349,30,379,2026-08-03
-C2608-00198,2026-08-02 09:57,Livrée,Ilyas El Mansouri,0600071637,Rabat,"Quartier Agdal, rue Oued Fès",Zone locale,2 × QCY H3 Pro,998,30,1028,2026-08-05
-C2608-00199,2026-08-02 19:04,Livrée,Ayoub Naciri,0600837664,Casablanca,Bd Zerktouni,Autres villes du Maroc,1 × JBL Tune 520BT,479,50,529,2026-08-05
-C2608-00200,2026-08-03 12:05,Livrée,Ilyas Rami,0600273985,Témara,Av. Mohammed V,Zone locale,1 × Riversong Motive Glow — Rose Gold,499,30,529,2026-08-06
-C2608-00201,2026-08-04 04:17,Livrée,Houda Berrada,0600846502,Salé,"Lotissement Al Wifaq, n° 45",Zone locale,2 × Riversong Motive Glow — Rose Gold,998,30,1028,2026-08-06
-C2608-00202,2026-08-04 08:14,Livrée,Asmae El Mansouri,0600620574,Témara,Bd Zerktouni,Zone locale,2 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,498,30,528,2026-08-06
-C2608-00203,2026-08-04 12:52,Expédiée,Houda Chraibi,0600265568,Salé,"Hay Riad, rue 12",Zone locale,1 × Xiaomi TV Box S (3e génération) 4K | 1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,998,30,1028,
-C2608-00204,2026-08-04 17:39,Livrée,Loubna Chraibi,0600610869,Témara,"Quartier Agdal, rue Oued Fès",Zone locale,1 × Riversong Motive 10 GT — Noir,599,30,629,2026-08-06
-C2608-00205,2026-08-05 11:32,Livrée,Reda Rami,0600831009,Kénitra,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Anker 322 USB-C vers USB-C tressé 60 W,99,50,149,2026-08-09
-C2608-00206,2026-08-05 15:26,Livrée,Loubna Alaoui,0600926057,Tanger,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × JBL Tune 520BT,479,50,529,2026-08-08
-C2608-00207,2026-08-05 15:42,Livrée,Loubna Berrada,0600511627,Salé,"Hay Riad, rue 12",Zone locale,2 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,598,30,628,2026-08-10
-C2608-00208,2026-08-05 17:44,Livrée,Soufiane El Fassi,0600161999,Témara,"Quartier Agdal, rue Oued Fès",Zone locale,1 × UGREEN Studio Plus,299,30,329,
-C2608-00209,2026-08-05 19:18,Livrée,Kenza Haddad,0600188056,Salé,Av. des FAR,Zone locale,2 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray | 1 × Anker USB-C vers USB-C tressé 100 W | 1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,1037,30,1067,2026-08-09
-C2608-00210,2026-08-05 20:24,Livrée,Hajar Chraibi,0600748938,Salé,Bd Hassan II,Zone locale,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray | 1 × JBL Tune 520BT,828,30,858,2026-08-09
-C2608-00211,2026-08-06 19:57,Livrée,Reda Zouaoui,0600431682,Agadir,Av. des FAR,Autres villes du Maroc,1 × ANKER soundcore R50i — Noir | 1 × Xiaomi TV Box S (3e génération) 4K,998,50,1048,2026-08-09
-C2608-00212,2026-08-06 22:20,Livrée,Ayoub El Amrani,0600723185,El Jadida,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,2 × Anker USB-A vers USB-C tressé,178,50,228,2026-08-09
-C2608-00213,2026-08-07 11:49,Annulée,Khadija El Idrissi,0600263860,Meknès,Av. des FAR,Autres villes du Maroc,"2 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W | 1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh",1007,50,1057,
-C2608-00214,2026-08-07 21:41,Livrée,Omar Bouzid,0600752473,Khémisset,"Hay Riad, rue 12",Autres villes du Maroc,1 × JBL Tune 520BT,479,50,529,2026-08-12
-C2608-00215,2026-08-08 05:28,Livrée,Omar El Amrani,0600258242,Rabat,Bd Zerktouni,Zone locale,1 × ANKER soundcore R50i — Noir,299,30,329,2026-08-10
-C2608-00216,2026-08-09 09:08,Livrée,Adil Amrani,0600959023,Témara,"Quartier Agdal, rue Oued Fès",Zone locale,1 × Anker Zolo USB-C vers USB-C tressé 240 W | 2 × Xiaomi TV Box S (3e génération) 4K,1547,30,1577,2026-08-13
-C2608-00217,2026-08-09 11:35,Annulée,Zakaria Benali,0600413138,Meknès,Av. des FAR,Autres villes du Maroc,1 × Anker 322 USB-C vers USB-C tressé 60 W | 1 × Xiaomi TV Box S (3e génération) 4K,798,50,848,
-C2608-00218,2026-08-10 10:42,Livrée,Kenza Amrani,0600070633,Salé,Bd Hassan II,Zone locale,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh | 1 × QCY H3 Pro,748,30,778,2026-08-13
-C2608-00219,2026-08-10 21:18,Livrée,Othmane Ouazzani,0600305491,Salé,Bd Hassan II,Zone locale,1 × QCY T13 Pro,249,30,279,2026-08-14
-C2608-00220,2026-08-12 09:43,Livrée,Rania Benali,0600247517,Rabat,Av. Mohammed V,Zone locale,1 × QCY H3 Pro,499,30,529,2026-08-15
-C2608-00221,2026-08-12 13:49,Expédiée,Reda Zouaoui,0600732257,Témara,"Quartier Agdal, rue Oued Fès",Zone locale,1 × QCY T13 Pro,249,30,279,
-C2608-00222,2026-08-14 06:43,Livrée,Nisrine Benali,0600633974,Salé,Rue Ibn Sina,Zone locale,1 × QCY T13 Pro,249,30,279,
-C2608-00223,2026-08-14 09:41,Expédiée,Karim Rami,0600359266,Kénitra,Av. Mohammed V,Autres villes du Maroc,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",319,50,369,
-C2608-00224,2026-08-14 10:47,Livrée,Rania Benali,0600602292,Kénitra,"Hay Riad, rue 12",Autres villes du Maroc,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU | 1 × Kieslect Pura ELE — Rose,798,50,848,2026-08-17
-C2608-00225,2026-08-15 13:44,Annulée,Zakaria Zouaoui,0600012625,Témara,"Quartier Agdal, rue Oued Fès",Zone locale,1 × Space Pro | 2 × ANKER soundcore R50i — Blanc | 1 × USAMS Fast Charger Kit PD 20 W,1297,30,1327,
-C2608-00226,2026-08-15 22:52,Livrée,Ilyas Tazi,0600997495,Rabat,Bd Zerktouni,Zone locale,1 × QCY H3 Pro,499,30,529,2026-08-18
-C2608-00227,2026-08-15 23:24,Livrée,Fatima Zahra Ouazzani,0600551814,Tanger,Rue Ibn Sina,Autres villes du Maroc,"1 × ESSAGER Digital Display Fast Charging Power Bank 10 000 mAh — 22,5 W",299,50,349,2026-08-19
-C2608-00228,2026-08-16 14:44,Livrée,Kenza Chraibi,0600530316,Fès,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Anker 322 USB-C vers USB-C tressé 60 W,99,50,149,2026-08-19
-C2608-00229,2026-08-16 15:17,Livrée,Hamza El Amrani,0600470463,Salé,"Quartier Agdal, rue Oued Fès",Zone locale,1 × QCY H3 Pro,499,30,529,2026-08-19
-C2608-00230,2026-08-16 15:20,Livrée,Othmane Bouzid,0600969286,Témara,Av. des FAR,Zone locale,1 × Goui GaN 35 Plus,179,30,209,2026-08-20
-C2608-00231,2026-08-16 19:25,Livrée,Rania Bouzid,0600251391,Salé,Av. Mohammed V,Zone locale,1 × Anker 322 USB-C vers USB-C tressé 60 W | 1 × ANKER soundcore R50i — Blanc,398,30,428,2026-08-21
-C2608-00232,2026-08-16 20:18,Livrée,Khadija El Amrani,0600573446,Salé,Rue Ibn Sina,Zone locale,1 × Riversong Lotus 10 | 1 × Riversong Motive 10 GT — Noir,668,30,698,2026-08-20
-C2608-00233,2026-08-16 20:26,Livrée,Houda El Idrissi,0600086782,Rabat,Av. des FAR,Zone locale,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,249,30,279,2026-08-18
-C2608-00234,2026-08-19 09:52,Annulée,Ilyas Kettani,0600042683,Agadir,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Xiaomi TV Box S (3e génération) 4K,699,50,749,
-C2608-00235,2026-08-19 19:50,Expédiée,Khadija Ouazzani,0600376238,Salé,Av. des FAR,Zone locale,"1 × ESSAGER Digital Display Fast Charging Power Bank 10 000 mAh — 22,5 W",299,30,329,
-C2608-00236,2026-08-20 11:23,Expédiée,Reda Ouazzani,0600884903,Salé,Bd Hassan II,Zone locale,1 × Xiaomi TV Box S (3e génération) 4K,699,30,729,
-C2608-00237,2026-08-20 16:21,Annulée,Adil Bennani,0600910646,Salé,Av. des FAR,Zone locale,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,349,30,379,
-C2608-00238,2026-08-20 20:50,Livrée,Reda El Idrissi,0600428849,Témara,Rue Ibn Sina,Zone locale,1 × Anker USB-A vers USB-C tressé,89,30,119,2026-08-24
-C2608-00239,2026-08-20 21:17,Livrée,Bilal Chraibi,0600818532,Kénitra,Bd Hassan II,Autres villes du Maroc,1 × Riversong Motive 10 GT — Noir | 1 × Goui GaN 20,748,50,798,2026-08-24
-C2608-00240,2026-08-22 17:26,Livrée,Fatima Zahra Alaoui,0600309658,Témara,Bd Hassan II,Zone locale,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,299,30,329,2026-08-27
-C2608-00241,2026-08-24 10:40,Livrée,Kenza Bennani,0600019350,Fès,Bd Zerktouni,Autres villes du Maroc,1 × Samsung Power Adapter 45 W avec câble | 2 × Goui Pen Stylus pour iPad,1127,50,1177,2026-08-28
-C2608-00242,2026-08-24 11:33,Livrée,Anas Berrada,0600464047,Témara,"Hay Riad, rue 12",Zone locale,1 × Anker USB-A vers USB-C tressé,89,30,119,2026-08-28
-C2608-00243,2026-08-24 11:49,Livrée,Adil El Amrani,0600029982,Oujda,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × UGREEN Studio Plus,299,50,349,2026-08-27
-C2608-00244,2026-08-24 12:45,Livrée,Loubna Alaoui,0600358432,Mohammédia,Av. Mohammed V,Autres villes du Maroc,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh | 1 × ANKER soundcore R50i — Blanc,548,50,598,2026-08-27
-C2608-00245,2026-08-24 13:08,Livrée,Fatima Zahra El Fassi,0600686565,Meknès,Bd Zerktouni,Autres villes du Maroc,1 × Riversong PowerKub G65 Pro 65 W,249,50,299,2026-08-28
-C2608-00246,2026-08-24 16:26,Livrée,Kenza El Idrissi,0600815549,Agadir,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Anker USB-C vers USB-C tressé 100 W,90,50,140,2026-08-26
-C2608-00247,2026-08-24 18:54,Livrée,Kenza Zouaoui,0600016008,Rabat,Bd Hassan II,Zone locale,1 × USAMS Fast Charger Kit PD 20 W,129,30,159,2026-08-28
-C2608-00248,2026-08-24 21:02,Livrée,Fatima Zahra Haddad,0600778034,Rabat,Av. des FAR,Zone locale,2 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh | 1 × QCY Air — Écouteurs sans fil | 1 × Riversong Motive Glow — Rose Gold,1176,30,1206,2026-08-28
-C2608-00249,2026-08-25 09:26,Livrée,Fatima Zahra El Mansouri,0600827684,Casablanca,Av. des FAR,Autres villes du Maroc,1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,249,50,299,2026-08-27
-C2608-00250,2026-08-25 09:50,Annulée,Sara Alaoui,0600295602,Tanger,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,249,50,299,
-C2608-00251,2026-08-25 10:11,Annulée,Hamza Alaoui,0600609460,Rabat,"Lotissement Al Wifaq, n° 45",Zone locale,1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,249,30,279,
-C2608-00252,2026-08-25 16:06,Livrée,Bilal Haddad,0600783707,El Jadida,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,"2 × USAMS — Chargeur GaN 65 W EU noir, 3 ports | 1 × Goui Pen Stylus pour iPad | 1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU",1336,50,1386,2026-08-27
-C2608-00253,2026-08-26 13:15,Annulée,Nisrine Tazi,0600163231,Rabat,Bd Zerktouni,Zone locale,2 × Xiaomi TV Box S (3e génération) 4K | 1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,1647,30,1677,
-C2608-00254,2026-08-26 18:12,Livrée,Youssef Bennani,0600792085,Témara,"Hay Riad, rue 12",Zone locale,1 × Kieslect Balance 3 Pro — Noir,349,30,379,
-C2608-00255,2026-08-27 05:43,Livrée,Amine Kettani,0600363903,Salé,Av. des FAR,Zone locale,2 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,498,30,528,2026-08-31
-C2608-00256,2026-08-28 06:23,Livrée,Salma Kettani,0600879163,Fès,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × QCY H3 Pro | 1 × Anker 322 USB-C vers USB-C tressé 60 W | 2 × Kieslect Pura ELE — Rose,1596,50,1646,2026-08-30
-C2608-00257,2026-08-29 18:16,Livrée,Youssef El Amrani,0600468144,Casablanca,"Hay Riad, rue 12",Autres villes du Maroc,2 × Goui G-Pods Plus | 2 × SOUNDPEATS C30,1076,50,1126,2026-09-01
-C2608-00258,2026-08-29 21:26,Livrée,Meryem Benali,0600471260,Kénitra,Av. des FAR,Autres villes du Maroc,1 × QCY H3 Pro | 2 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,997,50,1047,2026-09-01
-C2608-00259,2026-08-30 06:24,Annulée,Salma Chraibi,0600944206,Kénitra,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × QCY H3 Pro,499,50,549,
-C2608-00260,2026-08-30 13:27,Expédiée,Kenza Bouzid,0600455121,Mohammédia,Av. des FAR,Autres villes du Maroc,1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU | 1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,548,50,598,
-C2608-00261,2026-08-30 18:17,Livrée,Nadia El Fassi,0600606154,Mohammédia,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × SOUNDPEATS Air5 Pro,649,50,699,2026-09-02
-C2608-00262,2026-08-30 19:56,Livrée,Rania Sefrioui,0600750681,Salé,Rue Ibn Sina,Zone locale,1 × SOUNDPEATS Air5 Pro,649,30,679,2026-09-04
-C2609-00263,2026-09-01 07:54,Livrée,Ghita Naciri,0600790250,Kénitra,Av. Mohammed V,Autres villes du Maroc,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,299,50,349,2026-09-03
-C2609-00264,2026-09-01 10:02,Livrée,Asmae Ouazzani,0600733987,Tétouan,"Hay Riad, rue 12",Autres villes du Maroc,1 × Goui GaN 20 | 1 × Anker USB-C vers USB-C tressé 100 W,239,50,289,2026-09-05
-C2609-00265,2026-09-01 12:40,Livrée,Houda Chraibi,0600774652,Kénitra,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × QCY T13 Pro,249,50,299,2026-09-03
-C2609-00266,2026-09-01 21:23,Livrée,Hamza Zouaoui,0600925699,El Jadida,Rue Ibn Sina,Autres villes du Maroc,"1 × QCY H3 Pro | 2 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",1137,50,1187,2026-09-06
-C2609-00267,2026-09-02 11:27,Livrée,Bilal Ouazzani,0600788874,Salé,"Hay Riad, rue 12",Zone locale,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,299,30,329,2026-09-05
-C2609-00268,2026-09-02 11:46,Livrée,Amine Alaoui,0600783656,Tanger,Av. des FAR,Autres villes du Maroc,1 × Anker Zolo USB-C vers USB-C tressé 240 W,149,50,199,2026-09-06
-C2609-00269,2026-09-02 14:08,Expédiée,Ayoub Bennani,0600736724,Salé,"Lotissement Al Wifaq, n° 45",Zone locale,1 × Xiaomi TV Box S (3e génération) 4K,699,30,729,
-C2609-00270,2026-09-02 20:56,Livrée,Othmane Lahlou,0600101771,Rabat,"Hay Riad, rue 12",Zone locale,1 × USAMS Fast Charger Kit PD 20 W,129,30,159,2026-09-07
-C2609-00271,2026-09-04 19:00,Livrée,Karim Alaoui,0600815342,Rabat,"Quartier Agdal, rue Oued Fès",Zone locale,1 × QCY T13 Pro,249,30,279,2026-09-07
-C2609-00272,2026-09-05 12:38,Livrée,Zakaria Amrani,0600247544,Témara,Bd Hassan II,Zone locale,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,299,30,329,2026-09-09
-C2609-00273,2026-09-05 16:15,Livrée,Omar Amrani,0600005462,Kénitra,Rue Ibn Sina,Autres villes du Maroc,2 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,498,50,548,
-C2609-00274,2026-09-05 21:14,Annulée,Zakaria El Mansouri,0600646327,Casablanca,Av. Mohammed V,Autres villes du Maroc,1 × Anker Zolo 20 W,169,50,219,
-C2609-00275,2026-09-06 09:05,Expédiée,Nadia Rami,0600753721,Tétouan,Bd Zerktouni,Autres villes du Maroc,1 × ANKER soundcore R50i — Blanc | 1 × Goui GaN 20,448,50,498,
-C2609-00276,2026-09-06 20:47,Livrée,Khadija Tazi,0600430280,El Jadida,Bd Hassan II,Autres villes du Maroc,1 × ANKER soundcore R50i — Blanc | 1 × Riversong SafeKub D3 20 W | 1 × Riversong Hercules C6,497,50,547,2026-09-09
-C2609-00277,2026-09-06 21:05,Livrée,Hajar Kettani,0600724867,Meknès,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU | 1 × SOUNDPEATS Air5 Pro,898,50,948,2026-09-11
-C2609-00278,2026-09-07 07:26,Livrée,Omar El Idrissi,0600004554,Témara,Av. Mohammed V,Zone locale,"2 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W",758,30,788,
-C2609-00279,2026-09-07 10:41,Livrée,Fatima Zahra Chraibi,0600148217,Rabat,"Hay Riad, rue 12",Zone locale,2 × Anker USB-A vers USB-C tressé,178,30,208,
-C2609-00280,2026-09-08 13:29,Livrée,Zakaria Lahlou,0600779185,Salé,"Quartier Agdal, rue Oued Fès",Zone locale,1 × QCY Air — Écouteurs sans fil,179,30,209,2026-09-12
-C2609-00281,2026-09-08 14:18,Livrée,Ilyas El Fassi,0600350632,Meknès,Av. des FAR,Autres villes du Maroc,1 × Kieslect Balance 3 Pro — Noir,349,50,399,2026-09-11
-C2609-00282,2026-09-08 19:26,Annulée,Mehdi Ouazzani,0600441321,Tétouan,"Hay Riad, rue 12",Autres villes du Maroc,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,299,50,349,
-C2609-00283,2026-09-09 12:32,Annulée,Karim El Idrissi,0600734317,Salé,Av. des FAR,Zone locale,2 × Riversong Vision 20SE Pro — 20 000 mAh | 1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,897,30,927,
-C2609-00284,2026-09-09 19:57,Livrée,Amine Haddad,0600762847,Tétouan,Av. des FAR,Autres villes du Maroc,1 × Riversong Lotus 10,69,50,119,2026-09-13
-C2609-00285,2026-09-11 11:36,Livrée,Ayoub Lahlou,0600063494,Fès,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,2 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU | 1 × RIVERSONG Rhythm M6,797,50,847,2026-09-14
-C2609-00286,2026-09-12 18:05,Livrée,Loubna El Mansouri,0600934777,Marrakech,"Hay Riad, rue 12",Autres villes du Maroc,1 × JBL Tune 520BT,479,50,529,2026-09-15
-C2609-00287,2026-09-13 10:35,Livrée,Bilal El Fassi,0600633483,Salé,"Hay Riad, rue 12",Zone locale,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,249,30,279,
-C2609-00288,2026-09-13 17:11,Livrée,Bilal Rami,0600905556,Rabat,Bd Zerktouni,Zone locale,1 × Anker Zolo USB-C vers USB-C tressé 240 W | 1 × QCY Air — Écouteurs sans fil,328,30,358,2026-09-17
-C2609-00289,2026-09-14 13:29,Expédiée,Fatima Zahra Benali,0600432216,Marrakech,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × SOUNDPEATS C30 | 1 × Riversong Vision 20SE Pro — 20 000 mAh,578,50,628,
-C2609-00290,2026-09-14 20:40,Livrée,Nisrine Ouazzani,0600515328,Salé,Rue Ibn Sina,Zone locale,1 × ANKER soundcore R50i — Blanc,299,30,329,2026-09-18
-C2609-00291,2026-09-15 12:07,Livrée,Karim Alaoui,0600221197,Salé,Bd Zerktouni,Zone locale,2 × Anker Zolo USB-C vers USB-C tressé 240 W,298,30,328,2026-09-17
-C2609-00292,2026-09-15 18:58,Livrée,Meryem Bennani,0600990015,Témara,"Hay Riad, rue 12",Zone locale,1 × SOUNDPEATS C30,279,30,309,2026-09-18
-C2609-00293,2026-09-17 04:52,Livrée,Ghita Naciri,0600843364,Salé,"Quartier Agdal, rue Oued Fès",Zone locale,1 × ANKER soundcore R50i — Blanc,299,30,329,
-C2609-00294,2026-09-18 08:04,Expédiée,Ilyas Bennani,0600408136,Fès,"Hay Riad, rue 12",Autres villes du Maroc,1 × ANKER soundcore R50i — Blanc | 1 × UGREEN LightBuds Magic,878,50,928,
-C2609-00295,2026-09-19 15:40,Livrée,Imane El Mansouri,0600970985,Tétouan,Av. des FAR,Autres villes du Maroc,"1 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W",379,50,429,2026-09-21
-C2609-00296,2026-09-19 16:25,Livrée,Karim Rami,0600900557,Tanger,Rue Ibn Sina,Autres villes du Maroc,1 × JBL Tune 520BT,479,50,529,2026-09-22
-C2609-00297,2026-09-19 18:18,Expédiée,Reda El Idrissi,0600090820,Fès,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Anker Zolo 20 W,169,50,219,
-C2609-00298,2026-09-19 23:16,Livrée,Nadia Bennani,0600895481,El Jadida,Bd Hassan II,Autres villes du Maroc,1 × Anker Zolo 30 W,220,50,270,2026-09-24
-C2609-00299,2026-09-20 11:38,Annulée,Rania Zouaoui,0600131536,Meknès,Av. Mohammed V,Autres villes du Maroc,1 × Riversong SafeKub D3 20 W,99,50,149,
-C2609-00300,2026-09-20 19:28,Livrée,Anas El Idrissi,0600279854,Rabat,Av. des FAR,Zone locale,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,299,30,329,2026-09-23
-C2609-00301,2026-09-20 22:54,Livrée,Ayoub El Amrani,0600368059,Salé,Rue Ibn Sina,Zone locale,1 × QCY H3 Pro,499,30,529,
-C2609-00302,2026-09-21 09:08,Annulée,Fatima Zahra Chraibi,0600133976,El Jadida,Av. des FAR,Autres villes du Maroc,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",319,50,369,
-C2609-00303,2026-09-21 14:15,Livrée,Soufiane El Mansouri,0600001258,Oujda,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,2 × Xiaomi TV Box S (3e génération) 4K,1398,50,1448,2026-09-25
-C2609-00304,2026-09-22 11:37,Livrée,Ayoub Sefrioui,0600861410,Agadir,Rue Ibn Sina,Autres villes du Maroc,1 × UGREEN Studio Plus,299,50,349,2026-09-25
-C2609-00305,2026-09-22 20:22,Expédiée,Anas Tazi,0600630616,Khémisset,"Hay Riad, rue 12",Autres villes du Maroc,1 × QCY MeloBuds Pro,399,50,449,
-C2609-00306,2026-09-23 13:29,Annulée,Youssef El Fassi,0600516584,Marrakech,Bd Zerktouni,Autres villes du Maroc,1 × ANKER soundcore R50i — Blanc | 1 × Anker USB-A vers USB-C tressé,388,50,438,
-C2609-00307,2026-09-24 12:23,Livrée,Mehdi Sefrioui,0600898738,Meknès,Bd Zerktouni,Autres villes du Maroc,1 × JBL Tune 520BT,479,50,529,
-C2609-00308,2026-09-24 15:57,Livrée,Omar Haddad,0600454560,Mohammédia,Rue Ibn Sina,Autres villes du Maroc,1 × Riversong Motive 10 GT — Noir,599,50,649,2026-09-27
-C2609-00309,2026-09-24 18:24,Livrée,Imane Tazi,0600330463,Salé,Bd Zerktouni,Zone locale,1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,249,30,279,2026-09-29
-C2609-00310,2026-09-25 09:32,Annulée,Nadia El Amrani,0600665918,Salé,Rue Ibn Sina,Zone locale,1 × Goui GaN 20,149,30,179,
-C2609-00311,2026-09-26 07:02,Livrée,Anas El Fassi,0600914215,Oujda,Rue Ibn Sina,Autres villes du Maroc,1 × Kieslect Actor Leading — Noir,849,50,899,2026-09-29
-C2609-00312,2026-09-26 08:29,Livrée,Bilal Bennani,0600244099,Salé,Bd Zerktouni,Zone locale,1 × JBL Tune 520BT,479,30,509,2026-09-30
-C2609-00313,2026-09-26 14:36,Livrée,Bilal Chraibi,0600723002,Casablanca,Rue Ibn Sina,Autres villes du Maroc,1 × Kieslect Pura ELE — Rose | 2 × QCY Buds ANC,897,50,947,2026-10-01
-C2609-00314,2026-09-26 15:30,Livrée,Kenza Tazi,0600478265,Témara,Bd Zerktouni,Zone locale,1 × Riversong Motive Glow — Rose Gold | 1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh | 1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,997,30,1027,2026-09-29
-C2609-00315,2026-09-26 17:14,Livrée,Mehdi Benali,0600758812,Témara,Bd Hassan II,Zone locale,1 × SOUNDPEATS C30,279,30,309,2026-09-29
-C2609-00316,2026-09-26 18:33,Livrée,Fatima Zahra Benali,0600261834,Kénitra,Bd Hassan II,Autres villes du Maroc,2 × Samsung Power Adapter 25 W,278,50,328,
-C2609-00317,2026-09-27 09:11,Livrée,Soufiane Tazi,0600938328,Témara,"Lotissement Al Wifaq, n° 45",Zone locale,1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,249,30,279,2026-10-01
-C2609-00318,2026-09-27 15:51,Expédiée,Loubna Lahlou,0600251174,Témara,Av. Mohammed V,Zone locale,"2 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh | 1 × ESSAGER Digital Display Fast Charging Power Bank 10 000 mAh — 22,5 W",797,30,827,
-C2609-00319,2026-09-27 19:13,Livrée,Ilyas Naciri,0600119838,Salé,Bd Zerktouni,Zone locale,1 × Anker Zolo USB-C vers USB-C tressé 240 W,149,30,179,2026-10-02
-C2609-00320,2026-09-29 03:36,Livrée,Houda Tazi,0600169910,Marrakech,"Hay Riad, rue 12",Autres villes du Maroc,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",319,50,369,2026-10-02
-C2609-00321,2026-09-29 20:53,Livrée,Salma Zouaoui,0600719531,Meknès,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,"2 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",638,50,688,2026-10-04
-C2609-00322,2026-09-30 04:02,Livrée,Kenza El Idrissi,0600422493,Témara,Bd Hassan II,Zone locale,1 × Anker Zolo USB-C vers USB-C tressé 240 W,149,30,179,2026-10-04
-C2609-00323,2026-09-30 11:11,Livrée,Sara Bouzid,0600281247,Mohammédia,Bd Zerktouni,Autres villes du Maroc,1 × QCY T13 Pro,249,50,299,2026-10-02
-C2609-00324,2026-09-30 19:18,Livrée,Khadija El Amrani,0600072495,Rabat,Bd Hassan II,Zone locale,2 × Riversong SafeKub D3 20 W | 1 × Riversong Motive 10 GT — Noir,797,30,827,2026-10-04
-C2610-00325,2026-10-01 13:48,Livrée,Sara Lahlou,0600819165,Marrakech,Rue Ibn Sina,Autres villes du Maroc,2 × UGREEN LightBuds Magic | 2 × Riversong Motive Glow — Rose Gold,2156,50,2206,2026-10-04
-C2610-00326,2026-10-01 15:08,Livrée,Sara Kettani,0600511654,Tétouan,Av. Mohammed V,Autres villes du Maroc,1 × QCY T13 Pro | 1 × Goui Pen Stylus pour iPad,648,50,698,2026-10-06
-C2610-00327,2026-10-02 19:46,Annulée,Sara Tazi,0600286079,Oujda,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir | 2 × Goui G-Pods Plus,767,50,817,
-C2610-00328,2026-10-02 20:19,Livrée,Othmane Zouaoui,0600950263,Tanger,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × USAMS Fast Charger Kit PD 20 W,129,50,179,2026-10-06
-C2610-00329,2026-10-03 13:44,Expédiée,Rania Lahlou,0600362995,Salé,"Quartier Agdal, rue Oued Fès",Zone locale,2 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh | 2 × QCY MeloBuds Pro,1296,30,1326,
-C2610-00330,2026-10-04 11:34,Livrée,Fatima Zahra Chraibi,0600096462,Oujda,Bd Zerktouni,Autres villes du Maroc,"1 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W",379,50,429,2026-10-08
-C2610-00331,2026-10-05 07:53,Livrée,Rania Sefrioui,0600415295,Salé,Bd Hassan II,Zone locale,2 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,598,30,628,2026-10-09
-C2610-00332,2026-10-05 15:30,Annulée,Fatima Zahra Bouzid,0600537672,Tétouan,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Riversong Motive Glow — Rose Gold | 2 × Goui GaN 35 Plus,857,50,907,
-C2610-00333,2026-10-06 12:11,Livrée,Nisrine Kettani,0600955104,Salé,"Quartier Agdal, rue Oued Fès",Zone locale,1 × UGREEN LightBuds Magic | 1 × JBL Tune 520BT | 2 × Riversong PowerKub G65 Pro 65 W,1556,30,1586,2026-10-10
-C2610-00334,2026-10-07 14:31,Livrée,Soufiane Alaoui,0600846421,Salé,Av. Mohammed V,Zone locale,1 × QCY MeloBuds Pro | 2 × Space Pro | 1 × Anker USB-C vers USB-C tressé 100 W,1629,30,1659,2026-10-11
-C2610-00335,2026-10-08 13:36,Livrée,Othmane El Amrani,0600538862,Témara,Av. Mohammed V,Zone locale,2 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU | 1 × Anker 322 USB-C vers USB-C tressé 60 W,597,30,627,2026-10-12
-C2610-00336,2026-10-09 15:35,Livrée,Kenza Benali,0600727100,El Jadida,Av. des FAR,Autres villes du Maroc,2 × Riversong SafeKub D3 20 W,198,50,248,2026-10-14
-C2610-00337,2026-10-09 15:54,Livrée,Nadia El Fassi,0600093975,Salé,Av. des FAR,Zone locale,"1 × Goui G-Pods Plus | 1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",578,30,608,2026-10-14
-C2610-00338,2026-10-10 18:48,Livrée,Meryem Lahlou,0600983724,Salé,Bd Hassan II,Zone locale,1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,249,30,279,2026-10-13
-C2610-00339,2026-10-11 07:00,Livrée,Mehdi Haddad,0600257026,Témara,Bd Zerktouni,Zone locale,1 × Kieslect Actor Leading — Noir,849,30,879,2026-10-16
-C2610-00340,2026-10-11 11:45,Annulée,Soufiane Rami,0600625814,Tétouan,Bd Zerktouni,Autres villes du Maroc,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray | 1 × Anker 322 USB-C vers USB-C tressé 60 W,448,50,498,
-C2610-00341,2026-10-12 20:07,Livrée,Rania Zouaoui,0600254226,Témara,Av. des FAR,Zone locale,1 × QCY Buds ANC,199,30,229,2026-10-17
-C2610-00342,2026-10-12 22:00,Livrée,Imane Berrada,0600652459,Agadir,Rue Ibn Sina,Autres villes du Maroc,1 × Anker 322 USB-C vers USB-C tressé 60 W,99,50,149,2026-10-17
-C2610-00343,2026-10-13 13:17,Livrée,Mehdi Amrani,0600667504,Fès,"Hay Riad, rue 12",Autres villes du Maroc,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray | 2 × Kieslect Pura ELE — Rose,1347,50,1397,2026-10-18
-C2610-00344,2026-10-13 14:45,Annulée,Omar El Fassi,0600151714,Salé,Bd Hassan II,Zone locale,1 × Riversong Motive 10 GT — Noir | 1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,848,30,878,
-C2610-00345,2026-10-13 18:15,Livrée,Karim Rami,0600265444,Mohammédia,Rue Ibn Sina,Autres villes du Maroc,1 × Riversong Motive 10 GT — Noir,599,50,649,2026-10-17
-C2610-00346,2026-10-14 20:11,Livrée,Amine Ouazzani,0600392924,Témara,Av. Mohammed V,Zone locale,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,249,30,279,2026-10-19
-C2610-00347,2026-10-15 14:19,Livrée,Sara Kettani,0600240307,Rabat,"Quartier Agdal, rue Oued Fès",Zone locale,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,349,30,379,2026-10-18
-C2610-00348,2026-10-15 20:37,Livrée,Mehdi Berrada,0600009601,Rabat,Bd Zerktouni,Zone locale,2 × Space Pro,1140,30,1170,2026-10-18
-C2610-00349,2026-10-16 21:45,Livrée,Meryem Bouzid,0600493597,Salé,Bd Zerktouni,Zone locale,"2 × Apple Watch Series 11 GPS — 46 mm, aluminium noir de jais, bracelet Sport noir M/L",8398,30,8428,2026-10-19
-C2610-00350,2026-10-16 21:56,Livrée,Karim Alaoui,0600342646,Rabat,"Hay Riad, rue 12",Zone locale,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,349,30,379,2026-10-20
-C2610-00351,2026-10-18 21:51,Livrée,Khadija Rami,0600618937,Témara,Bd Hassan II,Zone locale,1 × QCY H3 Pro,499,30,529,2026-10-23
-C2610-00352,2026-10-20 12:01,Livrée,Houda Alaoui,0600143168,Témara,Av. Mohammed V,Zone locale,1 × Anker Zolo USB-C vers USB-C tressé 240 W,149,30,179,2026-10-23
-C2610-00353,2026-10-21 18:28,Livrée,Nisrine Bouzid,0600564607,Kénitra,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Space Pro | 2 × Goui GaN 20,868,50,918,2026-10-24
-C2610-00354,2026-10-22 08:24,Livrée,Adil Haddad,0600534669,Agadir,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Kieslect Pura ELE — Rose,499,50,549,2026-10-24
-C2610-00355,2026-10-22 15:10,Livrée,Houda Berrada,0600491963,Témara,"Quartier Agdal, rue Oued Fès",Zone locale,1 × QCY Buds ANC,199,30,229,2026-10-25
-C2610-00356,2026-10-22 16:57,Annulée,Loubna Rami,0600640191,Meknès,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU | 1 × Anker USB-C vers USB-C tressé 100 W,339,50,389,
-C2610-00357,2026-10-23 19:36,Livrée,Bilal Bouzid,0600409005,Meknès,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,2 × Samsung Power Adapter 25 W,278,50,328,2026-10-28
-C2610-00358,2026-10-24 09:19,Annulée,Omar El Mansouri,0600076389,Khémisset,"Hay Riad, rue 12",Autres villes du Maroc,1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,249,50,299,
-C2610-00359,2026-10-25 09:56,Livrée,Karim Rami,0600637851,Casablanca,"Hay Riad, rue 12",Autres villes du Maroc,1 × Riversong Motive Glow — Rose Gold,499,50,549,2026-10-29
-C2610-00360,2026-10-26 20:35,Livrée,Hajar Bouzid,0600224165,Casablanca,Av. des FAR,Autres villes du Maroc,1 × JBL Tune 520BT,479,50,529,2026-10-29
-C2610-00361,2026-10-27 17:18,Livrée,Ghita El Fassi,0600505124,Marrakech,Bd Hassan II,Autres villes du Maroc,1 × Goui GaN 20,149,50,199,2026-10-31
-C2610-00362,2026-10-27 18:16,Livrée,Zakaria Bouzid,0600223671,Kénitra,Bd Hassan II,Autres villes du Maroc,1 × Riversong PowerKub G65 Pro 65 W,249,50,299,2026-10-30
-C2610-00363,2026-10-27 18:29,Livrée,Bilal Kettani,0600447768,Marrakech,Av. des FAR,Autres villes du Maroc,"1 × Apple Watch Series 11 GPS — 46 mm, aluminium noir de jais, bracelet Sport noir M/L",4199,50,4249,2026-10-29
-C2610-00364,2026-10-27 18:48,Livrée,Fatima Zahra El Mansouri,0600782737,Marrakech,Rue Ibn Sina,Autres villes du Maroc,1 × Anker Zolo USB-C vers USB-C tressé 240 W,149,50,199,2026-10-30
-C2610-00365,2026-10-29 19:36,Livrée,Karim Zouaoui,0600626688,Témara,Av. des FAR,Zone locale,1 × RIVERSONG Rhythm M6 | 1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,548,30,578,2026-11-01
-C2610-00366,2026-10-29 21:40,Livrée,Mehdi Amrani,0600406437,Meknès,"Hay Riad, rue 12",Autres villes du Maroc,1 × UGREEN LightBuds Magic,579,50,629,2026-11-03
-C2610-00367,2026-10-30 13:38,Annulée,Imane El Idrissi,0600628777,Marrakech,Av. des FAR,Autres villes du Maroc,2 × QCY T13 Pro | 1 × Anker Zolo USB-C vers USB-C tressé 240 W,647,50,697,
-C2610-00368,2026-10-30 20:21,Livrée,Zakaria El Mansouri,0600123236,Rabat,Bd Hassan II,Zone locale,1 × UGREEN LightBuds Magic | 1 × Anker Zolo 30 W,799,30,829,2026-11-04
-C2610-00369,2026-10-31 09:37,Livrée,Ayoub Kettani,0600083986,Salé,Av. des FAR,Zone locale,1 × SOUNDPEATS Air5 Pro | 1 × RIVERSONG Rhythm M6,948,30,978,2026-11-02
-C2610-00370,2026-10-31 12:13,Livrée,Mehdi Alaoui,0600920473,Fès,Bd Hassan II,Autres villes du Maroc,2 × SOUNDPEATS C30,558,50,608,2026-11-03
-C2610-00371,2026-10-31 14:54,Livrée,Salma Chraibi,0600388538,Salé,Av. des FAR,Zone locale,1 × Goui Pen Stylus pour iPad,399,30,429,
-C2610-00372,2026-10-31 18:58,Livrée,Youssef Naciri,0600455784,Rabat,Av. des FAR,Zone locale,1 × Riversong Hercules C6,99,30,129,2026-11-05
-C2611-00373,2026-11-01 18:03,Annulée,Asmae El Idrissi,0600743972,Tanger,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × ANKER soundcore R50i — Blanc,299,50,349,
-C2611-00374,2026-11-02 20:36,Livrée,Ayoub Tazi,0600965081,Marrakech,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Riversong Lotus 10,69,50,119,2026-11-07
-C2611-00375,2026-11-02 22:43,Livrée,Fatima Zahra El Amrani,0600216774,Tétouan,Bd Zerktouni,Autres villes du Maroc,1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,249,50,299,2026-11-07
-C2611-00376,2026-11-03 09:10,Livrée,Youssef Zouaoui,0600723374,Tétouan,Bd Hassan II,Autres villes du Maroc,1 × Goui GaN 20,149,50,199,2026-11-08
-C2611-00377,2026-11-03 11:04,Livrée,Reda Benali,0600671361,Salé,"Lotissement Al Wifaq, n° 45",Zone locale,2 × Anker Zolo USB-C vers USB-C tressé 240 W | 1 × Riversong Motive 10 GT — Noir,897,30,927,2026-11-07
-C2611-00378,2026-11-03 17:00,Livrée,Salma Bennani,0600083999,Agadir,"Hay Riad, rue 12",Autres villes du Maroc,1 × Anker Zolo 20 W,169,50,219,2026-11-06
-C2611-00379,2026-11-03 17:02,Annulée,Khadija Bouzid,0600186163,Meknès,"Hay Riad, rue 12",Autres villes du Maroc,1 × QCY H3 Pro,499,50,549,
-C2611-00380,2026-11-03 19:19,Livrée,Ayoub Zouaoui,0600700619,Salé,"Quartier Agdal, rue Oued Fès",Zone locale,"1 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W | 1 × SOUNDPEATS C30",658,30,688,2026-11-07
-C2611-00381,2026-11-04 15:21,Livrée,Asmae Benali,0600748513,Salé,Av. Mohammed V,Zone locale,1 × Anker USB-A vers USB-C tressé,89,30,119,2026-11-06
-C2611-00382,2026-11-04 18:35,Livrée,Khadija Haddad,0600247450,Rabat,"Hay Riad, rue 12",Zone locale,1 × Xiaomi TV Box S (3e génération) 4K,699,30,729,2026-11-07
-C2611-00383,2026-11-05 19:52,Livrée,Rania Benali,0600493800,Mohammédia,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × SOUNDPEATS Air5 Pro,649,50,699,2026-11-08
-C2611-00384,2026-11-06 19:39,Annulée,Anas Zouaoui,0600302477,Kénitra,Av. Mohammed V,Autres villes du Maroc,"1 × Apple Watch Series 11 GPS — 46 mm, aluminium noir de jais, bracelet Sport noir M/L",4199,50,4249,
-C2611-00385,2026-11-06 22:34,Livrée,Nisrine El Mansouri,0600076576,Rabat,Rue Ibn Sina,Zone locale,1 × ANKER soundcore R50i — Blanc | 2 × Samsung Galaxy Fit3 — Pink Gold,1139,30,1169,2026-11-09
-C2611-00386,2026-11-07 09:57,Livrée,Ilyas El Idrissi,0600175461,Rabat,"Hay Riad, rue 12",Zone locale,1 × Riversong SafeKub D3 20 W,99,30,129,2026-11-11
-C2611-00387,2026-11-08 14:44,Livrée,Houda Naciri,0600815611,Salé,Bd Hassan II,Zone locale,1 × Riversong Motive Glow — Rose Gold,499,30,529,2026-11-12
-C2611-00388,2026-11-09 04:58,Livrée,Kenza Ouazzani,0600165040,Kénitra,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Goui Pen Stylus pour iPad,399,50,449,2026-11-13
-C2611-00389,2026-11-09 22:47,Expédiée,Bilal Bouzid,0600828168,Marrakech,Rue Ibn Sina,Autres villes du Maroc,2 × Xiaomi TV Box S (3e génération) 4K,1398,50,1448,
-C2611-00390,2026-11-10 15:59,Livrée,Zakaria El Idrissi,0600767537,Témara,Bd Hassan II,Zone locale,"2 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",638,30,668,2026-11-13
-C2611-00391,2026-11-11 06:43,Livrée,Zakaria Lahlou,0600569869,Salé,Av. des FAR,Zone locale,2 × SOUNDPEATS C30 | 1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,807,30,837,
-C2611-00392,2026-11-12 17:54,Confirmée,Rania Ouazzani,0600468770,Salé,"Hay Riad, rue 12",Zone locale,1 × QCY Air — Écouteurs sans fil,179,30,209,
-C2611-00393,2026-11-12 18:17,Livrée,Othmane Rami,0600319530,Meknès,Rue Ibn Sina,Autres villes du Maroc,1 × Samsung Power Adapter 45 W avec câble,329,50,379,
-C2611-00394,2026-11-12 18:19,Expédiée,Salma El Fassi,0600749782,Tétouan,Bd Hassan II,Autres villes du Maroc,1 × Riversong Vision 20SE Pro — 20 000 mAh,299,50,349,
-C2611-00395,2026-11-13 11:52,Livrée,Kenza Haddad,0600024499,Casablanca,Av. des FAR,Autres villes du Maroc,1 × Goui GaN 35 Plus,179,50,229,2026-11-16
-C2611-00396,2026-11-13 18:26,Expédiée,Asmae El Amrani,0600149642,Rabat,Av. des FAR,Zone locale,1 × Anker Zolo USB-C vers USB-C tressé 240 W,149,30,179,
-C2611-00397,2026-11-14 08:47,Livrée,Hajar Benali,0600039225,Agadir,Bd Zerktouni,Autres villes du Maroc,"2 × Xiaomi TV Box S (3e génération) 4K | 1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports | 1 × USAMS Fast Charger Kit PD 20 W",1846,50,1896,2026-11-17
-C2611-00398,2026-11-14 10:12,Expédiée,Amine El Idrissi,0600405159,Marrakech,Rue Ibn Sina,Autres villes du Maroc,1 × QCY Crossky C30,379,50,429,
-C2611-00399,2026-11-14 11:27,Livrée,Amine Bouzid,0600116541,Salé,Av. Mohammed V,Zone locale,1 × QCY Air — Écouteurs sans fil,179,30,209,2026-11-16
-C2611-00400,2026-11-14 21:21,Livrée,Ilyas Benali,0600882984,Casablanca,Av. des FAR,Autres villes du Maroc,"1 × Anker Zolo USB-C vers USB-C tressé 240 W | 1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",468,50,518,2026-11-18
-C2611-00401,2026-11-15 11:51,Expédiée,Zakaria Amrani,0600012900,Salé,Rue Ibn Sina,Zone locale,1 × Goui G-Pods Plus,259,30,289,
-C2611-00402,2026-11-15 11:54,Livrée,Othmane El Fassi,0600341240,Marrakech,Rue Ibn Sina,Autres villes du Maroc,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray | 1 × UGREEN Studio Plus,648,50,698,2026-11-18
-C2611-00403,2026-11-15 17:54,Livrée,Ghita Bouzid,0600869981,Meknès,Av. Mohammed V,Autres villes du Maroc,1 × Goui Pen Stylus pour iPad,399,50,449,
-C2611-00404,2026-11-15 18:22,Livrée,Adil Alaoui,0600431901,Tétouan,Bd Hassan II,Autres villes du Maroc,1 × Samsung Power Adapter 25 W,139,50,189,2026-11-18
-C2611-00405,2026-11-15 20:18,Confirmée,Meryem Berrada,0600766618,El Jadida,"Hay Riad, rue 12",Autres villes du Maroc,1 × QCY T13 Pro | 2 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,747,50,797,
-C2611-00406,2026-11-16 19:27,Livrée,Rania Rami,0600102299,Khémisset,Av. Mohammed V,Autres villes du Maroc,1 × ANKER soundcore R50i NC,399,50,449,
-C2611-00407,2026-11-17 08:09,Expédiée,Zakaria Rami,0600654931,Salé,"Hay Riad, rue 12",Zone locale,1 × Xiaomi TV Box S (3e génération) 4K | 1 × UGREEN LightBuds Magic | 2 × SOUNDPEATS Air5 Pro,2576,30,2606,
-C2611-00408,2026-11-17 10:20,Livrée,Amine Bennani,0600667573,Tanger,Rue Ibn Sina,Autres villes du Maroc,1 × Kieslect Pura ELE — Rose,499,50,549,2026-11-22
-C2611-00409,2026-11-17 10:50,Annulée,Ghita El Mansouri,0600290772,Salé,Bd Zerktouni,Zone locale,2 × ANKER soundcore R50i — Blanc,598,30,628,
-C2611-00410,2026-11-17 19:24,Expédiée,Houda Tazi,0600829789,Mohammédia,"Hay Riad, rue 12",Autres villes du Maroc,"1 × Samsung Power Adapter 25 W | 1 × ESSAGER Digital Display Fast Charging Power Bank 10 000 mAh — 22,5 W | 1 × QCY T13 Pro",687,50,737,
-C2611-00411,2026-11-18 21:46,Livrée,Rania El Amrani,0600170346,Mohammédia,Av. Mohammed V,Autres villes du Maroc,1 × SOUNDPEATS Air5 Pro,649,50,699,2026-11-22
-C2611-00412,2026-11-19 10:35,Annulée,Ghita Amrani,0600197972,Salé,Rue Ibn Sina,Zone locale,1 × Goui Pen Stylus pour iPad,399,30,429,
-C2611-00413,2026-11-19 16:46,Annulée,Adil Naciri,0600400141,Témara,"Quartier Agdal, rue Oued Fès",Zone locale,1 × Riversong Motive 10 GT — Noir,599,30,629,
-C2611-00414,2026-11-20 09:43,Nouvelle,Houda Rami,0600391366,Rabat,"Quartier Agdal, rue Oued Fès",Zone locale,1 × SOUNDPEATS C30,279,30,309,
-C2611-00415,2026-11-20 17:23,Confirmée,Ghita Haddad,0600308565,Tétouan,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Kieslect Actor Leading — Noir,849,50,899,
-C2611-00416,2026-11-20 19:37,Nouvelle,Ayoub Naciri,0600436506,Agadir,Av. des FAR,Autres villes du Maroc,1 × Anker USB-C vers USB-C tressé 100 W | 1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,439,50,489,
-C2611-00417,2026-11-20 20:30,Confirmée,Khadija Amrani,0600751811,Témara,Rue Ibn Sina,Zone locale,1 × Anker 322 USB-C vers USB-C tressé 60 W,99,30,129,
-C2611-00418,2026-11-20 21:40,Nouvelle,Loubna Kettani,0600319609,Salé,"Lotissement Al Wifaq, n° 45",Zone locale,2 × JBL Tune 520BT | 1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,1207,30,1237,
-C2611-00419,2026-11-21 13:33,Nouvelle,Nisrine Rami,0600360339,Oujda,Bd Zerktouni,Autres villes du Maroc,2 × Anker 322 USB-C vers USB-C tressé 60 W,198,50,248,
-C2611-00420,2026-11-22 12:30,Expédiée,Omar El Idrissi,0600336680,Kénitra,"Hay Riad, rue 12",Autres villes du Maroc,1 × SOUNDPEATS C30,279,50,329,
+C2603-00001,2026-03-28 13:28,Livrée,Asmae Alaoui,0600706094,Meknès,Bd Hassan II,Autres villes du Maroc,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,299,50,349,2026-03-31
+C2603-00002,2026-03-28 21:21,Livrée,Bilal El Mansouri,0600331544,Agadir,"Hay Riad, rue 12",Autres villes du Maroc,1 × Riversong SafeKub D3 20 W,99,50,149,2026-03-31
+C2603-00003,2026-03-30 15:53,Livrée,Nadia Tazi,0600015954,Oujda,Bd Hassan II,Autres villes du Maroc,1 × QCY Crossky C30,379,50,429,2026-04-03
+C2603-00004,2026-03-30 19:40,Livrée,Hajar Amrani,0600508794,Rabat,Bd Hassan II,Zone locale,1 × SOUNDPEATS Air5 Pro | 1 × SOUNDPEATS C30,928,30,958,2026-04-04
+C2603-00005,2026-03-31 11:02,Livrée,Bilal Kettani,0600920255,Témara,Av. Mohammed V,Zone locale,1 × Samsung Power Adapter 45 W avec câble | 1 × Anker USB-A vers USB-C tressé,418,30,448,2026-04-03
+C2603-00006,2026-03-31 11:26,Livrée,Hamza Alaoui,0600488200,Témara,"Quartier Agdal, rue Oued Fès",Zone locale,1 × QCY T13 Pro,249,30,279,2026-04-03
+C2603-00007,2026-03-31 17:58,Livrée,Asmae Haddad,0600785924,Agadir,"Hay Riad, rue 12",Autres villes du Maroc,1 × QCY Air — Écouteurs sans fil | 1 × Anker Zolo USB-C vers USB-C tressé 240 W,328,50,378,2026-04-05
+C2604-00008,2026-04-02 22:40,Livrée,Ghita Alaoui,0600122999,Rabat,"Quartier Agdal, rue Oued Fès",Zone locale,1 × Anker USB-A vers USB-C tressé,89,30,119,2026-04-05
+C2604-00009,2026-04-03 14:21,Livrée,Ilyas El Idrissi,0600400565,Tanger,Bd Zerktouni,Autres villes du Maroc,"1 × Kieslect Balance 3 Pro — Noir | 1 × ESSAGER Digital Display Fast Charging Power Bank 10 000 mAh — 22,5 W",648,50,698,2026-04-06
+C2604-00010,2026-04-05 15:15,Livrée,Hamza Bennani,0600242395,Casablanca,Av. des FAR,Autres villes du Maroc,1 × ANKER soundcore R50i — Blanc | 1 × QCY T13 Pro,548,50,598,2026-04-09
+C2604-00011,2026-04-05 19:01,Livrée,Hajar Bennani,0600903201,Tétouan,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × QCY T13 Pro | 1 × ANKER soundcore R50i — Blanc | 1 × Samsung Power Adapter 45 W avec câble,877,50,927,2026-04-09
+C2604-00012,2026-04-08 16:43,Livrée,Salma Berrada,0600946425,Agadir,Av. Mohammed V,Autres villes du Maroc,1 × QCY T13 Pro,249,50,299,2026-04-11
+C2604-00013,2026-04-09 07:54,Livrée,Houda El Mansouri,0600476285,Rabat,"Quartier Agdal, rue Oued Fès",Zone locale,1 × Riversong PowerKub G65 Pro 65 W,249,30,279,2026-04-12
+C2604-00014,2026-04-10 18:07,Livrée,Anas Zouaoui,0600438623,Meknès,Bd Hassan II,Autres villes du Maroc,1 × RIVERSONG Rhythm M6 | 1 × Goui G-Pods Plus,558,50,608,2026-04-14
+C2604-00015,2026-04-12 11:35,Livrée,Anas Ouazzani,0600189736,Kénitra,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × QCY T13 Pro | 1 × SOUNDPEATS Air5 Pro,898,50,948,2026-04-16
+C2604-00016,2026-04-12 12:57,Livrée,Bilal Berrada,0600178021,Marrakech,Bd Zerktouni,Autres villes du Maroc,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray | 1 × ANKER soundcore R50i — Blanc,648,50,698,
+C2604-00017,2026-04-12 17:56,Livrée,Houda Bennani,0600209145,Marrakech,Av. Mohammed V,Autres villes du Maroc,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU | 1 × QCY T13 Pro,548,50,598,2026-04-16
+C2604-00018,2026-04-12 20:52,Livrée,Ghita Benali,0600330553,Marrakech,Rue Ibn Sina,Autres villes du Maroc,1 × Riversong Motive 10 GT — Noir,599,50,649,
+C2604-00019,2026-04-12 21:07,Livrée,Rania Haddad,0600055339,Kénitra,Av. Mohammed V,Autres villes du Maroc,1 × Kieslect Pura ELE — Rose,499,50,549,2026-04-17
+C2604-00020,2026-04-17 15:48,Livrée,Ayoub Bouzid,0600875892,Salé,Av. Mohammed V,Zone locale,2 × QCY H3 Pro | 2 × Goui G-Pods Plus,1516,30,1546,
+C2604-00021,2026-04-17 18:11,Annulée,Bilal Chraibi,0600893083,Marrakech,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Riversong Motive Glow — Rose Gold,499,50,549,
+C2604-00022,2026-04-19 10:36,Annulée,Sara Berrada,0600724957,Fès,"Hay Riad, rue 12",Autres villes du Maroc,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray | 1 × QCY MeloBuds Pro | 1 × Riversong SafeKub D3 20 W,847,50,897,
+C2604-00023,2026-04-19 15:47,Livrée,Zakaria El Amrani,0600588601,Témara,"Lotissement Al Wifaq, n° 45",Zone locale,1 × Xiaomi TV Box S (3e génération) 4K | 1 × QCY T13 Pro,948,30,978,2026-04-23
+C2604-00024,2026-04-21 05:03,Livrée,Hajar Kettani,0600557350,Marrakech,"Hay Riad, rue 12",Autres villes du Maroc,1 × Anker Zolo USB-C vers USB-C tressé 240 W | 2 × UGREEN Zapix 20 W,447,50,497,
+C2604-00025,2026-04-21 18:04,Livrée,Zakaria Rami,0600595892,Témara,Av. Mohammed V,Zone locale,1 × Kieslect Actor Leading — Noir | 1 × Riversong SafeKub D3 20 W,948,30,978,2026-04-24
+C2604-00026,2026-04-22 08:23,Livrée,Bilal Berrada,0600287530,Casablanca,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,2 × Anker 322 USB-C vers USB-C tressé 60 W,198,50,248,2026-04-26
+C2604-00027,2026-04-22 11:41,Livrée,Fatima Zahra Chraibi,0600787243,El Jadida,Rue Ibn Sina,Autres villes du Maroc,1 × Samsung Power Adapter 25 W,139,50,189,
+C2604-00028,2026-04-24 05:39,Livrée,Kenza Sefrioui,0600609258,Tanger,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Kieslect Pura ELE — Rose,499,50,549,2026-04-27
+C2604-00029,2026-04-24 17:06,Livrée,Salma Tazi,0600140150,Khémisset,Bd Zerktouni,Autres villes du Maroc,1 × UGREEN Studio Plus,299,50,349,2026-04-26
+C2604-00030,2026-04-24 18:00,Expédiée,Hamza Rami,0600718565,Salé,Bd Hassan II,Zone locale,2 × ANKER soundcore R50i NC | 1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,1147,30,1177,
+C2604-00031,2026-04-24 21:31,Annulée,Bilal Amrani,0600888351,Agadir,Av. Mohammed V,Autres villes du Maroc,1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,249,50,299,
+C2604-00032,2026-04-25 08:53,Annulée,Hamza Bennani,0600918945,Rabat,"Lotissement Al Wifaq, n° 45",Zone locale,1 × Goui Pen Stylus pour iPad,399,30,429,
+C2604-00033,2026-04-25 18:52,Livrée,Hamza Haddad,0600074094,Témara,Av. Mohammed V,Zone locale,2 × Kieslect Balance 3 Pro — Noir,698,30,728,2026-04-28
+C2604-00034,2026-04-26 23:55,Livrée,Khadija El Idrissi,0600272040,Marrakech,Rue Ibn Sina,Autres villes du Maroc,1 × Riversong Vision 20SE Pro — 20 000 mAh | 1 × QCY Air — Écouteurs sans fil,478,50,528,2026-04-29
+C2604-00035,2026-04-29 18:15,Livrée,Mehdi Bouzid,0600390128,Rabat,Av. des FAR,Zone locale,1 × Anker USB-A vers USB-C tressé,89,30,119,2026-05-03
+C2604-00036,2026-04-30 06:24,Livrée,Houda El Fassi,0600977903,Meknès,Av. Mohammed V,Autres villes du Maroc,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",319,50,369,2026-05-03
+C2605-00037,2026-05-01 20:38,Livrée,Asmae El Amrani,0600104787,Mohammédia,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × UGREEN Zapix 20 W,149,50,199,2026-05-05
+C2605-00038,2026-05-02 06:36,Expédiée,Meryem Amrani,0600685433,Agadir,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray | 1 × UGREEN Studio Plus,648,50,698,
+C2605-00039,2026-05-03 11:26,Livrée,Soufiane Ouazzani,0600651614,Marrakech,Av. des FAR,Autres villes du Maroc,1 × ANKER soundcore R50i — Blanc | 1 × Riversong Lotus 10,368,50,418,2026-05-07
+C2605-00040,2026-05-03 15:11,Expédiée,Adil Sefrioui,0600032824,Rabat,Bd Zerktouni,Zone locale,1 × Riversong Hercules C6,99,30,129,
+C2605-00041,2026-05-04 16:36,Livrée,Salma El Mansouri,0600649011,Kénitra,Bd Zerktouni,Autres villes du Maroc,1 × ANKER soundcore R50i — Noir,299,50,349,2026-05-07
+C2605-00042,2026-05-04 21:08,Livrée,Khadija Chraibi,0600088597,Khémisset,Rue Ibn Sina,Autres villes du Maroc,1 × Anker USB-A vers USB-C tressé,89,50,139,2026-05-06
+C2605-00043,2026-05-05 15:48,Expédiée,Anas Haddad,0600614067,Tétouan,Av. Mohammed V,Autres villes du Maroc,1 × Samsung Power Adapter 25 W | 1 × Kieslect Balance 3 Pro — Noir,488,50,538,
+C2605-00044,2026-05-06 19:32,Livrée,Hamza Chraibi,0600891789,Marrakech,Rue Ibn Sina,Autres villes du Maroc,1 × Riversong Motive 10 GT — Noir | 1 × Anker USB-C vers USB-C tressé 100 W,689,50,739,2026-05-10
+C2605-00045,2026-05-06 20:31,Livrée,Asmae Tazi,0600272381,Rabat,Bd Hassan II,Zone locale,1 × Xiaomi TV Box S (3e génération) 4K,699,30,729,2026-05-09
+C2605-00046,2026-05-07 12:16,Livrée,Ilyas Kettani,0600931902,Salé,"Lotissement Al Wifaq, n° 45",Zone locale,1 × Anker USB-C vers USB-C tressé 100 W,90,30,120,2026-05-11
+C2605-00047,2026-05-07 20:52,Livrée,Karim Benali,0600276827,Agadir,"Hay Riad, rue 12",Autres villes du Maroc,1 × QCY T13 Pro | 2 × Riversong Motive 10 GT — Noir,1447,50,1497,2026-05-10
+C2605-00048,2026-05-10 17:19,Livrée,Karim Alaoui,0600199358,Tanger,Rue Ibn Sina,Autres villes du Maroc,1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU | 1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,598,50,648,2026-05-14
+C2605-00049,2026-05-11 05:59,Livrée,Omar Bennani,0600043523,Mohammédia,Bd Hassan II,Autres villes du Maroc,1 × Riversong Motive 10 GT — Noir,599,50,649,2026-05-13
+C2605-00050,2026-05-13 05:42,Livrée,Asmae Tazi,0600811996,Fès,Av. des FAR,Autres villes du Maroc,2 × SOUNDPEATS C30 | 1 × UGREEN Studio Plus,857,50,907,2026-05-16
+C2605-00051,2026-05-13 14:28,Expédiée,Houda Amrani,0600931665,Khémisset,Rue Ibn Sina,Autres villes du Maroc,1 × Anker USB-C vers USB-C tressé 100 W | 1 × ANKER soundcore R50i — Noir,389,50,439,
+C2605-00052,2026-05-13 15:26,Livrée,Reda El Idrissi,0600845965,Tanger,Bd Zerktouni,Autres villes du Maroc,1 × Riversong Motive 10 GT — Noir | 2 × Anker Zolo USB-C vers USB-C tressé 240 W,897,50,947,2026-05-18
+C2605-00053,2026-05-13 15:39,Livrée,Loubna El Idrissi,0600704110,Témara,Av. Mohammed V,Zone locale,1 × Riversong Hercules C6,99,30,129,2026-05-17
+C2605-00054,2026-05-13 16:50,Livrée,Fatima Zahra Bouzid,0600242623,Mohammédia,"Hay Riad, rue 12",Autres villes du Maroc,1 × QCY H3 Pro | 1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,748,50,798,2026-05-18
+C2605-00055,2026-05-15 11:43,Livrée,Asmae Berrada,0600921611,Salé,Rue Ibn Sina,Zone locale,1 × QCY Air — Écouteurs sans fil,179,30,209,2026-05-18
+C2605-00056,2026-05-15 12:08,Expédiée,Hajar Naciri,0600135077,El Jadida,Rue Ibn Sina,Autres villes du Maroc,1 × Riversong SafeKub D3 20 W,99,50,149,
+C2605-00057,2026-05-15 19:48,Livrée,Sara Haddad,0600473750,Casablanca,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Kieslect Actor Leading — Noir | 1 × QCY T13 Pro,1098,50,1148,2026-05-19
+C2605-00058,2026-05-15 22:09,Livrée,Houda Amrani,0600842232,Salé,Bd Hassan II,Zone locale,1 × ANKER soundcore R50i — Noir,299,30,329,2026-05-20
+C2605-00059,2026-05-16 21:03,Livrée,Imane El Amrani,0600246010,Salé,Bd Zerktouni,Zone locale,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",319,30,349,2026-05-19
+C2605-00060,2026-05-17 11:03,Livrée,Fatima Zahra El Mansouri,0600572893,Casablanca,Rue Ibn Sina,Autres villes du Maroc,"1 × ESSAGER Digital Display Fast Charging Power Bank 10 000 mAh — 22,5 W",299,50,349,2026-05-20
+C2605-00061,2026-05-17 16:32,Livrée,Nisrine Benali,0600582561,Salé,Av. Mohammed V,Zone locale,2 × USAMS Fast Charger Kit PD 20 W,258,30,288,2026-05-22
+C2605-00062,2026-05-18 18:52,Livrée,Omar Chraibi,0600054509,Mohammédia,Av. des FAR,Autres villes du Maroc,1 × SOUNDPEATS C30,279,50,329,2026-05-21
+C2605-00063,2026-05-20 20:41,Annulée,Khadija Sefrioui,0600035594,Salé,Bd Hassan II,Zone locale,1 × USAMS Fast Charger Kit PD 20 W,129,30,159,
+C2605-00064,2026-05-21 06:09,Annulée,Asmae Tazi,0600829358,Témara,"Lotissement Al Wifaq, n° 45",Zone locale,1 × Riversong Motive Glow — Rose Gold,499,30,529,
+C2605-00065,2026-05-21 19:48,Livrée,Nisrine Zouaoui,0600552000,Agadir,Av. des FAR,Autres villes du Maroc,1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,249,50,299,2026-05-23
+C2605-00066,2026-05-22 10:21,Annulée,Anas Kettani,0600781656,Rabat,Av. des FAR,Zone locale,1 × Goui GaN 20 | 1 × Anker 322 USB-C vers USB-C tressé 60 W,248,30,278,
+C2605-00067,2026-05-23 11:28,Livrée,Fatima Zahra Lahlou,0600887170,Marrakech,Av. Mohammed V,Autres villes du Maroc,1 × Goui G-Pods Plus | 1 × UGREEN Studio Plus,558,50,608,2026-05-27
+C2605-00068,2026-05-23 16:22,Livrée,Houda Ouazzani,0600413874,Témara,"Hay Riad, rue 12",Zone locale,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU | 1 × QCY Air — Écouteurs sans fil,478,30,508,2026-05-27
+C2605-00069,2026-05-24 09:07,Livrée,Ghita El Amrani,0600588184,Témara,Bd Zerktouni,Zone locale,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,249,30,279,2026-05-26
+C2605-00070,2026-05-24 12:27,Livrée,Soufiane Benali,0600649031,Rabat,"Quartier Agdal, rue Oued Fès",Zone locale,1 × QCY T13 Pro | 1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU | 2 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,996,30,1026,2026-05-27
+C2605-00071,2026-05-24 19:24,Livrée,Ilyas Tazi,0600403481,Salé,"Lotissement Al Wifaq, n° 45",Zone locale,2 × ANKER soundcore R50i — Blanc,598,30,628,
+C2605-00072,2026-05-25 15:43,Livrée,Hajar El Fassi,0600333400,Khémisset,Av. des FAR,Autres villes du Maroc,1 × USAMS Fast Charger Kit PD 20 W,129,50,179,2026-05-28
+C2605-00073,2026-05-25 18:52,Livrée,Zakaria Benali,0600570791,Tétouan,Av. Mohammed V,Autres villes du Maroc,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh | 1 × Goui Pen Stylus pour iPad,648,50,698,2026-05-28
+C2605-00074,2026-05-27 07:13,Livrée,Youssef Benali,0600930909,Tanger,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Anker USB-C vers USB-C tressé 100 W,90,50,140,2026-05-31
+C2605-00075,2026-05-28 12:54,Livrée,Salma Tazi,0600156986,Témara,Rue Ibn Sina,Zone locale,"1 × RIVERSONG Rhythm M6 | 1 × ESSAGER Digital Display Fast Charging Power Bank 10 000 mAh — 22,5 W | 1 × QCY Air — Écouteurs sans fil",777,30,807,2026-06-01
+C2605-00076,2026-05-29 13:23,Annulée,Soufiane Naciri,0600731498,Salé,Av. des FAR,Zone locale,1 × QCY Crossky C30,379,30,409,
+C2605-00077,2026-05-30 12:37,Livrée,Bilal Rami,0600601481,Oujda,Av. Mohammed V,Autres villes du Maroc,2 × SOUNDPEATS C30 | 1 × UGREEN LightBuds Magic,1137,50,1187,
+C2605-00078,2026-05-30 13:42,Annulée,Ilyas Haddad,0600018951,Marrakech,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Riversong SafeKub D3 20 W,99,50,149,
+C2605-00079,2026-05-30 14:47,Livrée,Zakaria El Fassi,0600051635,Témara,"Lotissement Al Wifaq, n° 45",Zone locale,1 × Riversong Motive Glow — Rose Gold,499,30,529,2026-06-03
+C2605-00080,2026-05-30 18:37,Livrée,Loubna Ouazzani,0600606682,Rabat,"Lotissement Al Wifaq, n° 45",Zone locale,1 × Riversong Vision 20SE Pro — 20 000 mAh | 1 × UGREEN Studio Plus,598,30,628,2026-06-03
+C2605-00081,2026-05-30 19:26,Livrée,Salma El Mansouri,0600414256,Mohammédia,Rue Ibn Sina,Autres villes du Maroc,1 × SOUNDPEATS Air5 Pro,649,50,699,2026-06-04
+C2605-00082,2026-05-30 20:23,Livrée,Karim El Amrani,0600662736,Marrakech,Rue Ibn Sina,Autres villes du Maroc,1 × Xiaomi TV Box S (3e génération) 4K,699,50,749,2026-06-02
+C2605-00083,2026-05-30 20:45,Expédiée,Fatima Zahra Ouazzani,0600280801,Agadir,Bd Hassan II,Autres villes du Maroc,1 × Riversong SafeKub D3 20 W,99,50,149,
+C2605-00084,2026-05-31 06:59,Livrée,Othmane Haddad,0600928647,Tanger,Av. des FAR,Autres villes du Maroc,1 × UGREEN Studio Plus | 1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,598,50,648,2026-06-04
+C2605-00085,2026-05-31 09:18,Annulée,Reda El Fassi,0600108676,Salé,"Hay Riad, rue 12",Zone locale,1 × Riversong Vision 20SE Pro — 20 000 mAh | 1 × Goui GaN 20,448,30,478,
+C2606-00086,2026-06-01 21:08,Livrée,Imane Rami,0600379973,Salé,"Lotissement Al Wifaq, n° 45",Zone locale,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",319,30,349,2026-06-04
+C2606-00087,2026-06-02 20:40,Livrée,Ilyas Sefrioui,0600347615,Rabat,Bd Zerktouni,Zone locale,1 × Goui GaN 35 Plus,179,30,209,2026-06-07
+C2606-00088,2026-06-02 22:13,Livrée,Nadia Naciri,0600109720,El Jadida,"Hay Riad, rue 12",Autres villes du Maroc,1 × Riversong Motive 10 GT — Noir,599,50,649,2026-06-07
+C2606-00089,2026-06-03 19:38,Livrée,Hamza Bennani,0600826364,Tanger,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × QCY MeloBuds Pro,399,50,449,2026-06-07
+C2606-00090,2026-06-03 21:16,Livrée,Khadija Kettani,0600520743,Témara,Av. des FAR,Zone locale,1 × Anker 322 USB-C vers USB-C tressé 60 W | 1 × Riversong Hercules C6,198,30,228,2026-06-08
+C2606-00091,2026-06-04 19:16,Livrée,Khadija El Mansouri,0600311034,Fès,Bd Zerktouni,Autres villes du Maroc,1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,249,50,299,2026-06-08
+C2606-00092,2026-06-07 08:26,Livrée,Meryem Benali,0600920595,Casablanca,"Hay Riad, rue 12",Autres villes du Maroc,1 × USAMS Fast Charger Kit PD 20 W,129,50,179,2026-06-11
+C2606-00093,2026-06-07 08:27,Livrée,Soufiane Chraibi,0600646872,Salé,Av. Mohammed V,Zone locale,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU | 1 × Kieslect Actor Leading — Noir | 1 × Riversong PowerKub G65 Pro 65 W,1397,30,1427,2026-06-12
+C2606-00094,2026-06-07 15:39,Livrée,Ayoub El Mansouri,0600389434,Agadir,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,"2 × USAMS — Chargeur GaN 65 W EU noir, 3 ports | 1 × Goui GaN 20",787,50,837,2026-06-11
+C2606-00095,2026-06-08 16:56,Livrée,Salma Bouzid,0600349498,Mohammédia,Bd Zerktouni,Autres villes du Maroc,1 × JBL Tune 520BT | 1 × Space Pro | 1 × Kieslect Actor Leading — Noir,1898,50,1948,2026-06-11
+C2606-00096,2026-06-08 18:11,Livrée,Adil El Amrani,0600645547,Kénitra,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Riversong Vision 20SE Pro — 20 000 mAh,299,50,349,2026-06-12
+C2606-00097,2026-06-09 11:30,Livrée,Fatima Zahra Naciri,0600906052,El Jadida,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Goui Pen Stylus pour iPad,399,50,449,2026-06-13
+C2606-00098,2026-06-09 19:37,Livrée,Houda El Amrani,0600406903,El Jadida,"Hay Riad, rue 12",Autres villes du Maroc,1 × QCY Buds ANC,199,50,249,2026-06-12
+C2606-00099,2026-06-11 11:27,Livrée,Hajar Haddad,0600913390,Casablanca,"Hay Riad, rue 12",Autres villes du Maroc,1 × Anker USB-C vers USB-C tressé 100 W,90,50,140,2026-06-16
+C2606-00100,2026-06-11 15:59,Livrée,Nisrine Sefrioui,0600816866,El Jadida,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Riversong PowerKub G65 Pro 65 W,249,50,299,2026-06-15
+C2606-00101,2026-06-14 18:57,Livrée,Salma Rami,0600701012,Rabat,"Hay Riad, rue 12",Zone locale,1 × Riversong SafeKub D3 20 W,99,30,129,
+C2606-00102,2026-06-15 07:41,Livrée,Anas Berrada,0600113635,Meknès,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Anker USB-A vers USB-C tressé,89,50,139,2026-06-19
+C2606-00103,2026-06-15 13:16,Livrée,Salma Zouaoui,0600680053,Khémisset,Rue Ibn Sina,Autres villes du Maroc,1 × QCY Crossky C30,379,50,429,2026-06-19
+C2606-00104,2026-06-17 11:14,Annulée,Hajar Ouazzani,0600123452,Salé,Av. des FAR,Zone locale,1 × Riversong Motive 10 GT — Noir,599,30,629,
+C2606-00105,2026-06-18 10:51,Livrée,Imane Alaoui,0600876613,Rabat,Av. Mohammed V,Zone locale,1 × SOUNDPEATS C30,279,30,309,
+C2606-00106,2026-06-18 15:05,Livrée,Kenza Rami,0600017339,Fès,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,249,50,299,
+C2606-00107,2026-06-18 18:06,Livrée,Fatima Zahra Sefrioui,0600570400,Agadir,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Samsung Power Adapter 45 W avec câble,329,50,379,2026-06-21
+C2606-00108,2026-06-19 11:54,Livrée,Rania El Fassi,0600791418,Témara,"Quartier Agdal, rue Oued Fès",Zone locale,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,349,30,379,2026-06-22
+C2606-00109,2026-06-19 13:31,Livrée,Sara El Fassi,0600495253,Salé,Rue Ibn Sina,Zone locale,1 × JBL Tune 520BT,479,30,509,2026-06-23
+C2606-00110,2026-06-20 09:41,Livrée,Youssef Berrada,0600205667,Salé,"Quartier Agdal, rue Oued Fès",Zone locale,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",319,30,349,2026-06-23
+C2606-00111,2026-06-20 11:22,Livrée,Soufiane Rami,0600955031,Rabat,Bd Zerktouni,Zone locale,1 × Goui Pen Stylus pour iPad | 1 × Kieslect Pura ELE — Rose,898,30,928,2026-06-22
+C2606-00112,2026-06-20 11:29,Livrée,Ayoub Bouzid,0600520907,Témara,Rue Ibn Sina,Zone locale,1 × QCY H3 Pro | 2 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,1097,30,1127,2026-06-22
+C2606-00113,2026-06-20 18:20,Expédiée,Imane Lahlou,0600714055,Marrakech,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Anker USB-A vers USB-C tressé,89,50,139,
+C2606-00114,2026-06-20 19:12,Livrée,Meryem Lahlou,0600504717,Témara,Bd Hassan II,Zone locale,1 × Anker Zolo 20 W,169,30,199,2026-06-24
+C2606-00115,2026-06-20 20:05,Livrée,Asmae El Fassi,0600725100,Oujda,Bd Zerktouni,Autres villes du Maroc,2 × ANKER soundcore R50i NC,798,50,848,2026-06-25
+C2606-00116,2026-06-20 21:50,Livrée,Loubna Chraibi,0600567451,Témara,"Hay Riad, rue 12",Zone locale,"1 × Apple Watch Series 11 GPS — 46 mm, aluminium noir de jais, bracelet Sport noir M/L",4199,30,4229,2026-06-24
+C2606-00117,2026-06-22 12:35,Expédiée,Ghita Lahlou,0600071180,Mohammédia,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Riversong Motive Glow — Rose Gold | 1 × SOUNDPEATS Air5 Pro | 1 × QCY H3 Pro,1647,50,1697,
+C2606-00118,2026-06-22 15:46,Livrée,Ghita Tazi,0600884329,Fès,Av. Mohammed V,Autres villes du Maroc,1 × UGREEN LightBuds Magic,579,50,629,2026-06-27
+C2606-00119,2026-06-22 17:41,Annulée,Hajar Naciri,0600118324,Rabat,Av. Mohammed V,Zone locale,1 × Kieslect Actor Leading — Noir,849,30,879,
+C2606-00120,2026-06-24 19:44,Livrée,Amine Tazi,0600601789,Tétouan,Av. des FAR,Autres villes du Maroc,1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,249,50,299,2026-06-27
+C2606-00121,2026-06-25 20:33,Livrée,Fatima Zahra Bouzid,0600493790,Rabat,"Quartier Agdal, rue Oued Fès",Zone locale,1 × UGREEN Zapix 20 W | 2 × RIVERSONG Rhythm M6,747,30,777,2026-06-29
+C2606-00122,2026-06-26 14:22,Livrée,Ayoub Alaoui,0600472511,Agadir,Bd Zerktouni,Autres villes du Maroc,1 × Samsung Power Adapter 25 W,139,50,189,2026-06-30
+C2606-00123,2026-06-27 17:11,Livrée,Ayoub Rami,0600219991,Agadir,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × UGREEN LightBuds Magic,579,50,629,2026-06-30
+C2606-00124,2026-06-27 18:28,Livrée,Salma Haddad,0600988983,Tétouan,Av. des FAR,Autres villes du Maroc,1 × USAMS Fast Charger Kit PD 20 W,129,50,179,2026-07-02
+C2606-00125,2026-06-28 14:17,Livrée,Houda Sefrioui,0600033889,Meknès,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Riversong Motive 10 GT — Noir,599,50,649,2026-07-01
+C2606-00126,2026-06-28 14:28,Livrée,Ayoub El Mansouri,0600297077,Meknès,Rue Ibn Sina,Autres villes du Maroc,1 × QCY MeloBuds Pro | 1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,748,50,798,2026-06-30
+C2606-00127,2026-06-28 20:33,Livrée,Khadija Bouzid,0600151264,Tanger,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,2 × Riversong Motive 10 GT — Noir,1198,50,1248,2026-07-01
+C2606-00128,2026-06-28 20:38,Livrée,Hajar Sefrioui,0600262478,Kénitra,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Anker Zolo USB-C vers USB-C tressé 240 W | 1 × Goui GaN 20,298,50,348,2026-07-03
+C2606-00129,2026-06-29 05:58,Livrée,Nadia El Mansouri,0600400693,Tétouan,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir | 1 × Riversong SafeKub D3 20 W,348,50,398,2026-07-03
+C2606-00130,2026-06-30 20:22,Livrée,Amine Bennani,0600430189,Tétouan,Bd Hassan II,Autres villes du Maroc,"1 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W",379,50,429,2026-07-03
+C2606-00131,2026-06-30 20:22,Livrée,Nisrine Bouzid,0600165003,Salé,Av. Mohammed V,Zone locale,1 × Samsung Power Adapter 25 W,139,30,169,2026-07-04
+C2607-00132,2026-07-01 08:11,Expédiée,Rania El Fassi,0600612939,Salé,"Lotissement Al Wifaq, n° 45",Zone locale,"1 × UGREEN Studio Plus | 1 × QCY Air — Écouteurs sans fil | 1 × ESSAGER Digital Display Fast Charging Power Bank 10 000 mAh — 22,5 W",777,30,807,
+C2607-00133,2026-07-01 10:40,Livrée,Hamza Rami,0600982421,Témara,Rue Ibn Sina,Zone locale,1 × Riversong Vision 20SE Pro — 20 000 mAh,299,30,329,2026-07-04
+C2607-00134,2026-07-02 14:52,Livrée,Ghita Rami,0600457936,Fès,Av. des FAR,Autres villes du Maroc,1 × Anker Zolo 20 W,169,50,219,2026-07-05
+C2607-00135,2026-07-02 20:51,Livrée,Hamza Rami,0600530036,Fès,Av. des FAR,Autres villes du Maroc,2 × USAMS Fast Charger Kit PD 20 W,258,50,308,2026-07-05
+C2607-00136,2026-07-03 13:37,Annulée,Karim Amrani,0600594781,Rabat,Av. des FAR,Zone locale,1 × Samsung Power Adapter 25 W,139,30,169,
+C2607-00137,2026-07-04 20:41,Livrée,Youssef Alaoui,0600843783,Rabat,"Hay Riad, rue 12",Zone locale,1 × Goui GaN 20,149,30,179,2026-07-07
+C2607-00138,2026-07-05 17:30,Livrée,Houda Naciri,0600385622,Témara,"Lotissement Al Wifaq, n° 45",Zone locale,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh | 1 × QCY T13 Pro,498,30,528,
+C2607-00139,2026-07-06 10:22,Livrée,Ilyas Kettani,0600302198,Tétouan,Av. des FAR,Autres villes du Maroc,2 × Riversong Motive Glow — Rose Gold,998,50,1048,2026-07-09
+C2607-00140,2026-07-06 11:24,Livrée,Anas Amrani,0600123976,Kénitra,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Samsung Power Adapter 25 W | 1 × Kieslect Actor Leading — Noir | 1 × Anker Zolo 20 W,1157,50,1207,2026-07-10
+C2607-00141,2026-07-06 19:05,Annulée,Asmae Bennani,0600275816,Tétouan,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Kieslect Balance 3 Pro — Noir,349,50,399,
+C2607-00142,2026-07-07 18:49,Livrée,Reda El Amrani,0600307391,Rabat,"Lotissement Al Wifaq, n° 45",Zone locale,1 × QCY MeloBuds Pro,399,30,429,2026-07-09
+C2607-00143,2026-07-08 10:29,Annulée,Omar Berrada,0600788513,Tétouan,Bd Zerktouni,Autres villes du Maroc,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,299,50,349,
+C2607-00144,2026-07-08 20:48,Livrée,Omar Rami,0600387217,Agadir,Rue Ibn Sina,Autres villes du Maroc,1 × Anker USB-A vers USB-C tressé,89,50,139,2026-07-13
+C2607-00145,2026-07-08 20:59,Livrée,Ghita Haddad,0600782425,Agadir,Av. des FAR,Autres villes du Maroc,1 × Riversong Motive 10 GT — Noir,599,50,649,2026-07-11
+C2607-00146,2026-07-09 09:07,Livrée,Amine Sefrioui,0600973516,Tétouan,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Goui Pen Stylus pour iPad,399,50,449,2026-07-12
+C2607-00147,2026-07-09 17:32,Livrée,Nisrine Rami,0600598201,Rabat,Rue Ibn Sina,Zone locale,1 × Kieslect Pura ELE — Rose,499,30,529,2026-07-12
+C2607-00148,2026-07-10 10:24,Livrée,Sara Haddad,0600104339,El Jadida,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Xiaomi TV Box S (3e génération) 4K,699,50,749,2026-07-13
+C2607-00149,2026-07-10 13:57,Livrée,Othmane Tazi,0600794784,El Jadida,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × QCY T13 Pro,249,50,299,2026-07-13
+C2607-00150,2026-07-11 01:58,Livrée,Hajar Ouazzani,0600553301,Rabat,"Quartier Agdal, rue Oued Fès",Zone locale,1 × Anker Zolo 20 W,169,30,199,2026-07-15
+C2607-00151,2026-07-11 11:48,Livrée,Othmane Tazi,0600904308,Salé,Bd Zerktouni,Zone locale,1 × Goui GaN 35 Plus,179,30,209,2026-07-14
+C2607-00152,2026-07-11 12:39,Livrée,Anas Amrani,0600404371,Rabat,"Quartier Agdal, rue Oued Fès",Zone locale,1 × USAMS Fast Charger Kit PD 20 W,129,30,159,2026-07-14
+C2607-00153,2026-07-11 18:43,Livrée,Houda Tazi,0600289361,Casablanca,"Hay Riad, rue 12",Autres villes du Maroc,1 × QCY Air — Écouteurs sans fil,179,50,229,2026-07-15
+C2607-00154,2026-07-11 20:59,Livrée,Adil Amrani,0600446237,Rabat,"Lotissement Al Wifaq, n° 45",Zone locale,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,299,30,329,2026-07-15
+C2607-00155,2026-07-11 21:06,Expédiée,Ghita El Mansouri,0600858617,Khémisset,"Hay Riad, rue 12",Autres villes du Maroc,1 × SOUNDPEATS C30,279,50,329,
+C2607-00156,2026-07-12 17:21,Livrée,Othmane Naciri,0600025441,Marrakech,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Riversong Vision 20SE Pro — 20 000 mAh,299,50,349,2026-07-16
+C2607-00157,2026-07-12 19:31,Livrée,Omar Ouazzani,0600339630,El Jadida,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,"2 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",638,50,688,2026-07-15
+C2607-00158,2026-07-13 09:05,Livrée,Imane Amrani,0600771707,Témara,Av. des FAR,Zone locale,1 × UGREEN LightBuds Magic,579,30,609,2026-07-17
+C2607-00159,2026-07-13 10:25,Livrée,Rania Naciri,0600004674,Rabat,Bd Hassan II,Zone locale,1 × SOUNDPEATS C30,279,30,309,2026-07-15
+C2607-00160,2026-07-14 20:19,Livrée,Othmane Rami,0600016618,Agadir,Av. des FAR,Autres villes du Maroc,1 × Samsung Power Adapter 45 W avec câble | 1 × QCY Buds ANC,528,50,578,2026-07-17
+C2607-00161,2026-07-14 22:41,Livrée,Sara Lahlou,0600276578,Kénitra,Av. des FAR,Autres villes du Maroc,"1 × ESSAGER Digital Display Fast Charging Power Bank 10 000 mAh — 22,5 W | 1 × Goui G-Pods Plus",558,50,608,2026-07-17
+C2607-00162,2026-07-16 21:23,Livrée,Bilal Berrada,0600556157,Tanger,Rue Ibn Sina,Autres villes du Maroc,1 × JBL Tune 520BT,479,50,529,2026-07-19
+C2607-00163,2026-07-16 22:25,Livrée,Kenza Kettani,0600529831,Rabat,Av. des FAR,Zone locale,1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,249,30,279,2026-07-21
+C2607-00164,2026-07-18 18:42,Expédiée,Soufiane El Fassi,0600006463,Agadir,Av. Mohammed V,Autres villes du Maroc,1 × Anker Zolo 30 W,220,50,270,
+C2607-00165,2026-07-18 19:13,Livrée,Rania Ouazzani,0600342308,Kénitra,Rue Ibn Sina,Autres villes du Maroc,1 × UGREEN Zapix 20 W,149,50,199,2026-07-23
+C2607-00166,2026-07-19 18:06,Annulée,Youssef Naciri,0600926826,Marrakech,Rue Ibn Sina,Autres villes du Maroc,2 × Goui GaN 20,298,50,348,
+C2607-00167,2026-07-20 07:02,Livrée,Salma Bouzid,0600444005,Salé,"Hay Riad, rue 12",Zone locale,2 × USAMS Fast Charger Kit PD 20 W | 2 × Goui GaN 20,556,30,586,
+C2607-00168,2026-07-22 08:08,Livrée,Adil Rami,0600803018,Tanger,Av. Mohammed V,Autres villes du Maroc,1 × Goui GaN 20,149,50,199,2026-07-26
+C2607-00169,2026-07-23 06:26,Livrée,Asmae Ouazzani,0600861992,Salé,Av. des FAR,Zone locale,1 × Riversong SafeKub D3 20 W,99,30,129,2026-07-25
+C2607-00170,2026-07-23 17:57,Livrée,Mehdi Ouazzani,0600971520,El Jadida,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,2 × Kieslect Actor Leading — Noir,1698,50,1748,2026-07-27
+C2607-00171,2026-07-23 19:59,Livrée,Hamza El Mansouri,0600882672,Salé,Av. des FAR,Zone locale,1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir | 1 × Space Pro | 1 × Kieslect Pura ELE — Rose,1318,30,1348,2026-07-27
+C2607-00172,2026-07-24 04:41,Livrée,Khadija El Idrissi,0600204466,Marrakech,Av. des FAR,Autres villes du Maroc,1 × Riversong Vision 20SE Pro — 20 000 mAh,299,50,349,2026-07-26
+C2607-00173,2026-07-24 10:05,Annulée,Hajar Tazi,0600741140,Témara,Rue Ibn Sina,Zone locale,1 × Anker Zolo USB-C vers USB-C tressé 240 W,149,30,179,
+C2607-00174,2026-07-25 13:38,Annulée,Bilal Naciri,0600438600,Khémisset,Rue Ibn Sina,Autres villes du Maroc,1 × Riversong SafeKub D3 20 W | 1 × Kieslect Actor Leading — Noir,948,50,998,
+C2607-00175,2026-07-25 15:56,Livrée,Kenza Zouaoui,0600055232,Agadir,Rue Ibn Sina,Autres villes du Maroc,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,299,50,349,2026-07-30
+C2607-00176,2026-07-25 19:24,Livrée,Hajar El Fassi,0600044603,Agadir,Bd Hassan II,Autres villes du Maroc,1 × QCY T13 Pro,249,50,299,2026-07-29
+C2607-00177,2026-07-25 19:49,Expédiée,Nadia Benali,0600261948,Témara,"Hay Riad, rue 12",Zone locale,1 × Anker Zolo USB-C vers USB-C tressé 240 W | 1 × Anker 322 USB-C vers USB-C tressé 60 W,248,30,278,
+C2607-00178,2026-07-28 19:31,Livrée,Imane Alaoui,0600592689,Marrakech,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Anker Zolo 20 W,169,50,219,2026-08-02
+C2607-00179,2026-07-29 16:22,Livrée,Nadia Tazi,0600817197,Kénitra,Av. Mohammed V,Autres villes du Maroc,1 × Samsung Power Adapter 25 W,139,50,189,2026-08-01
+C2607-00180,2026-07-29 23:24,Livrée,Mehdi Berrada,0600705692,Oujda,"Hay Riad, rue 12",Autres villes du Maroc,1 × Goui G-Pods Plus,259,50,309,2026-08-03
+C2607-00181,2026-07-30 16:59,Livrée,Khadija Alaoui,0600620469,Salé,"Lotissement Al Wifaq, n° 45",Zone locale,1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU | 1 × Samsung Power Adapter 45 W avec câble | 1 × Anker USB-C vers USB-C tressé 100 W,668,30,698,2026-08-02
+C2607-00182,2026-07-30 17:11,Livrée,Khadija Tazi,0600552585,Tanger,Av. Mohammed V,Autres villes du Maroc,1 × ANKER soundcore R50i — Blanc,299,50,349,2026-08-02
+C2607-00183,2026-07-31 07:13,Livrée,Rania Benali,0600420968,Meknès,Bd Zerktouni,Autres villes du Maroc,1 × JBL Tune 520BT | 1 × Goui GaN 20,628,50,678,2026-08-03
+C2607-00184,2026-07-31 22:44,Annulée,Reda El Amrani,0600197445,Rabat,Av. Mohammed V,Zone locale,1 × Riversong Motive Glow — Rose Gold,499,30,529,
+C2608-00185,2026-08-01 05:09,Livrée,Karim Chraibi,0600705135,Agadir,Bd Zerktouni,Autres villes du Maroc,"1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU | 1 × Riversong Hercules C6 | 1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",717,50,767,2026-08-05
+C2608-00186,2026-08-01 21:18,Livrée,Asmae Lahlou,0600261364,Témara,Bd Zerktouni,Zone locale,1 × Anker Zolo 20 W,169,30,199,2026-08-05
+C2608-00187,2026-08-03 03:03,Livrée,Loubna Tazi,0600633554,Salé,Av. des FAR,Zone locale,1 × QCY H3 Pro,499,30,529,2026-08-06
+C2608-00188,2026-08-03 11:01,Annulée,Imane Amrani,0600914805,Tétouan,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Riversong Vision 20SE Pro — 20 000 mAh,299,50,349,
+C2608-00189,2026-08-03 12:01,Livrée,Khadija Rami,0600448804,Témara,"Quartier Agdal, rue Oued Fès",Zone locale,1 × Riversong Motive 10 GT — Noir | 1 × QCY Air — Écouteurs sans fil,778,30,808,2026-08-07
+C2608-00190,2026-08-03 22:42,Expédiée,Sara Sefrioui,0600869120,Rabat,Bd Hassan II,Zone locale,2 × SOUNDPEATS Air5 Pro | 1 × ANKER soundcore R50i — Blanc,1597,30,1627,
+C2608-00191,2026-08-04 16:57,Livrée,Khadija Bouzid,0600066300,Témara,"Quartier Agdal, rue Oued Fès",Zone locale,2 × QCY T13 Pro | 2 × Riversong SafeKub D3 20 W | 2 × Anker 322 USB-C vers USB-C tressé 60 W,894,30,924,2026-08-08
+C2608-00192,2026-08-05 21:37,Livrée,Soufiane Berrada,0600656695,Témara,"Quartier Agdal, rue Oued Fès",Zone locale,1 × Riversong Hercules C6,99,30,129,2026-08-09
+C2608-00193,2026-08-06 15:43,Livrée,Meryem Chraibi,0600911801,Oujda,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Xiaomi TV Box S (3e génération) 4K,699,50,749,2026-08-08
+C2608-00194,2026-08-06 15:47,Livrée,Khadija El Mansouri,0600178923,Témara,Bd Zerktouni,Zone locale,1 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,249,30,279,2026-08-10
+C2608-00195,2026-08-07 20:18,Livrée,Nisrine Ouazzani,0600372127,Témara,"Quartier Agdal, rue Oued Fès",Zone locale,1 × Xiaomi TV Box S (3e génération) 4K,699,30,729,2026-08-10
+C2608-00196,2026-08-08 17:05,Livrée,Adil El Mansouri,0600930408,Rabat,Av. des FAR,Zone locale,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,299,30,329,2026-08-12
+C2608-00197,2026-08-08 22:53,Livrée,Omar El Mansouri,0600772051,Rabat,Av. des FAR,Zone locale,1 × Riversong Motive Glow — Rose Gold,499,30,529,2026-08-12
+C2608-00198,2026-08-09 15:31,Livrée,Hajar Chraibi,0600522766,Rabat,Av. des FAR,Zone locale,1 × Riversong Vision 20SE Pro — 20 000 mAh,299,30,329,2026-08-13
+C2608-00199,2026-08-09 15:49,Annulée,Omar El Fassi,0600342581,Meknès,Bd Zerktouni,Autres villes du Maroc,1 × SOUNDPEATS C30,279,50,329,
+C2608-00200,2026-08-11 14:13,Livrée,Meryem Sefrioui,0600387414,Mohammédia,Av. Mohammed V,Autres villes du Maroc,1 × Samsung Power Adapter 25 W,139,50,189,2026-08-14
+C2608-00201,2026-08-11 19:20,Livrée,Nadia Ouazzani,0600180421,Rabat,Bd Hassan II,Zone locale,1 × Xiaomi TV Box S (3e génération) 4K,699,30,729,2026-08-15
+C2608-00202,2026-08-11 23:33,Expédiée,Salma Rami,0600378548,Khémisset,Av. des FAR,Autres villes du Maroc,1 × Anker 322 USB-C vers USB-C tressé 60 W,99,50,149,
+C2608-00203,2026-08-12 13:56,Livrée,Youssef El Mansouri,0600752949,Kénitra,Av. des FAR,Autres villes du Maroc,1 × Riversong Motive Glow — Rose Gold,499,50,549,
+C2608-00204,2026-08-13 18:26,Livrée,Karim Rami,0600837425,El Jadida,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Anker USB-C vers USB-C tressé 100 W,90,50,140,2026-08-18
+C2608-00205,2026-08-13 19:29,Livrée,Karim Kettani,0600341482,Agadir,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,349,50,399,2026-08-17
+C2608-00206,2026-08-14 07:37,Expédiée,Salma Zouaoui,0600042698,Marrakech,Av. des FAR,Autres villes du Maroc,1 × Riversong SafeKub D3 20 W,99,50,149,
+C2608-00207,2026-08-14 19:42,Livrée,Khadija Bennani,0600205419,Salé,"Quartier Agdal, rue Oued Fès",Zone locale,1 × Kieslect Actor Leading — Noir,849,30,879,2026-08-17
+C2608-00208,2026-08-14 20:42,Livrée,Othmane El Idrissi,0600841572,Rabat,"Lotissement Al Wifaq, n° 45",Zone locale,1 × Kieslect Pura ELE — Rose | 1 × QCY H3 Pro,998,30,1028,2026-08-18
+C2608-00209,2026-08-15 10:08,Annulée,Houda Kettani,0600011750,Agadir,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × UGREEN Studio Plus,299,50,349,
+C2608-00210,2026-08-15 12:46,Expédiée,Salma Bennani,0600418985,Khémisset,Av. Mohammed V,Autres villes du Maroc,1 × UGREEN Studio Plus,299,50,349,
+C2608-00211,2026-08-15 14:16,Livrée,Houda El Mansouri,0600583833,Fès,Bd Zerktouni,Autres villes du Maroc,1 × ANKER soundcore R50i NC,399,50,449,2026-08-18
+C2608-00212,2026-08-15 17:54,Livrée,Mehdi El Amrani,0600122710,Oujda,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Space Pro | 1 × JBL Tune 520BT,1049,50,1099,2026-08-18
+C2608-00213,2026-08-16 11:52,Livrée,Ilyas Benali,0600458385,Casablanca,Bd Hassan II,Autres villes du Maroc,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,249,50,299,2026-08-18
+C2608-00214,2026-08-16 21:45,Livrée,Loubna El Idrissi,0600780408,Rabat,Av. des FAR,Zone locale,2 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,498,30,528,2026-08-19
+C2608-00215,2026-08-17 08:41,Livrée,Ilyas El Fassi,0600458819,Casablanca,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,349,50,399,2026-08-21
+C2608-00216,2026-08-17 19:43,Livrée,Fatima Zahra Naciri,0600659333,Oujda,Av. des FAR,Autres villes du Maroc,2 × Anker USB-C vers USB-C tressé 100 W,180,50,230,2026-08-22
+C2608-00217,2026-08-18 17:18,Livrée,Karim Ouazzani,0600701854,Khémisset,Rue Ibn Sina,Autres villes du Maroc,1 × Riversong Vision 20SE Pro — 20 000 mAh | 1 × QCY Crossky C30,678,50,728,2026-08-21
+C2608-00218,2026-08-18 17:19,Livrée,Omar Naciri,0600612249,Témara,"Lotissement Al Wifaq, n° 45",Zone locale,1 × Riversong Vision 20SE Pro — 20 000 mAh,299,30,329,2026-08-21
+C2608-00219,2026-08-19 12:11,Livrée,Khadija Benali,0600273010,Tanger,Rue Ibn Sina,Autres villes du Maroc,1 × Anker USB-C vers USB-C tressé 100 W,90,50,140,2026-08-22
+C2608-00220,2026-08-19 14:04,Livrée,Amine El Idrissi,0600360566,Rabat,"Quartier Agdal, rue Oued Fès",Zone locale,1 × Goui GaN 35 Plus,179,30,209,2026-08-24
+C2608-00221,2026-08-19 18:28,Livrée,Anas El Idrissi,0600026680,Mohammédia,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Anker 322 USB-C vers USB-C tressé 60 W,99,50,149,2026-08-23
+C2608-00222,2026-08-19 19:48,Livrée,Nisrine Haddad,0600588416,Rabat,Bd Hassan II,Zone locale,1 × QCY H3 Pro,499,30,529,2026-08-22
+C2608-00223,2026-08-20 10:54,Livrée,Meryem Bouzid,0600050749,Salé,Bd Zerktouni,Zone locale,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray | 1 × Riversong Motive Glow — Rose Gold,848,30,878,2026-08-24
+C2608-00224,2026-08-21 12:59,Livrée,Hamza Berrada,0600283953,Mohammédia,"Hay Riad, rue 12",Autres villes du Maroc,1 × Riversong Motive Glow — Rose Gold,499,50,549,
+C2608-00225,2026-08-21 18:38,Livrée,Karim Tazi,0600083268,Témara,Bd Hassan II,Zone locale,1 × Riversong Motive 10 GT — Noir,599,30,629,2026-08-24
+C2608-00226,2026-08-22 07:35,Livrée,Mehdi Rami,0600189169,Oujda,Av. des FAR,Autres villes du Maroc,1 × Samsung Power Adapter 45 W avec câble | 1 × Anker USB-A vers USB-C tressé,418,50,468,2026-08-25
+C2608-00227,2026-08-22 19:28,Livrée,Hamza El Mansouri,0600700662,Meknès,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,"1 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W | 1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU",628,50,678,
+C2608-00228,2026-08-23 20:42,Livrée,Nadia Ouazzani,0600348512,Tétouan,Bd Hassan II,Autres villes du Maroc,1 × Goui GaN 35 Plus,179,50,229,2026-08-28
+C2608-00229,2026-08-25 09:00,Livrée,Amine Naciri,0600116557,Tanger,"Hay Riad, rue 12",Autres villes du Maroc,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,349,50,399,2026-08-28
+C2608-00230,2026-08-25 09:46,Livrée,Ghita Amrani,0600147722,Salé,Bd Zerktouni,Zone locale,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",319,30,349,2026-08-29
+C2608-00231,2026-08-25 12:10,Expédiée,Nisrine El Amrani,0600385956,Tanger,"Hay Riad, rue 12",Autres villes du Maroc,2 × JBL Tune 520BT | 2 × USAMS T59 — Adaptateur de voyage universel PD 20 W noir,1456,50,1506,
+C2608-00232,2026-08-25 13:11,Livrée,Khadija Kettani,0600056378,Tanger,Bd Zerktouni,Autres villes du Maroc,1 × Riversong Motive 10 GT — Noir,599,50,649,
+C2608-00233,2026-08-25 15:11,Livrée,Amine Sefrioui,0600283465,Témara,Rue Ibn Sina,Zone locale,1 × ANKER soundcore R50i — Blanc | 1 × Riversong Motive Glow — Rose Gold,798,30,828,2026-08-28
+C2608-00234,2026-08-27 12:58,Annulée,Bilal Kettani,0600542228,Tanger,Av. des FAR,Autres villes du Maroc,"2 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",638,50,688,
+C2608-00235,2026-08-28 14:42,Annulée,Asmae Kettani,0600578119,Rabat,Av. des FAR,Zone locale,1 × Samsung Power Adapter 25 W | 1 × Kieslect Pura ELE — Rose,638,30,668,
+C2608-00236,2026-08-28 18:12,Livrée,Ayoub El Mansouri,0600525622,Témara,Bd Zerktouni,Zone locale,1 × Anker USB-C vers USB-C tressé 100 W,90,30,120,2026-09-01
+C2608-00237,2026-08-28 22:55,Livrée,Rania Tazi,0600714608,Casablanca,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,249,50,299,2026-08-31
+C2608-00238,2026-08-29 07:40,Livrée,Adil El Fassi,0600659724,Oujda,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,249,50,299,2026-09-03
+C2608-00239,2026-08-29 14:48,Annulée,Meryem El Amrani,0600486902,Rabat,Bd Hassan II,Zone locale,2 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,498,30,528,
+C2608-00240,2026-08-29 16:04,Livrée,Salma Bouzid,0600786508,Meknès,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Kieslect Pura ELE — Rose,499,50,549,2026-09-01
+C2608-00241,2026-08-29 19:24,Annulée,Othmane El Fassi,0600787768,Témara,"Hay Riad, rue 12",Zone locale,2 × Riversong Vision 20SE Pro — 20 000 mAh,598,30,628,
+C2608-00242,2026-08-29 20:41,Livrée,Asmae El Mansouri,0600171684,Rabat,Bd Hassan II,Zone locale,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports | 1 × ANKER soundcore R50i — Blanc",618,30,648,2026-09-01
+C2608-00243,2026-08-30 15:55,Livrée,Houda El Fassi,0600549817,Marrakech,Bd Zerktouni,Autres villes du Maroc,1 × QCY MeloBuds Pro,399,50,449,2026-09-04
+C2608-00244,2026-08-30 20:22,Livrée,Salma Rami,0600471794,Témara,"Hay Riad, rue 12",Zone locale,1 × Riversong SafeKub D3 20 W,99,30,129,2026-09-03
+C2608-00245,2026-08-31 12:21,Livrée,Hamza Berrada,0600835505,Tétouan,Bd Hassan II,Autres villes du Maroc,"1 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W | 1 × RIVERSONG Rhythm M6",678,50,728,2026-09-03
+C2609-00246,2026-09-02 12:24,Livrée,Reda Berrada,0600896279,Meknès,Rue Ibn Sina,Autres villes du Maroc,2 × Kieslect Actor Leading — Noir | 1 × Riversong Motive Glow — Rose Gold,2197,50,2247,2026-09-06
+C2609-00247,2026-09-03 17:29,Annulée,Loubna Lahlou,0600810666,Oujda,Bd Hassan II,Autres villes du Maroc,1 × SOUNDPEATS C30,279,50,329,
+C2609-00248,2026-09-03 17:57,Expédiée,Sara Naciri,0600041405,Agadir,Av. Mohammed V,Autres villes du Maroc,2 × Riversong Motive 10 GT — Noir,1198,50,1248,
+C2609-00249,2026-09-03 19:57,Expédiée,Rania Ouazzani,0600647691,El Jadida,Av. Mohammed V,Autres villes du Maroc,"1 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W",379,50,429,
+C2609-00250,2026-09-04 10:42,Livrée,Amine Naciri,0600336198,Tanger,Av. Mohammed V,Autres villes du Maroc,1 × UGREEN Studio Plus,299,50,349,2026-09-08
+C2609-00251,2026-09-04 17:34,Livrée,Hamza Sefrioui,0600913780,Casablanca,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × ANKER soundcore R50i — Blanc,299,50,349,2026-09-07
+C2609-00252,2026-09-04 17:47,Annulée,Omar Kettani,0600963853,Kénitra,Rue Ibn Sina,Autres villes du Maroc,1 × Samsung Power Adapter 25 W,139,50,189,
+C2609-00253,2026-09-05 18:16,Livrée,Nisrine Chraibi,0600030622,Fès,Av. Mohammed V,Autres villes du Maroc,1 × USAMS Fast Charger Kit PD 20 W | 1 × Anker USB-C vers USB-C tressé 100 W,219,50,269,2026-09-08
+C2609-00254,2026-09-05 20:48,Livrée,Soufiane Zouaoui,0600110316,Marrakech,Bd Zerktouni,Autres villes du Maroc,1 × Goui GaN 20,149,50,199,2026-09-10
+C2609-00255,2026-09-06 09:28,Livrée,Sara Bennani,0600107724,Marrakech,Av. des FAR,Autres villes du Maroc,1 × QCY H3 Pro | 2 × Riversong Motive Glow — Rose Gold,1497,50,1547,
+C2609-00256,2026-09-06 19:15,Livrée,Loubna Tazi,0600521220,Rabat,Bd Zerktouni,Zone locale,1 × Goui GaN 20 | 1 × Anker USB-C vers USB-C tressé 100 W,239,30,269,2026-09-11
+C2609-00257,2026-09-06 19:21,Annulée,Karim Bennani,0600913136,Salé,Bd Zerktouni,Zone locale,1 × QCY Buds ANC,199,30,229,
+C2609-00258,2026-09-07 16:50,Livrée,Meryem Ouazzani,0600833604,Agadir,Av. des FAR,Autres villes du Maroc,1 × QCY Air — Écouteurs sans fil,179,50,229,2026-09-12
+C2609-00259,2026-09-07 17:06,Livrée,Hajar Berrada,0600547561,Salé,"Quartier Agdal, rue Oued Fès",Zone locale,2 × Anker USB-C vers USB-C tressé 100 W,180,30,210,2026-09-10
+C2609-00260,2026-09-08 10:06,Livrée,Kenza Benali,0600710902,Rabat,Bd Zerktouni,Zone locale,1 × Riversong Hercules C6,99,30,129,2026-09-11
+C2609-00261,2026-09-09 07:04,Livrée,Loubna Amrani,0600621362,Tanger,Bd Zerktouni,Autres villes du Maroc,1 × Goui GaN 20,149,50,199,
+C2609-00262,2026-09-09 13:21,Livrée,Asmae Lahlou,0600762374,Tétouan,Bd Hassan II,Autres villes du Maroc,1 × Anker 322 USB-C vers USB-C tressé 60 W,99,50,149,2026-09-14
+C2609-00263,2026-09-09 20:49,Livrée,Omar Lahlou,0600605856,Mohammédia,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Goui Pen Stylus pour iPad,399,50,449,2026-09-13
+C2609-00264,2026-09-10 06:52,Livrée,Khadija Tazi,0600593764,Casablanca,Av. Mohammed V,Autres villes du Maroc,1 × Anker USB-C vers USB-C tressé 100 W,90,50,140,2026-09-13
+C2609-00265,2026-09-11 18:56,Livrée,Reda Tazi,0600216712,Oujda,Bd Hassan II,Autres villes du Maroc,1 × Riversong SafeKub D3 20 W,99,50,149,2026-09-15
+C2609-00266,2026-09-12 20:59,Livrée,Omar Lahlou,0600169574,Marrakech,Bd Zerktouni,Autres villes du Maroc,"2 × ESSAGER Digital Display Fast Charging Power Bank 10 000 mAh — 22,5 W",598,50,648,2026-09-16
+C2609-00267,2026-09-13 20:44,Livrée,Ayoub Amrani,0600045634,El Jadida,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Riversong Lotus 10,69,50,119,2026-09-18
+C2609-00268,2026-09-13 21:59,Livrée,Sara El Idrissi,0600405644,Salé,Rue Ibn Sina,Zone locale,1 × JBL Tune 520BT,479,30,509,2026-09-15
+C2609-00269,2026-09-15 11:07,Livrée,Amine Benali,0600378381,Rabat,Bd Hassan II,Zone locale,"1 × USAMS Fast Charger Kit PD 20 W | 2 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",767,30,797,2026-09-18
+C2609-00270,2026-09-15 18:48,Livrée,Reda Benali,0600446893,Témara,"Hay Riad, rue 12",Zone locale,"1 × Apple Watch Series 11 GPS — 46 mm, aluminium noir de jais, bracelet Sport noir M/L | 1 × UGREEN Studio Plus",4498,30,4528,2026-09-18
+C2609-00271,2026-09-16 16:07,Livrée,Zakaria Naciri,0600633000,Casablanca,Bd Hassan II,Autres villes du Maroc,1 × UGREEN LightBuds Magic,579,50,629,2026-09-19
+C2609-00272,2026-09-17 05:00,Livrée,Sara Bennani,0600416262,El Jadida,Av. Mohammed V,Autres villes du Maroc,1 × Kieslect Actor Leading — Noir,849,50,899,2026-09-21
+C2609-00273,2026-09-17 10:51,Annulée,Karim Lahlou,0600575761,Salé,"Quartier Agdal, rue Oued Fès",Zone locale,2 × ANKER soundcore R50i — Blanc,598,30,628,
+C2609-00274,2026-09-18 14:00,Livrée,Fatima Zahra Sefrioui,0600765241,Témara,Rue Ibn Sina,Zone locale,1 × SOUNDPEATS C30 | 1 × ANKER soundcore R50i — Noir,578,30,608,2026-09-20
+C2609-00275,2026-09-19 13:18,Livrée,Mehdi Kettani,0600348503,Oujda,"Hay Riad, rue 12",Autres villes du Maroc,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray | 1 × Riversong SafeKub D3 20 W | 2 × QCY Crossky C30,1206,50,1256,2026-09-23
+C2609-00276,2026-09-19 21:22,Livrée,Nisrine El Amrani,0600550075,Témara,Rue Ibn Sina,Zone locale,1 × QCY MeloBuds Pro,399,30,429,2026-09-21
+C2609-00277,2026-09-21 11:15,Annulée,Kenza Bouzid,0600172959,Meknès,Av. Mohammed V,Autres villes du Maroc,"1 × Samsung Power Adapter 25 W | 1 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W",518,50,568,
+C2609-00278,2026-09-21 15:51,Livrée,Imane Haddad,0600666085,Salé,Bd Zerktouni,Zone locale,1 × Anker 322 USB-C vers USB-C tressé 60 W | 1 × QCY H3 Pro,598,30,628,2026-09-24
+C2609-00279,2026-09-21 16:21,Livrée,Othmane Lahlou,0600307159,Oujda,Av. Mohammed V,Autres villes du Maroc,1 × Anker USB-C vers USB-C tressé 100 W | 1 × Riversong SafeKub D3 20 W,189,50,239,2026-09-25
+C2609-00280,2026-09-21 20:53,Annulée,Kenza Lahlou,0600614913,Salé,"Lotissement Al Wifaq, n° 45",Zone locale,1 × USAMS Fast Charger Kit PD 20 W,129,30,159,
+C2609-00281,2026-09-22 08:04,Livrée,Nadia Bouzid,0600678008,Témara,"Quartier Agdal, rue Oued Fès",Zone locale,1 × Kieslect Pura ELE — Rose | 1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU | 1 × SOUNDPEATS C30,1027,30,1057,2026-09-26
+C2609-00282,2026-09-23 11:49,Livrée,Rania Lahlou,0600535238,Kénitra,Bd Zerktouni,Autres villes du Maroc,1 × ANKER soundcore R50i NC | 1 × RIVERSONG Rhythm M6 | 1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,997,50,1047,2026-09-28
+C2609-00283,2026-09-24 17:44,Annulée,Ayoub Rami,0600292570,Tétouan,Bd Zerktouni,Autres villes du Maroc,1 × Anker Zolo 20 W | 1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,418,50,468,
+C2609-00284,2026-09-25 15:53,Livrée,Khadija Lahlou,0600230275,Tanger,Av. des FAR,Autres villes du Maroc,1 × Riversong Motive Glow — Rose Gold,499,50,549,
+C2609-00285,2026-09-27 16:56,Livrée,Ilyas Haddad,0600697308,Fès,Av. Mohammed V,Autres villes du Maroc,"1 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W",379,50,429,2026-10-01
+C2609-00286,2026-09-27 17:08,Livrée,Imane El Fassi,0600866494,Agadir,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Goui G-Pods Plus | 1 × Riversong PowerKub G65 Pro 65 W,508,50,558,2026-09-30
+C2609-00287,2026-09-27 18:59,Livrée,Anas Amrani,0600160283,Kénitra,Bd Hassan II,Autres villes du Maroc,1 × QCY Crossky C30,379,50,429,2026-10-02
+C2609-00288,2026-09-28 12:27,Livrée,Hamza Lahlou,0600011272,Salé,"Hay Riad, rue 12",Zone locale,2 × Anker 322 USB-C vers USB-C tressé 60 W,198,30,228,2026-10-01
+C2609-00289,2026-09-28 14:50,Livrée,Soufiane Bouzid,0600771532,El Jadida,"Hay Riad, rue 12",Autres villes du Maroc,1 × QCY T13 Pro,249,50,299,2026-10-02
+C2609-00290,2026-09-29 10:14,Livrée,Karim Benali,0600425980,Témara,Rue Ibn Sina,Zone locale,1 × Kieslect Pura ELE — Rose | 1 × ANKER soundcore R50i — Blanc,798,30,828,2026-10-02
+C2609-00291,2026-09-29 16:35,Annulée,Karim Rami,0600497427,Témara,"Hay Riad, rue 12",Zone locale,1 × Anker USB-C vers USB-C tressé 100 W,90,30,120,
+C2609-00292,2026-09-30 16:04,Annulée,Mehdi Naciri,0600559917,Oujda,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,249,50,299,
+C2609-00293,2026-09-30 16:08,Livrée,Hajar Kettani,0600003079,Rabat,Av. Mohammed V,Zone locale,1 × SOUNDPEATS Air5 Pro,649,30,679,2026-10-05
+C2609-00294,2026-09-30 18:55,Livrée,Salma Haddad,0600855554,Témara,"Quartier Agdal, rue Oued Fès",Zone locale,1 × Riversong Lotus 10,69,30,99,2026-10-05
+C2609-00295,2026-09-30 20:28,Livrée,Sara Alaoui,0600409891,El Jadida,"Hay Riad, rue 12",Autres villes du Maroc,"1 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W",379,50,429,2026-10-03
+C2610-00296,2026-10-01 11:02,Livrée,Nisrine Lahlou,0600341837,Témara,"Hay Riad, rue 12",Zone locale,1 × Anker 322 USB-C vers USB-C tressé 60 W,99,30,129,2026-10-04
+C2610-00297,2026-10-01 12:23,Livrée,Ilyas Zouaoui,0600228135,Rabat,Bd Hassan II,Zone locale,2 × ANKER soundcore R50i — Blanc,598,30,628,2026-10-04
+C2610-00298,2026-10-01 13:02,Livrée,Reda Chraibi,0600105091,El Jadida,Av. Mohammed V,Autres villes du Maroc,1 × Anker USB-C vers USB-C tressé 100 W,90,50,140,2026-10-04
+C2610-00299,2026-10-01 17:41,Annulée,Houda Zouaoui,0600678380,Kénitra,Av. Mohammed V,Autres villes du Maroc,2 × Riversong Motive 10 GT — Noir | 1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,1447,50,1497,
+C2610-00300,2026-10-01 17:47,Livrée,Soufiane Bennani,0600235475,Fès,Bd Hassan II,Autres villes du Maroc,1 × JBL Tune 520BT,479,50,529,2026-10-05
+C2610-00301,2026-10-02 09:42,Livrée,Khadija Lahlou,0600435606,Rabat,"Lotissement Al Wifaq, n° 45",Zone locale,1 × QCY Crossky C30,379,30,409,2026-10-06
+C2610-00302,2026-10-02 11:55,Annulée,Sara El Mansouri,0600372429,Tétouan,Av. Mohammed V,Autres villes du Maroc,1 × Anker 322 USB-C vers USB-C tressé 60 W,99,50,149,
+C2610-00303,2026-10-02 12:53,Livrée,Anas Benali,0600717790,Mohammédia,Bd Zerktouni,Autres villes du Maroc,1 × QCY T13 Pro | 1 × SOUNDPEATS C30,528,50,578,2026-10-06
+C2610-00304,2026-10-03 08:43,Expédiée,Ghita Zouaoui,0600819023,Tanger,"Hay Riad, rue 12",Autres villes du Maroc,1 × Samsung Power Adapter 45 W avec câble,329,50,379,
+C2610-00305,2026-10-03 12:52,Livrée,Mehdi El Amrani,0600061964,Rabat,Av. Mohammed V,Zone locale,1 × QCY H3 Pro,499,30,529,2026-10-07
+C2610-00306,2026-10-03 13:02,Livrée,Imane Tazi,0600469380,Meknès,Av. des FAR,Autres villes du Maroc,1 × ANKER soundcore R50i NC | 1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,748,50,798,2026-10-07
+C2610-00307,2026-10-03 18:49,Livrée,Hajar Benali,0600490938,Fès,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Anker USB-C vers USB-C tressé 100 W | 1 × SOUNDPEATS C30,369,50,419,2026-10-08
+C2610-00308,2026-10-03 19:29,Livrée,Kenza Amrani,0600188863,Marrakech,Av. des FAR,Autres villes du Maroc,1 × SOUNDPEATS C30,279,50,329,2026-10-08
+C2610-00309,2026-10-04 06:03,Livrée,Ghita Haddad,0600773263,Fès,Bd Hassan II,Autres villes du Maroc,1 × QCY Crossky C30 | 1 × QCY H3 Pro,878,50,928,2026-10-07
+C2610-00310,2026-10-04 07:49,Livrée,Youssef Bouzid,0600848371,Salé,Bd Hassan II,Zone locale,1 × UGREEN Studio Plus,299,30,329,2026-10-06
+C2610-00311,2026-10-05 12:24,Annulée,Amine Ouazzani,0600600972,El Jadida,Bd Hassan II,Autres villes du Maroc,1 × SOUNDPEATS C30,279,50,329,
+C2610-00312,2026-10-05 14:20,Livrée,Sara Haddad,0600701969,Salé,Av. des FAR,Zone locale,1 × Goui Pen Stylus pour iPad | 1 × Samsung Power Adapter 25 W | 1 × Anker USB-A vers USB-C tressé,627,30,657,
+C2610-00313,2026-10-05 17:45,Livrée,Nisrine Kettani,0600887257,Rabat,Bd Zerktouni,Zone locale,1 × Anker Zolo USB-C vers USB-C tressé 240 W,149,30,179,2026-10-09
+C2610-00314,2026-10-06 08:08,Livrée,Mehdi Tazi,0600962610,Tétouan,Bd Hassan II,Autres villes du Maroc,1 × Riversong Motive 10 GT — Noir,599,50,649,2026-10-11
+C2610-00315,2026-10-06 08:26,Livrée,Rania Amrani,0600085048,Mohammédia,"Hay Riad, rue 12",Autres villes du Maroc,1 × USAMS Fast Charger Kit PD 20 W,129,50,179,2026-10-11
+C2610-00316,2026-10-06 12:00,Livrée,Soufiane Ouazzani,0600065706,Rabat,Av. des FAR,Zone locale,1 × Riversong Motive Glow — Rose Gold,499,30,529,2026-10-11
+C2610-00317,2026-10-06 22:20,Annulée,Amine Kettani,0600615415,El Jadida,Rue Ibn Sina,Autres villes du Maroc,1 × Space Pro | 2 × Goui Pen Stylus pour iPad | 1 × ANKER soundcore R50i — Blanc,1667,50,1717,
+C2610-00318,2026-10-07 00:17,Livrée,Hajar Bennani,0600725592,Témara,Av. des FAR,Zone locale,2 × Goui G-Pods Plus,518,30,548,2026-10-09
+C2610-00319,2026-10-07 17:20,Livrée,Asmae Haddad,0600203289,Casablanca,Av. Mohammed V,Autres villes du Maroc,1 × Kieslect Pura ELE — Rose,499,50,549,2026-10-12
+C2610-00320,2026-10-08 07:04,Livrée,Khadija Tazi,0600499894,Salé,"Hay Riad, rue 12",Zone locale,2 × Riversong SafeKub D3 20 W,198,30,228,2026-10-12
+C2610-00321,2026-10-08 17:29,Expédiée,Soufiane Amrani,0600483406,Mohammédia,"Hay Riad, rue 12",Autres villes du Maroc,"1 × ESSAGER Digital Display Fast Charging Power Bank 20 000 mAh — 22,5 W | 2 × SOUNDPEATS C30",937,50,987,
+C2610-00322,2026-10-09 11:16,Annulée,Nisrine Haddad,0600952807,Marrakech,Rue Ibn Sina,Autres villes du Maroc,1 × Riversong PowerKub G65 Pro 65 W | 1 × JBL Tune 520BT,728,50,778,
+C2610-00323,2026-10-09 16:16,Livrée,Mehdi Rami,0600850832,Tanger,Bd Hassan II,Autres villes du Maroc,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,299,50,349,2026-10-13
+C2610-00324,2026-10-09 20:11,Livrée,Bilal Haddad,0600769904,Meknès,"Hay Riad, rue 12",Autres villes du Maroc,1 × Kieslect Pura ELE — Rose,499,50,549,2026-10-11
+C2610-00325,2026-10-10 14:49,Livrée,Hamza Bouzid,0600256153,Tétouan,Rue Ibn Sina,Autres villes du Maroc,2 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,498,50,548,2026-10-14
+C2610-00326,2026-10-11 15:36,Expédiée,Fatima Zahra Sefrioui,0600194890,Meknès,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Anker USB-A vers USB-C tressé,89,50,139,
+C2610-00327,2026-10-11 15:47,Livrée,Nisrine Kettani,0600091615,Salé,Av. Mohammed V,Zone locale,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports | 1 × Samsung Power Adapter 45 W avec câble",648,30,678,2026-10-15
+C2610-00328,2026-10-11 15:58,Livrée,Houda Ouazzani,0600827602,Tanger,Bd Zerktouni,Autres villes du Maroc,1 × Anker USB-C vers USB-C tressé 100 W,90,50,140,2026-10-14
+C2610-00329,2026-10-11 17:05,Livrée,Asmae Bouzid,0600863589,Fès,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Riversong Vision 20SE Pro — 20 000 mAh,299,50,349,2026-10-16
+C2610-00330,2026-10-11 19:30,Livrée,Houda Amrani,0600706655,Agadir,Av. Mohammed V,Autres villes du Maroc,2 × ANKER soundcore R50i — Blanc,598,50,648,2026-10-14
+C2610-00331,2026-10-12 03:38,Livrée,Ayoub Bouzid,0600946065,Oujda,Av. des FAR,Autres villes du Maroc,1 × JBL Tune 520BT,479,50,529,2026-10-14
+C2610-00332,2026-10-12 21:43,Livrée,Nadia Ouazzani,0600621414,Marrakech,Bd Hassan II,Autres villes du Maroc,1 × Goui GaN 20,149,50,199,2026-10-17
+C2610-00333,2026-10-13 08:53,Livrée,Bilal Bouzid,0600472928,Kénitra,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,249,50,299,2026-10-15
+C2610-00334,2026-10-13 18:18,Livrée,Nisrine Bouzid,0600101138,Salé,"Hay Riad, rue 12",Zone locale,1 × Riversong Vision 20SE Pro — 20 000 mAh | 1 × Kieslect Pura ELE — Rose,798,30,828,2026-10-17
+C2610-00335,2026-10-14 13:40,Livrée,Rania Zouaoui,0600475829,Témara,Rue Ibn Sina,Zone locale,2 × QCY Air — Écouteurs sans fil,358,30,388,2026-10-17
+C2610-00336,2026-10-14 21:36,Livrée,Ghita Alaoui,0600584766,Témara,Rue Ibn Sina,Zone locale,2 × Kieslect Pura ELE — Rose,998,30,1028,2026-10-18
+C2610-00337,2026-10-15 11:28,Livrée,Othmane El Amrani,0600492147,Rabat,"Lotissement Al Wifaq, n° 45",Zone locale,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,299,30,329,2026-10-19
+C2610-00338,2026-10-15 22:21,Livrée,Nisrine Benali,0600746047,Rabat,Rue Ibn Sina,Zone locale,1 × QCY H3 Pro,499,30,529,2026-10-20
+C2610-00339,2026-10-16 10:30,Livrée,Rania Lahlou,0600394030,Kénitra,Rue Ibn Sina,Autres villes du Maroc,1 × Goui GaN 20,149,50,199,2026-10-20
+C2610-00340,2026-10-16 18:37,Annulée,Ayoub Benali,0600592869,Marrakech,Av. Mohammed V,Autres villes du Maroc,1 × Goui G-Pods Plus,259,50,309,
+C2610-00341,2026-10-17 11:36,Annulée,Hajar El Mansouri,0600490228,Meknès,Rue Ibn Sina,Autres villes du Maroc,1 × ANKER soundcore R50i — Noir,299,50,349,
+C2610-00342,2026-10-17 11:44,Livrée,Fatima Zahra Chraibi,0600202610,Rabat,"Quartier Agdal, rue Oued Fès",Zone locale,2 × UGREEN Studio Plus,598,30,628,2026-10-22
+C2610-00343,2026-10-17 16:28,Livrée,Nisrine Chraibi,0600231255,Rabat,Bd Zerktouni,Zone locale,1 × SOUNDPEATS Air5 Pro | 1 × Samsung Power Adapter 25 W | 2 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,1286,30,1316,2026-10-20
+C2610-00344,2026-10-17 17:40,Livrée,Othmane El Idrissi,0600672060,Salé,"Hay Riad, rue 12",Zone locale,1 × Riversong Motive 10 GT — Noir | 2 × Kieslect Actor Leading — Noir,2297,30,2327,2026-10-22
+C2610-00345,2026-10-17 19:04,Livrée,Imane Naciri,0600526745,Oujda,Av. des FAR,Autres villes du Maroc,1 × QCY Air — Écouteurs sans fil,179,50,229,2026-10-19
+C2610-00346,2026-10-17 20:19,Livrée,Imane Zouaoui,0600026761,Tanger,Av. des FAR,Autres villes du Maroc,1 × Goui Pen Stylus pour iPad | 2 × Riversong Motive 10 GT — Noir | 1 × Riversong Vision 20SE Pro — 20 000 mAh,1896,50,1946,2026-10-22
+C2610-00347,2026-10-18 20:16,Livrée,Fatima Zahra El Idrissi,0600680881,Rabat,Bd Zerktouni,Zone locale,1 × Kieslect Pura ELE — Rose,499,30,529,2026-10-22
+C2610-00348,2026-10-19 11:18,Expédiée,Othmane Rami,0600588003,Fès,Rue Ibn Sina,Autres villes du Maroc,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",319,50,369,
+C2610-00349,2026-10-19 16:41,Livrée,Youssef El Fassi,0600235131,Salé,Av. des FAR,Zone locale,1 × QCY T13 Pro,249,30,279,2026-10-23
+C2610-00350,2026-10-19 18:56,Expédiée,Ilyas El Idrissi,0600892150,El Jadida,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,2 × Kieslect Pura ELE — Rose | 1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU,1297,50,1347,
+C2610-00351,2026-10-20 11:01,Livrée,Salma Amrani,0600854508,Rabat,Av. des FAR,Zone locale,1 × Goui GaN 20,149,30,179,2026-10-24
+C2610-00352,2026-10-22 12:49,Livrée,Nisrine Amrani,0600160334,Tétouan,"Hay Riad, rue 12",Autres villes du Maroc,1 × Samsung Power Adapter 45 W avec câble,329,50,379,2026-10-26
+C2610-00353,2026-10-23 16:50,Livrée,Ilyas Bennani,0600456707,Tétouan,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × JBL Tune 520BT | 1 × Kieslect Pura ELE — Rose,978,50,1028,
+C2610-00354,2026-10-24 09:37,Livrée,Omar Bennani,0600153431,Salé,Rue Ibn Sina,Zone locale,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",319,30,349,2026-10-28
+C2610-00355,2026-10-24 16:04,Livrée,Othmane Kettani,0600357505,Meknès,Av. Mohammed V,Autres villes du Maroc,2 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,498,50,548,2026-10-27
+C2610-00356,2026-10-24 17:54,Livrée,Meryem Chraibi,0600016084,Tanger,Av. Mohammed V,Autres villes du Maroc,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,349,50,399,2026-10-27
+C2610-00357,2026-10-24 18:14,Livrée,Houda Bouzid,0600904222,Agadir,Av. des FAR,Autres villes du Maroc,2 × Riversong Hercules C6,198,50,248,
+C2610-00358,2026-10-25 11:37,Livrée,Ilyas Amrani,0600303196,Témara,Bd Zerktouni,Zone locale,1 × Riversong SafeKub D3 20 W | 1 × Samsung Power Adapter 25 W,238,30,268,2026-10-28
+C2610-00359,2026-10-25 19:06,Livrée,Omar El Idrissi,0600533602,Tétouan,Av. Mohammed V,Autres villes du Maroc,1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,249,50,299,
+C2610-00360,2026-10-26 12:53,Livrée,Anas Ouazzani,0600592843,Kénitra,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × PLUSTAR PW-90W Magnetic Wireless Power Bank 10 000 mAh,249,50,299,2026-10-30
+C2610-00361,2026-10-26 20:03,Livrée,Hamza El Mansouri,0600654375,Témara,Av. des FAR,Zone locale,1 × Riversong SafeKub D3 20 W | 2 × Kieslect Balance 3 Pro — Noir | 1 × Samsung Power Adapter 25 W,936,30,966,2026-10-29
+C2610-00362,2026-10-27 16:54,Livrée,Nadia Bennani,0600346866,Rabat,Bd Hassan II,Zone locale,1 × UGREEN Studio Plus | 1 × SOUNDPEATS C30,578,30,608,2026-10-29
+C2610-00363,2026-10-27 19:26,Livrée,Youssef Haddad,0600691121,Rabat,Av. des FAR,Zone locale,1 × Riversong SafeKub D3 20 W,99,30,129,2026-10-31
+C2610-00364,2026-10-28 07:58,Livrée,Othmane Tazi,0600897412,Témara,Rue Ibn Sina,Zone locale,1 × Riversong Vision 20SE Pro — 20 000 mAh | 1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,648,30,678,2026-11-02
+C2610-00365,2026-10-28 12:48,Livrée,Houda Kettani,0600635387,Mohammédia,Bd Zerktouni,Autres villes du Maroc,2 × Kieslect Actor Leading — Noir,1698,50,1748,2026-11-01
+C2610-00366,2026-10-28 16:58,Livrée,Othmane Naciri,0600712441,Témara,Av. des FAR,Zone locale,1 × UGREEN Studio Plus | 1 × JBL Tune 520BT,778,30,808,2026-10-31
+C2610-00367,2026-10-29 17:20,Livrée,Hamza Lahlou,0600408666,Rabat,"Hay Riad, rue 12",Zone locale,"1 × ESSAGER Digital Display Fast Charging Power Bank 10 000 mAh — 22,5 W",299,30,329,2026-11-01
+C2610-00368,2026-10-30 06:52,Livrée,Hamza El Fassi,0600073640,Salé,"Lotissement Al Wifaq, n° 45",Zone locale,2 × QCY Air — Écouteurs sans fil | 1 × ANKER soundcore R50i — Blanc,657,30,687,2026-11-03
+C2610-00369,2026-10-31 06:59,Expédiée,Hamza Haddad,0600883350,Meknès,Rue Ibn Sina,Autres villes du Maroc,2 × Anker USB-C vers USB-C tressé 100 W | 1 × Kieslect Pura ELE — Rose,679,50,729,
+C2610-00370,2026-10-31 10:26,Livrée,Reda Chraibi,0600796731,Rabat,Bd Zerktouni,Zone locale,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU | 1 × Riversong Hercules C6 | 1 × ANKER soundcore R50i — Noir,697,30,727,
+C2610-00371,2026-10-31 13:24,Livrée,Youssef El Fassi,0600751402,El Jadida,Bd Zerktouni,Autres villes du Maroc,1 × JBL Tune 520BT,479,50,529,2026-11-03
+C2611-00372,2026-11-01 10:46,Livrée,Anas Sefrioui,0600796582,Salé,Av. Mohammed V,Zone locale,1 × Xiaomi TV Box S (3e génération) 4K,699,30,729,
+C2611-00373,2026-11-01 11:11,Livrée,Meryem Zouaoui,0600669686,Casablanca,"Hay Riad, rue 12",Autres villes du Maroc,1 × Riversong Motive 10 GT — Noir,599,50,649,2026-11-06
+C2611-00374,2026-11-01 17:53,Expédiée,Adil Tazi,0600005676,Salé,Bd Hassan II,Zone locale,1 × Samsung Power Adapter 25 W | 1 × QCY T13 Pro | 2 × Anker 322 USB-C vers USB-C tressé 60 W,586,30,616,
+C2611-00375,2026-11-01 21:19,Livrée,Meryem Alaoui,0600633021,Marrakech,Av. Mohammed V,Autres villes du Maroc,1 × Samsung Power Adapter 25 W | 1 × Anker USB-C vers USB-C tressé 100 W,229,50,279,2026-11-06
+C2611-00376,2026-11-02 09:50,Livrée,Nisrine Berrada,0600714321,Tanger,"Hay Riad, rue 12",Autres villes du Maroc,2 × Goui Pen Stylus pour iPad,798,50,848,2026-11-05
+C2611-00377,2026-11-02 15:59,Livrée,Sara Kettani,0600071124,Salé,Rue Ibn Sina,Zone locale,"1 × Anker USB-A vers USB-C tressé | 1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",408,30,438,2026-11-07
+C2611-00378,2026-11-02 16:08,Expédiée,Houda El Fassi,0600308786,Salé,Bd Hassan II,Zone locale,1 × Anker Zolo 20 W,169,30,199,
+C2611-00379,2026-11-04 08:06,Livrée,Kenza Alaoui,0600093715,Rabat,Av. Mohammed V,Zone locale,2 × Goui GaN 20,298,30,328,2026-11-06
+C2611-00380,2026-11-04 17:19,Livrée,Salma Haddad,0600905367,Kénitra,Av. Mohammed V,Autres villes du Maroc,2 × Anker USB-C vers USB-C tressé 100 W,180,50,230,2026-11-09
+C2611-00381,2026-11-05 11:05,Livrée,Adil Tazi,0600237748,Agadir,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,2 × QCY Air — Écouteurs sans fil,358,50,408,2026-11-10
+C2611-00382,2026-11-05 11:49,Livrée,Sara Chraibi,0600644978,Rabat,Rue Ibn Sina,Zone locale,"1 × QCY H3 Pro | 1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",818,30,848,2026-11-09
+C2611-00383,2026-11-06 14:15,Livrée,Fatima Zahra El Amrani,0600862346,Salé,Bd Zerktouni,Zone locale,1 × Riversong SafeKub D3 20 W,99,30,129,2026-11-11
+C2611-00384,2026-11-06 19:56,Livrée,Asmae Haddad,0600242392,Fès,Bd Zerktouni,Autres villes du Maroc,1 × SOUNDPEATS C30,279,50,329,2026-11-09
+C2611-00385,2026-11-08 05:47,Livrée,Sara El Idrissi,0600486803,Marrakech,Rue Ibn Sina,Autres villes du Maroc,1 × Space Pro | 1 × JBL Tune 520BT,1049,50,1099,2026-11-12
+C2611-00386,2026-11-08 09:36,Livrée,Fatima Zahra El Fassi,0600903076,Témara,Bd Hassan II,Zone locale,1 × Kieslect Actor Leading — Noir,849,30,879,2026-11-12
+C2611-00387,2026-11-08 13:46,Livrée,Bilal Berrada,0600410400,Oujda,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × SOUNDPEATS C30,279,50,329,2026-11-12
+C2611-00388,2026-11-08 14:33,Annulée,Ayoub Zouaoui,0600233539,El Jadida,Bd Hassan II,Autres villes du Maroc,1 × Goui GaN 35 Plus,179,50,229,
+C2611-00389,2026-11-08 14:35,Livrée,Adil Tazi,0600865119,Kénitra,Av. des FAR,Autres villes du Maroc,1 × Riversong Motive Glow — Rose Gold,499,50,549,2026-11-12
+C2611-00390,2026-11-08 20:39,Expédiée,Ghita Lahlou,0600859399,Salé,Rue Ibn Sina,Zone locale,1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,349,30,379,
+C2611-00391,2026-11-09 15:40,Livrée,Meryem Sefrioui,0600389385,Témara,Bd Zerktouni,Zone locale,1 × Riversong SafeKub D3 20 W,99,30,129,2026-11-13
+C2611-00392,2026-11-09 16:04,Livrée,Reda El Amrani,0600236992,Rabat,Bd Hassan II,Zone locale,1 × Riversong Motive Glow — Rose Gold | 1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU | 2 × ANKER soundcore R50i — Blanc,1396,30,1426,2026-11-12
+C2611-00393,2026-11-09 20:32,Livrée,Meryem Benali,0600542033,Témara,"Quartier Agdal, rue Oued Fès",Zone locale,1 × QCY MeloBuds Pro | 1 × UGREEN Magnetic Wireless Power Bank 10 000 mAh — Space Gray,748,30,778,2026-11-14
+C2611-00394,2026-11-09 20:33,Expédiée,Omar Berrada,0600673526,Agadir,Rue Ibn Sina,Autres villes du Maroc,1 × SOUNDPEATS C30,279,50,329,
+C2611-00395,2026-11-10 08:09,Expédiée,Youssef Tazi,0600790730,Fès,"Lotissement Al Wifaq, n° 45",Autres villes du Maroc,1 × Samsung Power Adapter 25 W,139,50,189,
+C2611-00396,2026-11-11 11:11,Livrée,Amine Amrani,0600584400,Tanger,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,"1 × USAMS — Chargeur GaN 65 W EU noir, 3 ports",319,50,369,2026-11-15
+C2611-00397,2026-11-12 12:29,Livrée,Hajar Kettani,0600719809,Rabat,Bd Zerktouni,Zone locale,1 × ANKER soundcore R50i — Blanc,299,30,329,2026-11-16
+C2611-00398,2026-11-12 19:20,Expédiée,Nadia Lahlou,0600254886,Agadir,Av. des FAR,Autres villes du Maroc,1 × Anker 322 USB-C vers USB-C tressé 60 W,99,50,149,
+C2611-00399,2026-11-13 17:26,Annulée,Nisrine Ouazzani,0600874064,Tanger,"Hay Riad, rue 12",Autres villes du Maroc,1 × Riversong Hercules C6 | 1 × Riversong Motive 10 GT — Noir,698,50,748,
+C2611-00400,2026-11-13 20:31,Annulée,Salma Chraibi,0600615658,Témara,Bd Hassan II,Zone locale,2 × Riversong Vision 20SE Pro — 20 000 mAh | 1 × SOUNDPEATS C30 | 1 × Riversong Motive Glow — Rose Gold,1376,30,1406,
+C2611-00401,2026-11-14 08:45,Annulée,Kenza El Amrani,0600111194,Agadir,Av. des FAR,Autres villes du Maroc,1 × Riversong Hercules C6 | 2 × Goui Pen Stylus pour iPad,897,50,947,
+C2611-00402,2026-11-14 23:06,Annulée,Mehdi Amrani,0600559456,Mohammédia,Bd Zerktouni,Autres villes du Maroc,1 × SOUNDPEATS Air5 Pro | 1 × ANKER soundcore R50i — Blanc,948,50,998,
+C2611-00403,2026-11-15 11:44,Annulée,Sara Sefrioui,0600710446,Meknès,Bd Hassan II,Autres villes du Maroc,1 × Riversong Vision 20SE Pro — 20 000 mAh,299,50,349,
+C2611-00404,2026-11-15 20:51,Livrée,Nadia Benali,0600122700,Tétouan,Av. des FAR,Autres villes du Maroc,1 × Xiaomi TV Box S (3e génération) 4K,699,50,749,
+C2611-00405,2026-11-16 09:33,Livrée,Anas Rami,0600479787,Témara,"Hay Riad, rue 12",Zone locale,1 × Xiaomi TV Box S (3e génération) 4K | 1 × Anker USB-A vers USB-C tressé,788,30,818,2026-11-18
+C2611-00406,2026-11-16 11:45,Livrée,Bilal Bennani,0600310698,Agadir,Bd Zerktouni,Autres villes du Maroc,1 × Anker 322 USB-C vers USB-C tressé 60 W | 1 × Samsung Galaxy Fit3 — Pink Gold,519,50,569,
+C2611-00407,2026-11-16 16:03,Livrée,Ghita Alaoui,0600007764,Khémisset,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × Samsung Power Adapter 45 W avec câble | 2 × UGREEN GaNInfinity 45 W USB-C — Set noir EU | 1 × USAMS Fast Charger Kit PD 20 W,1056,50,1106,2026-11-18
+C2611-00408,2026-11-16 19:01,Annulée,Omar Haddad,0600872547,Tétouan,Av. des FAR,Autres villes du Maroc,1 × UGREEN Zapix 20 W | 2 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,647,50,697,
+C2611-00409,2026-11-16 20:11,Annulée,Amine Kettani,0600879336,Oujda,Rue Ibn Sina,Autres villes du Maroc,1 × QCY H3 Pro | 1 × UGREEN GaNInfinity 30 W USB-C — Set blanc EU,748,50,798,
+C2611-00410,2026-11-17 00:29,Livrée,Ayoub Benali,0600537041,Tétouan,Av. Mohammed V,Autres villes du Maroc,1 × Riversong Motive Glow — Rose Gold,499,50,549,2026-11-20
+C2611-00411,2026-11-17 07:04,Livrée,Anas Rami,0600727622,Témara,Rue Ibn Sina,Zone locale,1 × SOUNDPEATS Air5 Pro | 2 × Anker USB-A vers USB-C tressé,827,30,857,2026-11-20
+C2611-00412,2026-11-17 07:28,Expédiée,Nadia El Idrissi,0600802229,Rabat,Bd Zerktouni,Zone locale,1 × Anker 322 USB-C vers USB-C tressé 60 W,99,30,129,
+C2611-00413,2026-11-17 21:55,Livrée,Ilyas Amrani,0600928523,Casablanca,Av. des FAR,Autres villes du Maroc,1 × SOUNDPEATS C30 | 1 × SOUNDPEATS Air5 Pro,928,50,978,2026-11-21
+C2611-00414,2026-11-17 22:00,Livrée,Khadija El Fassi,0600505116,Tanger,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × QCY Air — Écouteurs sans fil,179,50,229,
+C2611-00415,2026-11-18 07:48,Expédiée,Soufiane Alaoui,0600056518,Salé,"Quartier Agdal, rue Oued Fès",Zone locale,2 × Riversong Motive 10 GT — Noir,1198,30,1228,
+C2611-00416,2026-11-19 20:46,Nouvelle,Soufiane Ouazzani,0600715066,Kénitra,Av. des FAR,Autres villes du Maroc,1 × Anker Zolo USB-C vers USB-C tressé 240 W,149,50,199,
+C2611-00417,2026-11-20 10:25,Nouvelle,Loubna Amrani,0600799301,Témara,"Hay Riad, rue 12",Zone locale,1 × JBL Tune 520BT,479,30,509,
+C2611-00418,2026-11-20 16:37,Expédiée,Karim Haddad,0600928618,Casablanca,Rue Ibn Sina,Autres villes du Maroc,1 × Anker 322 USB-C vers USB-C tressé 60 W,99,50,149,
+C2611-00419,2026-11-21 12:44,Nouvelle,Nadia Rami,0600387932,Mohammédia,"Quartier Agdal, rue Oued Fès",Autres villes du Maroc,1 × UGREEN GaNInfinity 45 W USB-C — Set noir EU | 1 × Anker USB-A vers USB-C tressé,388,50,438,
+C2611-00420,2026-11-22 13:19,Confirmée,Reda Chraibi,0600896454,Kénitra,"Hay Riad, rue 12",Autres villes du Maroc,1 × Samsung Power Adapter 25 W,139,50,189,
