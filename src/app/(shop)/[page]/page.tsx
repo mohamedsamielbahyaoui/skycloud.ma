@@ -49,6 +49,7 @@ export default async function InfoPage({ params }: Props) {
   const [store, lang] = await Promise.all([getStore(), getLang()]);
   // Texte dans la langue du visiteur, sinon le français
   const text = (lang !== "fr" && store.legal[lang]?.[def.key]) || store.legal[def.key];
+  if (!text.trim()) notFound(); // texte vidé dans Paramètres → page masquée
   return (
     <div className="container-x max-w-3xl pt-5 md:pt-7">
       <Breadcrumb items={[{ label: t(def.title) }]} />

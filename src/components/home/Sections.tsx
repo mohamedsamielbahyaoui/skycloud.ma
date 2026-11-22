@@ -211,9 +211,11 @@ export function Reviews({ store }: { store: Store }) {
                 </span>
                 <GoogleG className="size-6 shrink-0" />
               </div>
-              <p className="mt-3.5 flex items-center gap-2 text-[13px] font-medium text-muted">
-                <Stars value={it.rating} className="text-[17px]" /> {it.rating}/5
-              </p>
+              {it.rating > 0 && (
+                <p className="mt-3.5 flex items-center gap-2 text-[13px] font-medium text-muted">
+                  <Stars value={it.rating} className="text-[17px]" /> {it.rating}/5
+                </p>
+              )}
               <p className="mt-2.5 text-[15px] leading-relaxed" dir="auto">
                 {it.text}
               </p>

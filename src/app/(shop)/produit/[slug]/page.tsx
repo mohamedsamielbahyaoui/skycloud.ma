@@ -205,10 +205,15 @@ export default async function ProductPage({ params }: Props) {
               <div>
                 <p className="font-semibold">{p.extra.warranty ? `${t("Garantie magasin")} : ${p.extra.warranty}` : t("Garantie magasin")}</p>
                 <p className="mt-0.5 text-muted">
-                  {t("Service après-vente assuré par le magasin.")}{" "}
-                  <Link href="/retours" className="font-medium text-ink underline underline-offset-2">
-                    {t("Retours et garanties")}
-                  </Link>
+                  {t("Service après-vente assuré par le magasin.")}
+                  {store.legal.retours.trim() && (
+                    <>
+                      {" "}
+                      <Link href="/retours" className="font-medium text-ink underline underline-offset-2">
+                        {t("Retours et garanties")}
+                      </Link>
+                    </>
+                  )}
                 </p>
               </div>
             </li>

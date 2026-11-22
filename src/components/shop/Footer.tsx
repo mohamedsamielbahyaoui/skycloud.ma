@@ -65,7 +65,7 @@ export async function Footer({ store }: { store: Store }) {
           links={[
             { href: "/compte", label: t("Mon compte") },
             { href: "/livraison", label: t("Livraison et paiement") },
-            { href: "/retours", label: t("Retours et garanties") },
+            ...(store.legal.retours.trim() ? [{ href: "/retours", label: t("Retours et garanties") }] : []),
             ...((store.home.faq ?? []).some((x) => x.q && x.a) ? [{ href: "/faq", label: t("Questions fréquentes") }] : []),
             { href: "/cgv", label: t("Conditions générales de vente") },
             { href: "/mentions-legales", label: t("Mentions légales") },
