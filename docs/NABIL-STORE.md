@@ -30,6 +30,18 @@ fiche produit enrichie (garantie, état, dates de promo, seuil d'alerte, traduct
 réseaux sociaux (Instagram @nabil_store__ en pied de page).
 Les nouvelles tables sont ajoutées automatiquement au déploiement (aucune donnée existante modifiée).
 
+## Tableau de bord, statistiques et données de démonstration (22/11/2026)
+- Graphiques : courbe du chiffre d'affaires (survol, clavier, tableau des données), tuiles avec variation
+  vs période précédente et mini-courbe, statuts en barre segmentée, livraisons par zone, carte de chaleur jour × heure.
+- Générateur de commandes fictives (encart « Données de démonstration » en bas du tableau de bord, mode démo +
+  rôle Administrateur) : 420 commandes sur 8 mois, marquées « Fictive », sans toucher au stock ; bouton « Tout supprimer ».
+- En ligne : 420 commandes fictives générées. Avant l'ouverture réelle : « Tout supprimer », puis `STORE_DEMO_MODE=false` sur Vercel.
+- Code : `src/lib/demo-orders.ts`, `src/lib/analytics.ts`, `src/components/admin/charts.tsx`, `src/components/admin/TrendChart.tsx`.
+
+## Où se trouve quoi
+- Code : ce dépôt. Base de données : Neon `nabil-store-db` (produits, commandes, comptes). Site : projet Vercel `nabil-store`.
+- Identifiants et secrets : jamais dans le dépôt (variables Vercel « sensibles »).
+
 ## Reste à faire (cahier des charges)
 1. Infos client : vrai catalogue (actuellement celui de démonstration), horaires complets, e-mail, mentions légales (RC, ICE, IF) dans Paramètres, second numéro 06 60 40 61 93.
 2. Retouches : favicon Nabil, questions de la FAQ (Paramètres), page À propos.
