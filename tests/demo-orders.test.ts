@@ -5,7 +5,7 @@ import { clearDemoSeed, countDemoSeed, exportDemoSeed, importDemoSeed, seedDemoO
 import { salesStats } from "@/lib/analytics";
 
 const zones = [
-  { id: "local", name: "Rabat, Témara et Sala Al Jadida", fee: 30, freeAbove: null, delay: "" },
+  { id: "local", name: "Zone locale", fee: 30, freeAbove: null, delay: "" },
   { id: "maroc", name: "Autres villes du Maroc", fee: 50, freeAbove: null, delay: "" },
 ];
 let db: Db;

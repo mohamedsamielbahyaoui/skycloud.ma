@@ -1,33 +1,31 @@
 {
   "demoMode": true,
-  "domain": "nabil-store-ma.vercel.app",
+  "domain": "modele-boutique.vercel.app",
   "defaults": {
     "identity": {
-      "name": "Nabil Store",
-      "shortName": "Nabil",
-      "tagline": "Smart phone & gadget",
-      "logoLight": "/brand/nabil-lockup.png",
-      "logoDark": "/brand/nabil-lockup-white.png"
+      "name": "Votre boutique",
+      "shortName": "Boutique",
+      "tagline": "Téléphonie, high-tech et accessoires",
+      "logoLight": "/brand/logo-placeholder.svg",
+      "logoDark": "/brand/logo-placeholder-white.svg"
     },
     "theme": {
-      "accent": "#111111",
-      "dark": "#0B0B0C",
+      "accent": "#1F5FD6",
+      "dark": "#0F1A2E",
       "highlight": "#F4B32E"
     },
     "contact": {
-      "phone": "06 22 07 74 48",
-      "whatsapp": "212622077448",
+      "phone": "",
+      "whatsapp": "",
       "email": "",
-      "address": "Galerie Commerciale Al-Maârid, Sala Al Jadida",
-      "mapsUrl": "https://maps.app.goo.gl/mKoafBtMC3PyqhN56",
-      "mapsQuery": "33.9997787,-6.7455237",
+      "address": "",
+      "mapsUrl": "",
+      "mapsQuery": "",
       "hours": [],
-      "social": {
-        "instagram": "https://www.instagram.com/nabil_store__/"
-      }
+      "social": {}
     },
     "seo": {
-      "title": "Nabil Store — Smart phone & gadget",
+      "title": "Votre boutique — Téléphonie, high-tech et accessoires",
       "description": "Smartphones, montres connectées, écouteurs, chargeurs et accessoires. Prix en dirhams, paiement à la livraison partout au Maroc."
     },
     "commerce": {
@@ -36,7 +34,7 @@
       "shippingZones": [
         {
           "id": "local",
-          "name": "Rabat, Témara et Sala Al Jadida",
+          "name": "Zone locale",
           "fee": 30,
           "freeAbove": null,
           "delay": ""

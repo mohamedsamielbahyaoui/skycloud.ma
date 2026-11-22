@@ -3,7 +3,9 @@
 Modèle unique de boutique en ligne pour magasins d'électronique, de téléphonie et d'accessoires au Maroc.
 Une seule base de code ; chaque client obtient sa propre boutique indépendante (dossier, dépôt, secrets, base, déploiement).
 
-Démo : **SAB Technologie** → https://sabir-demo.vercel.app
+Démo du modèle (neutre, sans magasin) → https://modele-boutique.vercel.app
+
+**Nouveau magasin : voir [`docs/NOUVEAU-MAGASIN.md`](docs/NOUVEAU-MAGASIN.md)** (3 étapes).
 
 ## Ce que contient la boutique
 

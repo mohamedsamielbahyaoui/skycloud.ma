@@ -1,9 +1,10 @@
 # Master Template e-commerce — consignes pour Claude
 
-## 🏪 Ce dépôt = la boutique Nabil Store (à lire en premier)
-- Site en ligne : https://nabil-store-ma.vercel.app · back-office `/admin` · projet Vercel `nabil-store` (équipe DIGITEX, scope `digitex4`).
-- État complet, historique et reste à faire : **`docs/NABIL-STORE.md`**.
-- Commandes fictives (420, déjà en ligne) : `data/demo/` (JSON + CSV), rechargeables avec `npm run demo:import`.
+## 🧩 Ce dépôt = le MODÈLE neutre (à lire en premier)
+- `main` = modèle sans aucun magasin : nom « Votre boutique », cadre « VOTRE LOGO », coordonnées vides. Ne jamais y mettre les infos d'un client.
+- Nouveau magasin : suivre **`docs/NOUVEAU-MAGASIN.md`** — branche `boutique-<slug>` créée depuis `main`, infos dans `config/store.overrides.json`, logo dans `public/brand/`, projet Vercel dédié, lien public.
+- Boutiques existantes : une branche par magasin (liste : `git branch -r`), chacune avec son projet Vercel ; leur fiche projet est dans leur branche (`docs/`).
+- Démo du modèle : https://modele-boutique.vercel.app (projet Vercel `modele-boutique`). Commandes fictives : `data/demo/` (`npm run demo:import`).
 - Ne jamais écrire d'identifiant ou de mot de passe dans le dépôt.
 
 - Langue : répondre en français, avec grands titres et emojis, explications claires.
@@ -33,4 +34,4 @@ Après la création d'un projet :
 
 Chaque projet a besoin d'une base PostgreSQL (`DATABASE_URL`) et des variables `SESSION_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` (`vercel env add`). Le build Vercel lance `npm run vercel-build`.
 
-Démo actuelle : https://sabir-demo.vercel.app (projet `sabir-demo`, équipe DIGITEX).
+Démo du modèle : https://modele-boutique.vercel.app (projet `modele-boutique`, équipe DIGITEX).

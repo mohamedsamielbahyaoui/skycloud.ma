@@ -90,36 +90,33 @@ const base = {
    */
   demoMode: true,
   currency: "DH",
-  domain: "sabir-demo.vercel.app",
+  domain: "modele-boutique.vercel.app",
 
+  /* Modèle neutre : aucune information d'un vrai magasin. Les infos de chaque boutique se saisissent
+     dans config/store.overrides.json (voir docs/NOUVEAU-MAGASIN.md) ou dans le back-office (Paramètres). */
   defaults: {
     identity: {
-      name: "SAB Technologie",
-      shortName: "SAB",
-      tagline: "Informatique, téléphonie et accessoires",
-      logoLight: "/brand/sabir-logo.svg",
-      logoDark: "/brand/sabir-logo-white.svg",
+      name: "Votre boutique",
+      shortName: "Boutique",
+      tagline: "Téléphonie, high-tech et accessoires",
+      logoLight: "/brand/logo-placeholder.svg",
+      logoDark: "/brand/logo-placeholder-white.svg",
     },
-    theme: { accent: "#1F5FD6", dark: "#2B3133", highlight: "#F4B32E" },
+    theme: { accent: "#1F5FD6", dark: "#0F1A2E", highlight: "#F4B32E" },
     contact: {
-      phone: "06 61 33 04 05",
-      whatsapp: "212661330405",
+      phone: "",
+      whatsapp: "",
       email: "",
-      address: "Av. Hassan II, Sala Al Jadida",
-      mapsUrl: "https://maps.app.goo.gl/sPet4fwp8JP3yhUe7",
-      mapsQuery: "33.9989577,-6.7339531",
-      hours: [
-        { days: "Lundi – Jeudi", time: "10h30 – 20h00" },
-        { days: "Vendredi", time: "15h30 – 20h00" },
-        { days: "Samedi", time: "10h30 – 20h00" },
-        { days: "Dimanche", time: "Fermé" },
-      ],
+      address: "",
+      mapsUrl: "",
+      mapsQuery: "",
+      hours: [],
     },
     commerce: {
       cashOnDelivery: true,
       storePickup: false,
       shippingZones: [
-        { id: "local", name: "Rabat, Témara et Sala Al Jadida", fee: 30, freeAbove: null, delay: "" },
+        { id: "local", name: "Zone locale", fee: 30, freeAbove: null, delay: "" },
         { id: "maroc", name: "Autres villes du Maroc", fee: 50, freeAbove: null, delay: "" },
       ],
     },
@@ -153,12 +150,8 @@ const base = {
         { category: "batteries-externes", title: "Batteries externes", text: "De l'énergie partout, toute la journée.", tint: "#E8EDF7" },
       ],
       budgetMax: 200,
-      reviews: {
-        rating: 5,
-        count: 1,
-        url: "https://share.google/mrlPfqLml1bd41Re9",
-        items: [{ author: "Marouane ZENTAR", rating: 5, text: "good electronics store", date: "Il y a un an" }],
-      },
+      // Avis Google du magasin (note, nombre, lien vers la fiche) : vides = section masquée, aucun avis inventé
+      reviews: { rating: 0, count: 0, url: "", items: [] },
     },
     reassurance: [
       { icon: "truck", title: "Livraison partout au Maroc", text: "Frais affichés avant validation" },
@@ -167,7 +160,7 @@ const base = {
       { icon: "chat", title: "Conseil personnalisé", text: "Par téléphone ou WhatsApp" },
     ],
     seo: {
-      title: "SAB Technologie — Informatique, téléphonie et accessoires",
+      title: "Votre boutique — Téléphonie, high-tech et accessoires",
       description:
         "Montres connectées, écouteurs, casques, chargeurs et câbles. Prix en dirhams, paiement à la livraison partout au Maroc.",
     },

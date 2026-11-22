@@ -8,11 +8,12 @@ import { telLink, whatsappUrl } from "@/lib/format";
 import { WhatsAppIcon } from "@/components/Icon";
 import { Breadcrumb } from "@/components/shop/Listing";
 import { StoreMap } from "@/components/shop/StoreMap";
+import { MapPlaceholder } from "@/components/shop/MapPlaceholder";
 
 export const metadata: Metadata = { alternates: { canonical: "/contact" }, title: "Contact et magasin" };
 
 export default async function ContactPage() {
-  const { contact, identity } = await getStore();
+  const { contact, identity, demoMode } = await getStore();
   return (
     <div className="container-x pt-5 md:pt-7">
       <Breadcrumb items={[{ label: t("Contact") }]} />
@@ -20,7 +21,7 @@ export default async function ContactPage() {
       <p className="mt-2 max-w-xl text-muted">Une question avant d&apos;acheter, un suivi de commande, un conseil ? L&apos;équipe {identity.name} vous répond.</p>
 
       <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {contact.whatsapp && (
+        {(
           <a href={whatsappUrl(contact.whatsapp, "Bonjour, j'ai une question.")} target="_blank" rel="noopener" className="group rounded-card bg-[#0D7A3E] p-6 text-white transition duration-300 hover:-translate-y-1 hover:shadow-pop">
             <WhatsAppIcon className="size-8" />
             <h2 className="mt-4 text-xl font-bold">WhatsApp</h2>
@@ -30,13 +31,20 @@ export default async function ContactPage() {
             </span>
           </a>
         )}
-        {contact.phone && (
+        {contact.phone ? (
           <a href={telLink(contact.phone)} className="rounded-card bg-surface p-6 transition duration-300 hover:-translate-y-1 hover:shadow-pop">
             <Phone className="size-7 text-accent" strokeWidth={1.6} />
             <h2 className="mt-4 text-xl font-bold">{t("Téléphone")}</h2>
             <p className="tabular mt-1 text-lg font-semibold" dir="ltr">{contact.phone}</p>
             <p className="mt-1 text-sm text-muted">{t("Pendant les horaires d'ouverture.")}</p>
           </a>
+        ) : demoMode && (
+          <div className="rounded-card bg-surface p-6">
+            <Phone className="size-7 text-accent" strokeWidth={1.6} />
+            <h2 className="mt-4 text-xl font-bold">{t("Téléphone")}</h2>
+            <p className="mt-1 text-lg font-semibold text-muted">{t("Votre numéro")}</p>
+            <p className="mt-1 text-sm text-muted">{t("Pendant les horaires d'ouverture.")}</p>
+          </div>
         )}
         {contact.email && (
           <a href={`mailto:${contact.email}`} className="rounded-card bg-surface p-6 transition duration-300 hover:-translate-y-1 hover:shadow-pop">
@@ -52,7 +60,8 @@ export default async function ContactPage() {
           <h2 className="flex items-center gap-2 text-lg font-bold">
             <MapPin className="size-5 text-accent" /> {t("Adresse")}
           </h2>
-          {contact.address && <p className="mt-2 text-muted">{contact.address}</p>}
+          {(contact.address || demoMode) && <p className="mt-2 text-muted">{contact.address || t("Adresse de votre magasin")}</p>}
+          {!contact.mapsUrl && demoMode && <p className="mt-4 text-sm text-muted">{t("Ajoutez votre lien Google Maps dans Paramètres.")}</p>}
           {contact.mapsUrl && (
             <a href={contact.mapsUrl} target="_blank" rel="noopener" className="mt-4 inline-flex h-11 items-center gap-2 rounded-btn bg-ink px-5 text-sm font-semibold text-white transition hover:bg-accent">
               Itinéraire Google Maps <ArrowUpRight className="size-4" />
@@ -88,9 +97,13 @@ export default async function ContactPage() {
         <p className="mb-5 mt-1 text-sm text-muted">{t("Une question sur un produit, sa disponibilité, la garantie ? Laissez-nous un message : nous vous répondons par téléphone, WhatsApp ou e-mail.")}</p>
         <ContactForm />
       </section>
-      {contact.mapsQuery && (
+      {contact.mapsQuery ? (
         <div className="mt-4 overflow-hidden rounded-card bg-white shadow-soft">
           <StoreMap query={contact.mapsQuery} name={identity.name} className="h-[340px] md:h-[440px]" />
+        </div>
+      ) : demoMode && (
+        <div className="mt-4 overflow-hidden rounded-card bg-surface shadow-soft">
+          <MapPlaceholder className="h-[300px] md:h-[380px]" />
         </div>
       )}
     </div>

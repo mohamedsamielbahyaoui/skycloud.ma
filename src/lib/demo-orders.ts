@@ -11,8 +11,8 @@ export const DEMO_SEED_PREFIX = "demo-seed-";
 
 const FIRST = ["Youssef", "Salma", "Omar", "Imane", "Hamza", "Khadija", "Mehdi", "Sara", "Anas", "Meryem", "Ayoub", "Houda", "Karim", "Nadia", "Amine", "Fatima Zahra", "Reda", "Ghita", "Zakaria", "Hajar", "Othmane", "Loubna", "Bilal", "Asmae", "Ilyas", "Nisrine", "Soufiane", "Rania", "Adil", "Kenza"];
 const LAST = ["El Amrani", "Benali", "Alaoui", "Bennani", "Tazi", "El Idrissi", "Chraibi", "Berrada", "Ouazzani", "El Fassi", "Lahlou", "Kettani", "Bouzid", "Amrani", "Sefrioui", "Naciri", "Zouaoui", "El Mansouri", "Haddad", "Rami"];
-/** Villes de la zone locale (Rabat, Salé, Témara) puis du reste du Maroc. */
-const LOCAL = ["Rabat", "Salé", "Témara", "Sala Al Jadida"];
+/** Villes de la zone locale (exemple : Rabat, Salé, Témara) puis du reste du Maroc. */
+const LOCAL = ["Rabat", "Salé", "Témara"];
 const OTHERS = ["Casablanca", "Kénitra", "Fès", "Meknès", "Marrakech", "Tanger", "Agadir", "Oujda", "Tétouan", "El Jadida", "Mohammédia", "Khémisset"];
 const STREETS = ["Av. Mohammed V", "Bd Hassan II", "Rue Ibn Sina", "Av. des FAR", "Hay Riad, rue 12", "Quartier Agdal, rue Oued Fès", "Bd Zerktouni", "Lotissement Al Wifaq, n° 45"];
 

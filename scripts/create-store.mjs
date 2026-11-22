@@ -7,7 +7,7 @@
  * Options
  *   --short="Nom court"      nom utilisé dans les phrases (défaut : premier mot du nom)
  *   --tagline="Slogan"
- *   --theme=bleu|rouge|orange|vert|noir|sabir     palette de départ
+ *   --theme=bleu|rouge|orange|vert|noir|classique palette de départ
  *   --accent=#RRGGBB         couleur principale personnalisée
  *   --admin=email@domaine    e-mail de l'administrateur (défaut : admin@<slug>.ma)
  *   --domain=boutique.ma     nom de domaine (défaut : <slug>.vercel.app)
@@ -36,7 +36,7 @@ const fail = (msg) => {
 };
 
 const THEMES = {
-  sabir: { accent: "#1F5FD6", dark: "#2B3133", highlight: "#F4B32E" },
+  classique: { accent: "#1F5FD6", dark: "#0F1A2E", highlight: "#F4B32E" },
   bleu: { accent: "#1F5BFF", dark: "#0E1726", highlight: "#FFC93C" },
   rouge: { accent: "#D92B2B", dark: "#1B1B1D", highlight: "#FFC93C" },
   orange: { accent: "#EA6A12", dark: "#1F1C1A", highlight: "#FFD23F" },
@@ -61,7 +61,7 @@ const adminEmail = String(args.admin ?? `admin@${slug}.ma`).toLowerCase();
 
 /* 1. Copie des fichiers suivis par Git (jamais node_modules, .env, bases, builds) */
 const tracked = execFileSync("git", ["ls-files", "-z"], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }).toString().split("\0").filter(Boolean);
-const skip = (f) => f.startsWith("docs/captures/") || f === "config/store.overrides.json" || f.startsWith("public/brand/") || (empty && (f.startsWith("public/catalog/") || f.startsWith("catalog/data/")));
+const skip = (f) => f.startsWith("docs/captures/") || f === "config/store.overrides.json" || (empty && (f.startsWith("public/catalog/") || f.startsWith("catalog/data/")));
 let copied = 0;
 for (const f of tracked) {
   if (skip(f)) continue;
@@ -76,7 +76,7 @@ const overrides = {
   demoMode: !!args.demo,
   domain,
   defaults: {
-    identity: { name, shortName: String(args.short ?? name.split(/\s+/)[0]), tagline: String(args.tagline ?? "High-tech, téléphonie et accessoires"), logoLight: null, logoDark: null },
+    identity: { name, shortName: String(args.short ?? name.split(/\s+/)[0]), tagline: String(args.tagline ?? "High-tech, téléphonie et accessoires"), logoLight: "/brand/logo-placeholder.svg", logoDark: "/brand/logo-placeholder-white.svg" },
     theme,
     contact: { phone: "", whatsapp: "", email: "", address: "", mapsUrl: "", mapsQuery: "" },
     seo: { title: `${name} — ${args.tagline ?? "High-tech, téléphonie et accessoires"}`, description: `${name} : prix en dirhams, paiement à la livraison partout au Maroc.` },

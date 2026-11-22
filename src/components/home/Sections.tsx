@@ -1,3 +1,4 @@
+import { MapPlaceholder } from "../shop/MapPlaceholder";
 import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
@@ -274,7 +275,7 @@ export function StoreTeaser({ store }: { store: Store }) {
 
 export function StoreSection({ store }: { store: Store }) {
   const { contact, identity } = store;
-  if (!contact.address && !contact.mapsQuery && !contact.phone && !contact.whatsapp) return null;
+  if (!contact.address && !contact.mapsQuery && !contact.phone && !contact.whatsapp && !store.demoMode) return null;
   return (
     <section className="container-x mt-12 md:mt-16">
       <div className="mb-5 flex md:mb-7">
@@ -283,9 +284,9 @@ export function StoreSection({ store }: { store: Store }) {
       <div className="grid gap-4 lg:grid-cols-[400px_1fr] lg:gap-6">
         <div className="rounded-card bg-surface p-6 md:p-8">
           <h3 className="text-[19px] font-bold">{identity.name}</h3>
-          {contact.address && (
-            <p className="mt-3 flex items-start gap-2.5 text-[14.5px] text-ink/80">
-              <MapPin className="mt-0.5 size-[18px] shrink-0 text-accent" /> {contact.address}
+          {(contact.address || store.demoMode) && (
+            <p className={`mt-3 flex items-start gap-2.5 text-[14.5px] ${contact.address ? "text-ink/80" : "text-muted"}`}>
+              <MapPin className="mt-0.5 size-[18px] shrink-0 text-accent" /> {contact.address || t("Adresse de votre magasin")}
             </p>
           )}
           {contact.hours.length > 0 && (
@@ -302,25 +303,33 @@ export function StoreSection({ store }: { store: Store }) {
             </div>
           )}
           <div className="mt-6 grid gap-2.5">
-            {contact.whatsapp && (
+            {(
               <a href={whatsappUrl(contact.whatsapp, "Bonjour, j'ai une question.")} target="_blank" rel="noopener" className="btn bg-[#0D7A3E] text-white hover:bg-[#0A6534]">
                 <WhatsAppIcon className="size-5" /> {t("Écrire sur WhatsApp")}
               </a>
             )}
-            {contact.phone && (
+            {contact.phone ? (
               <a href={telLink(contact.phone)} className="btn bg-white text-ink hover:bg-white/70">
                 <Phone className="size-[18px]" /> <span dir="ltr">{contact.phone}</span>
               </a>
+            ) : store.demoMode && (
+              <span className="btn bg-white text-muted">
+                <Phone className="size-[18px]" /> {t("Votre numéro")}
+              </span>
             )}
-            {contact.mapsUrl && (
+            {contact.mapsUrl ? (
               <a href={contact.mapsUrl} target="_blank" rel="noopener" className="btn btn-dark">
                 <MapPin className="size-[18px]" /> {t("Itinéraire")}
               </a>
+            ) : store.demoMode && (
+              <span className="btn btn-dark cursor-default opacity-50" title={t("Ajoutez votre lien Google Maps dans Paramètres.")}>
+                <MapPin className="size-[18px]" /> {t("Itinéraire")}
+              </span>
             )}
           </div>
         </div>
         <div className="relative min-h-[300px] overflow-hidden rounded-card bg-surface lg:min-h-[400px]">
-          {contact.mapsQuery ? <StoreMap query={contact.mapsQuery} name={identity.name} className="absolute inset-0 h-full" /> : <div className="grid h-full place-items-center p-8 text-center text-sm text-muted">{contact.address}</div>}
+          {contact.mapsQuery ? <StoreMap query={contact.mapsQuery} name={identity.name} className="absolute inset-0 h-full" /> : store.demoMode ? <MapPlaceholder className="absolute inset-0 h-full" /> : <div className="grid h-full place-items-center p-8 text-center text-sm text-muted">{contact.address}</div>}
         </div>
       </div>
     </section>

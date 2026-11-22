@@ -51,11 +51,15 @@ export async function Header({ store }: { store: Store }) {
                   <Clock className="size-3.5" /> {t(contact.hours[0].days)} · {t(contact.hours[0].time)}
                 </li>
               )}
-              {contact.phone && (
+              {contact.phone ? (
                 <li>
                   <a href={telLink(contact.phone)} className="flex items-center gap-1.5 transition hover:text-white">
                     <Phone className="size-3.5" /> <span dir="ltr">{contact.phone}</span>
                   </a>
+                </li>
+              ) : store.demoMode && (
+                <li className="flex items-center gap-1.5 text-white/50">
+                  <Phone className="size-3.5" /> {t("Votre numéro")}
                 </li>
               )}
               <li>
@@ -75,7 +79,7 @@ export async function Header({ store }: { store: Store }) {
           <div className="md:hidden">
             <LangSwitch />
           </div>
-          {contact.whatsapp && (
+          {(
             <a href={whatsappUrl(contact.whatsapp, "Bonjour, j'ai une question sur un produit.")} target="_blank" rel="noopener" className={`${action} xl:flex`}>
               <WhatsAppIcon className="size-5 text-[#0D7A3E]" /> WhatsApp
             </a>

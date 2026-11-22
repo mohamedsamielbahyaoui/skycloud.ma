@@ -18,11 +18,15 @@ export async function Footer({ store }: { store: Store }) {
           <Logo name={identity.name} src={identity.logoDark} onDark className="h-12" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed">{t(identity.tagline)}.</p>
           <ul className="mt-5 space-y-2.5 text-sm">
-            {contact.phone && (
+            {contact.phone ? (
               <li>
                 <a href={telLink(contact.phone)} className="flex items-center gap-2.5 font-semibold text-white transition hover:text-highlight">
                   <Phone className="size-4" /> <span dir="ltr">{contact.phone}</span>
                 </a>
+              </li>
+            ) : store.demoMode && (
+              <li className="flex items-center gap-2.5 text-white/50">
+                <Phone className="size-4" /> {t("Votre numéro")}
               </li>
             )}
             {contact.email && (
@@ -32,13 +36,13 @@ export async function Footer({ store }: { store: Store }) {
                 </a>
               </li>
             )}
-            {contact.address && (
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 size-4 shrink-0" /> {contact.address}
+            {(contact.address || store.demoMode) && (
+              <li className={`flex items-start gap-2.5 ${contact.address ? "" : "text-white/50"}`}>
+                <MapPin className="mt-0.5 size-4 shrink-0" /> {contact.address || t("Adresse de votre magasin")}
               </li>
             )}
           </ul>
-          {contact.whatsapp && (
+          {(
             <a href={whatsappUrl(contact.whatsapp, "Bonjour, j'ai une question.")} target="_blank" rel="noopener" className="mt-5 inline-flex h-10 items-center gap-2 rounded-btn bg-white/10 px-4 text-[13px] font-semibold text-white transition hover:bg-[#0D7A3E]">
               <WhatsAppIcon className="size-[18px]" /> {t("Écrire sur WhatsApp")}
             </a>

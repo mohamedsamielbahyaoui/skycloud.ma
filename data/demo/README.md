@@ -1,7 +1,7 @@
-# Commandes fictives de Nabil Store
+# Commandes fictives du modèle
 
-Instantané des **420 commandes de démonstration** visibles sur https://nabil-store-ma.vercel.app
-(exporté le 22/11/2026, de fin mars à fin novembre 2026, 563 articles).
+**420 commandes de démonstration** (fin mars → fin novembre 2026, 563 articles du catalogue de démonstration),
+pour présenter un tableau de bord et des statistiques vivants.
 
 | Fichier | Rôle |
 |---|---|
@@ -18,9 +18,11 @@ npm run demo:import                # base locale (./.data) ou DATABASE_URL de .e
 npm run demo:import -- --replace   # remplace les commandes fictives déjà présentes
 ```
 
-## Les recréer ou les retirer depuis le back-office
+## Les créer ou les retirer depuis le back-office
 
 Tableau de bord → encart **Données de démonstration** (mode démo, rôle Administrateur) :
-« Générer des commandes fictives » (420 nouvelles commandes sur 8 mois) ou « Tout supprimer ».
+« Générer des commandes fictives » (420 commandes sur 8 mois, avec les zones de la boutique) ou « Tout supprimer ».
 
-Nouvel instantané depuis le site en ligne : connecté au back-office, ouvrir `/admin/export/demo`.
+Nouvel instantané depuis un site en ligne : connecté au back-office, ouvrir `/admin/export/demo`.
+
+⚠️ Avant l'ouverture réelle d'une boutique : « Tout supprimer », puis `STORE_DEMO_MODE=false`.

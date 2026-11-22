@@ -95,7 +95,7 @@ export function MobileMenu({ categories, budgetMax, links: custom }: { categorie
             </ul>
           </div>
           <div className="grid shrink-0 grid-cols-2 gap-2 p-4 pt-2">
-            {store.whatsapp && (
+            {(
               <a href={whatsappUrl(store.whatsapp, "Bonjour, j'ai une question.")} target="_blank" rel="noopener" className="btn bg-[#0D7A3E] px-3 text-[14px] text-white">
                 <WhatsAppIcon className="size-5" /> WhatsApp
               </a>

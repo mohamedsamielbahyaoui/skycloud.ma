@@ -1132,9 +1132,25 @@ export const DICT: Record<string, { en: string; ar: string }> = {
     "en": "Newest first",
     "ar": "الأحدث أولاً"
   },
-  "Rabat, Témara et Sala Al Jadida": {
-    "en": "Rabat, Témara and Sala Al Jadida",
-    "ar": "الرباط، تمارة وسلا الجديدة"
+  "Zone locale": {
+    "en": "Local area",
+    "ar": "المنطقة المحلية"
+  },
+  "Votre numéro": {
+    "en": "Your phone number",
+    "ar": "رقم هاتفك"
+  },
+  "Adresse de votre magasin": {
+    "en": "Your store address",
+    "ar": "عنوان متجرك"
+  },
+  "Carte du magasin": {
+    "en": "Store map",
+    "ar": "خريطة المتجر"
+  },
+  "Ajoutez votre lien Google Maps dans Paramètres.": {
+    "en": "Add your Google Maps link in Settings.",
+    "ar": "أضف رابط خرائط Google في الإعدادات."
   },
   "Une équipe près de chez vous": {
     "en": "A team close to you",

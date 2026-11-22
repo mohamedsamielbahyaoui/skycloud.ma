@@ -37,7 +37,7 @@ export function MobileTabBar() {
       {tab("/", "Accueil", Home, pathname === "/")}
       {tab("/boutique", "Catégories", LayoutGrid, pathname.startsWith("/boutique") || pathname.startsWith("/categorie"))}
       {tab("/favoris", "Favoris", Heart, pathname === "/favoris", fav.ready ? fav.slugs.length : 0)}
-      {whatsapp && (
+      {(
         <a href={whatsappUrl(whatsapp, "Bonjour, j'ai une question sur un produit.")} target="_blank" rel="noopener" className={`${item} text-[#0D7A3E]`}>
           <WhatsAppIcon className="size-[22px]" />
           {t("WhatsApp")}

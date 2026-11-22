@@ -71,7 +71,7 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ t
                 </li>
               ))}
             </ol>
-            {store.contact.whatsapp && (
+            {(
               <a href={whatsappUrl(store.contact.whatsapp, `Bonjour, je viens de passer cette commande :\n${recap}`)} target="_blank" rel="noopener" className="btn mt-5 w-full bg-[#0D7A3E] text-white hover:bg-[#0A6534] sm:w-auto">
                 <WhatsAppIcon className="size-5" /> {t("Envoyer le récapitulatif sur WhatsApp")}
               </a>

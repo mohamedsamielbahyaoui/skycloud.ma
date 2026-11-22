@@ -75,7 +75,7 @@ Chaque ligne est un cycle : constat → correction → vérification.
 | 69 | Pas de compte client | Inscription par téléphone, connexion, commandes, informations, pré-remplissage | 8 contrôles navigateur |
 | 70 | Un jeton client aurait pu être présenté comme jeton administrateur | Audience distincte dans les jetons | Test : jeton client refusé par /admin |
 | 71 | Mode démonstration actif | Coupé en production (`STORE_DEMO_MODE=false`) : commandes réelles, site ouvert à Google | Parcours complet sans mention fictive |
-| 72 | Zone locale sans Sala Al Jadida | « Rabat, Témara et Sala Al Jadida », modifiable dans Paramètres | Lecture du site en ligne |
+| 72 | Nom de la zone locale incomplet | Nom de zone libre, modifiable dans Paramètres | Lecture du site en ligne |
 | 73 | Logos de marques non modifiables | Module Marques dans le back-office (envoi et retrait) ; logos Anker et Goui ajoutés | Build, lecture du code |
 | 74 | Photos d'accueil non modifiables | Envoi des trois photos depuis Paramètres | Build, lecture du code |
 | 75 | Pas de présentation du magasin | Bloc « Une équipe près de chez vous » avec photo du magasin, envoyée depuis Paramètres | Envoi testé dans le back-office, capture |

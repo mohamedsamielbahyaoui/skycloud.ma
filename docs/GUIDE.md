@@ -26,7 +26,7 @@ Règle : n'afficher que ce qui est vrai pour le magasin (garanties, délais, pro
 npm run store:create -- --slug=electro-casa --name="Electro Casa" --theme=rouge --empty-catalog
 ```
 
-Options : `--short`, `--tagline`, `--theme=bleu|rouge|orange|vert|noir|sabir`, `--accent=#RRGGBB`, `--admin=email`, `--domain=…`, `--out=dossier`, `--empty-catalog`, `--demo`.
+Options : `--short`, `--tagline`, `--theme=bleu|rouge|orange|vert|noir|classique`, `--accent=#RRGGBB`, `--admin=email`, `--domain=…`, `--out=dossier`, `--empty-catalog`, `--demo`.
 
 Le script crée `../boutiques/<slug>/` avec :
 
