@@ -22,10 +22,15 @@ vercel deploy --prod             # le build Vercel lance « npm run vercel-build
 - Adresse : Galerie Commerciale Al-Maârid, Sala Al Jadida — GPS 33.9997787,-6.7455237
 - Livraison : Rabat, Témara, Sala Al Jadida 30 DH · autres villes 50 DH (à confirmer)
 
+## Version complète (modèle « template-site-e-commerce »)
+Intégrée le 22/11/2026 sans toucher au catalogue (produits, catégories, marques, photos) :
+accès par rôles et invitations, double authentification, journal d'activité, statistiques, messages,
+stock avec historique, codes promo, studio de l'accueil, médiathèque, fiches clients, import Excel annulable,
+fiche produit enrichie (garantie, état, dates de promo, seuil d'alerte, traductions), FAQ, formulaire de contact,
+réseaux sociaux (Instagram @nabil_store__ en pied de page).
+Les nouvelles tables sont ajoutées automatiquement au déploiement (aucune donnée existante modifiée).
+
 ## Reste à faire (cahier des charges)
-1. Infos client : vrai catalogue (actuellement celui de démonstration), horaires complets, e-mail, mentions légales (RC, ICE, IF), réseaux sociaux, second numéro 06 60 40 61 93.
-2. Retouches : favicon Nabil, Instagram (@nabil_store__) en pied de page, pages À propos / FAQ.
+1. Infos client : vrai catalogue (actuellement celui de démonstration), horaires complets, e-mail, mentions légales (RC, ICE, IF) dans Paramètres, second numéro 06 60 40 61 93.
+2. Retouches : favicon Nabil, questions de la FAQ (Paramètres), page À propos.
 3. E-mails transactionnels (confirmation client, alerte magasin, mot de passe oublié).
-4. Admin : 2FA, journal des modifications sensibles.
-5. Catalogue : dates de promotion, seuil de stock, accueil entièrement administrable.
-6. Mise en production : sortie du mode démo, domaine .ma, Search Console, sauvegardes planifiées, recette, remise au client.

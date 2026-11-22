@@ -38,3 +38,19 @@ export const CUSTOMER_COOKIE = "customer_session";
 export const CUSTOMER_DAYS = 60;
 export const signCustomer = (id: number) => sign("customer", id, CUSTOMER_DAYS);
 export const readCustomer = async (token: string | undefined) => (await read("customer", token))?.id ?? null;
+
+/** Étape intermédiaire de connexion : mot de passe vérifié, code de double authentification attendu (5 minutes). */
+export const TWOFA_COOKIE = "admin_2fa";
+export async function sign2fa(adminId: number) {
+  return new SignJWT({}).setProtectedHeader({ alg: "HS256" }).setSubject(String(adminId)).setAudience("admin-2fa").setIssuedAt().setExpirationTime("5m").sign(secret());
+}
+export async function read2fa(token: string | undefined) {
+  if (!token) return null;
+  try {
+    const { payload } = await jwtVerify(token, secret(), { algorithms: ["HS256"], audience: "admin-2fa" });
+    const id = Number(payload.sub);
+    return Number.isInteger(id) ? id : null;
+  } catch {
+    return null;
+  }
+}

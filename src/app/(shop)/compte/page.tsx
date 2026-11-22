@@ -8,7 +8,7 @@ import { formatDate, formatPrice } from "@/lib/format";
 import { getLang, t } from "@/lib/i18n";
 import { STATUS_LABELS, type OrderStatus } from "@/lib/order-status";
 import { Breadcrumb } from "@/components/shop/Listing";
-import { AuthCard, ProfileForm } from "@/components/shop/AccountForms";
+import { AuthCard, DeletionRequest, ProfileForm } from "@/components/shop/AccountForms";
 
 export const metadata: Metadata = { title: "Mon compte", robots: { index: false }, alternates: { canonical: null } };
 
@@ -82,6 +82,11 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         <h2 className="text-[18px] font-bold">{t("Mes informations")}</h2>
         <p className="mb-4 mt-1 text-[13.5px] text-muted">{t("Elles pré-remplissent le formulaire de commande.")}</p>
         <ProfileForm customer={me} />
+      </section>
+
+      <section className="mt-5 rounded-card bg-white p-5 shadow-pop md:p-7">
+        <h2 className="mb-3 text-[18px] font-bold">{t("Mes données")}</h2>
+        <DeletionRequest pending={me.deletionPending} />
       </section>
     </div>
   );

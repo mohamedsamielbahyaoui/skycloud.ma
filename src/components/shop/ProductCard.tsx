@@ -57,7 +57,7 @@ export function ProductCard({ product: p, priority }: { product: ProductCardData
             {discount > 0 && <p className="tabular mb-0.5 text-[12px] text-muted line-through">{formatPrice(p.price)}</p>}
             <Price value={price} className={discount > 0 ? "text-danger" : "text-ink"} />
           </div>
-          <button
+          {price > 0 && <button
             type="button"
             disabled={out}
             onClick={onAdd}
@@ -65,7 +65,7 @@ export function ProductCard({ product: p, priority }: { product: ProductCardData
             className={`relative z-10 grid size-10 shrink-0 place-items-center rounded-full transition active:scale-90 disabled:bg-line disabled:text-muted ${added ? "bg-success text-white" : "bg-accent text-on-accent hover:bg-accent-hover"}`}
           >
             {added ? <Check className="size-5 animate-pop" strokeWidth={2.5} /> : <ShoppingCart className="size-[19px]" strokeWidth={2} />}
-          </button>
+          </button>}
         </div>
       </div>
     </article>

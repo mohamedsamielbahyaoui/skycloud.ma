@@ -26,6 +26,7 @@ export const checkoutSchema = z
     zoneId: z.string().max(40).default(""),
     acceptCgv: z.literal(true, { message: "Acceptez les conditions générales de vente pour confirmer." }),
     requestId: z.string().regex(/^[\w-]{16,64}$/).optional(),
+    promoCode: z.string().trim().max(30).optional(),
     items: z
       .array(z.object({ slug: z.string().min(1).max(200), qty: z.coerce.number().int().min(1).max(99) }))
       .min(1, "Votre panier est vide.")
@@ -70,8 +71,30 @@ export const productSchema = z
     active: z.boolean().default(true),
     attributes: z.record(text(60), text(200)).default({}),
     images: z.array(z.string().max(300)).max(10).default([]),
+    extra: z
+      .object({
+        barcode: text(40).optional(),
+        manufacturerRef: text(80).optional(),
+        subcategory: text(80).optional(),
+        condition: text(60).optional(),
+        warranty: text(40).optional(),
+        promoStart: z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/, "Date invalide.").optional(),
+        promoEnd: z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/, "Date invalide.").optional(),
+        lowStock: z.coerce.number().int().min(0).max(1000).optional(),
+        seoTitle: text(120).optional(),
+        seoDescription: text(320).optional(),
+        nameAr: text(160).optional(),
+        nameEn: text(160).optional(),
+        shortAr: text(240).optional(),
+        shortEn: text(240).optional(),
+        descriptionAr: text(5000).optional(),
+        descriptionEn: text(5000).optional(),
+        cutout: z.string().max(300).optional(),
+      })
+      .default({}),
   })
-  .refine((p) => p.promoPrice == null || p.promoPrice < p.price, { message: "Le prix promo doit être inférieur au prix normal.", path: ["promoPrice"] });
+  .refine((p) => p.promoPrice == null || p.promoPrice < p.price, { message: "Le prix promo doit être inférieur au prix normal.", path: ["promoPrice"] })
+  .refine((p) => !p.extra.promoStart || !p.extra.promoEnd || p.extra.promoStart <= p.extra.promoEnd, { message: "La fin de la promotion doit être après son début.", path: ["promoEnd"] });
 export type ProductInput = z.infer<typeof productSchema>;
 
 export const categorySchema = z.object({
@@ -80,6 +103,7 @@ export const categorySchema = z.object({
   position: z.coerce.number().int().min(0).max(999).default(0),
   specKeys: z.array(text(60)).max(8).default([]),
   active: z.boolean().default(true),
+  seo: z.object({ title: text(120).optional(), description: text(320).optional(), intro: text(1500).optional() }).optional(),
 });
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Couleur invalide (format #RRGGBB).");
@@ -95,6 +119,15 @@ export const settingsSchema = z.object({
     mapsUrl: z.union([z.literal(""), z.string().trim().url("Lien Google Maps invalide.").max(500)]),
     mapsQuery: text(160).default(""),
     hours: z.array(z.object({ days: text(40).min(1), time: text(40).min(1) })).max(7),
+    social: z
+      .object({
+        instagram: z.union([z.literal(""), z.string().trim().url("Lien Instagram invalide.").max(300)]).optional(),
+        facebook: z.union([z.literal(""), z.string().trim().url("Lien Facebook invalide.").max(300)]).optional(),
+        tiktok: z.union([z.literal(""), z.string().trim().url("Lien TikTok invalide.").max(300)]).optional(),
+        youtube: z.union([z.literal(""), z.string().trim().url("Lien YouTube invalide.").max(300)]).optional(),
+      })
+      .optional(),
+    business: z.object({ company: text(120).optional(), ice: text(30).optional(), rc: text(40).optional(), taxId: text(40).optional() }).optional(),
   }),
   commerce: z.object({
     cashOnDelivery: z.boolean(),
@@ -111,9 +144,20 @@ export const settingsSchema = z.object({
       )
       .min(1, "Au moins une zone de livraison est nécessaire.")
       .max(12),
+    ordersOpen: z.boolean().optional(),
+    closedMessage: text(240).optional(),
   }),
+  faq: z.array(z.object({ q: text(200).min(3, "Question trop courte."), a: text(2000).min(2, "Réponse manquante.") })).max(30).default([]),
   messages: z.array(text(90).min(1)).max(4),
-  legal: z.object({ livraison: text(6000), retours: text(6000), cgv: text(6000), mentions: text(6000), confidentialite: text(6000) }),
+  legal: z.object({
+    livraison: text(6000),
+    retours: text(6000),
+    cgv: text(6000),
+    mentions: text(6000),
+    confidentialite: text(6000),
+    ar: z.object({ livraison: text(6000), retours: text(6000), cgv: text(6000), mentions: text(6000), confidentialite: text(6000) }).partial().optional(),
+    en: z.object({ livraison: text(6000), retours: text(6000), cgv: text(6000), mentions: text(6000), confidentialite: text(6000) }).partial().optional(),
+  }),
 });
 
 export function firstError(err: z.ZodError) {
@@ -124,3 +168,23 @@ export function fieldErrors(err: z.ZodError) {
   for (const i of err.issues) out[i.path.join(".")] ??= i.message;
   return out;
 }
+
+export const promoSchema = z
+  .object({
+    code: z
+      .string()
+      .trim()
+      .transform((v) => v.toUpperCase())
+      .pipe(z.string().regex(/^[A-Z0-9]{3,30}$/, "Le code doit contenir 3 à 30 lettres majuscules ou chiffres, sans espace.")),
+    kind: z.enum(["percent", "fixed", "shipping"]),
+    value: z.coerce.number().min(0).max(100000),
+    minAmount: z.coerce.number().min(0).max(1_000_000).default(0),
+    startsOn: z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/, "Date invalide.").default(""),
+    endsOn: z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/, "Date invalide.").default(""),
+    maxUses: z.preprocess((v) => (v === "" || v == null ? null : v), z.coerce.number().int().min(1).max(1_000_000).nullable()),
+    categories: z.array(z.string().max(80)).max(50).default([]),
+    active: z.boolean().default(true),
+  })
+  .refine((p) => p.kind === "shipping" || p.value > 0, { message: "Indiquez la valeur de la réduction.", path: ["value"] })
+  .refine((p) => p.kind !== "percent" || p.value <= 90, { message: "Une réduction supérieure à 90 % semble être une erreur.", path: ["value"] })
+  .refine((p) => !p.startsOn || !p.endsOn || p.startsOn <= p.endsOn, { message: "La date de fin doit être après la date de début.", path: ["endsOn"] });

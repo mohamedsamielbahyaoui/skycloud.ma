@@ -2,7 +2,8 @@
 
 import { revalidatePath, revalidateTag } from "next/cache";
 import { z } from "zod";
-import { requireAdmin, requireOwner } from "@/lib/auth";
+import { requireAdmin, requireManager, requireOwner, ROLE_LABELS } from "@/lib/auth";
+import { audit } from "@/lib/audit";
 import { parseBool, parseCsv, parseNumber } from "@/lib/csv";
 import { getDb, toCents } from "@/lib/db";
 import { slugify } from "@/lib/format";
@@ -13,7 +14,7 @@ type Result = { ok: true; message?: string } | { ok: false; error: string };
 const userSchema = z.object({
   email: z.string().trim().toLowerCase().email("Adresse e-mail invalide."),
   password: z.string().min(10, "Mot de passe : 10 caractères minimum.").max(200),
-  role: z.enum(["admin", "gestionnaire"]),
+  role: z.enum(["admin", "gestionnaire", "employe"]),
 });
 
 export async function createUser(payload: unknown): Promise<Result> {
@@ -24,6 +25,7 @@ export async function createUser(payload: unknown): Promise<Result> {
   const [dup] = await db.query(`SELECT 1 FROM admin_users WHERE email = $1`, [p.data.email]);
   if (dup) return { ok: false, error: "Un compte existe déjà avec cet e-mail." };
   await db.query(`INSERT INTO admin_users (email, password_hash, role) VALUES ($1,$2,$3)`, [p.data.email, await hashPassword(p.data.password), p.data.role]);
+  await audit("acces.cree", p.data.email, ROLE_LABELS[p.data.role]);
   revalidatePath("/admin/utilisateurs");
   return { ok: true, message: "Compte créé." };
 }
@@ -31,7 +33,10 @@ export async function createUser(payload: unknown): Promise<Result> {
 export async function deleteUser(id: number): Promise<Result> {
   const me = await requireOwner();
   if (id === me.id) return { ok: false, error: "Vous ne pouvez pas supprimer votre propre compte." };
-  await (await getDb()).query(`DELETE FROM admin_users WHERE id = $1`, [Number(id)]);
+  const db = await getDb();
+  const [u] = await db.query<{ email: string }>(`SELECT email FROM admin_users WHERE id = $1`, [Number(id)]);
+  await db.query(`DELETE FROM admin_users WHERE id = $1`, [Number(id)]);
+  await audit("acces.retire", u?.email ?? `#${id}`);
   revalidatePath("/admin/utilisateurs");
   return { ok: true, message: "Compte supprimé." };
 }
@@ -53,7 +58,7 @@ export async function changeMyPassword(payload: { current?: string; next?: strin
  * Tout est validé avant d'écrire : en cas d'erreur, rien n'est modifié.
  */
 export async function importProducts(text: string): Promise<Result> {
-  await requireAdmin();
+  await requireManager();
   if (text.length > 2_000_000) return { ok: false, error: "Fichier trop volumineux (2 Mo maximum)." };
   const rows = parseCsv(text);
   if (rows.length < 2) return { ok: false, error: "Le fichier est vide." };
@@ -114,5 +119,6 @@ export async function importProducts(text: string): Promise<Result> {
   });
   revalidateTag("catalog");
   revalidatePath("/admin/produits");
+  await audit("import.produits", `${updated} mis à jour, ${created} créé(s)`);
   return { ok: true, message: `${updated} produit${updated > 1 ? "s" : ""} mis à jour, ${created} créé${created > 1 ? "s" : ""}.` };
 }

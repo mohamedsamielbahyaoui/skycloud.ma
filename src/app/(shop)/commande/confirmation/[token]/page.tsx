@@ -104,6 +104,14 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ t
               <dt className="text-ink/70">{pickup ? t("Retrait en magasin") : `${t("Livraison")} (${t(order.zoneName)})`}</dt>
               <dd className="tabular font-semibold">{order.shipping === 0 ? (pickup ? t("Gratuit") : t("Offerte")) : formatPrice(order.shipping)}</dd>
             </div>
+            {order.discount > 0 && (
+              <div className="flex justify-between text-success">
+                <dt>
+                  {t("Code")} {order.promoCode}
+                </dt>
+                <dd className="tabular font-semibold">−{formatPrice(order.discount)}</dd>
+              </div>
+            )}
             <div className="!mt-3.5 flex items-center justify-between rounded-btn bg-accent-soft px-4 py-3.5">
               <dt className="text-[15px] font-bold">{pickup ? t("Total à payer au retrait") : t("Total à payer à la livraison")}</dt>
               <dd>

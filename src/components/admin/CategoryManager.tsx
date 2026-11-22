@@ -18,8 +18,11 @@ function CategoryRow({ cat, onError }: { cat: Row | null; onError: (m: string | 
   const [specs, setSpecs] = useState((cat?.specKeys ?? []).join(", "));
   const [active, setActive] = useState(cat?.active ?? true);
   const [image, setImage] = useState<string | null | undefined>(undefined); // undefined = inchangé
+  const [seo, setSeo] = useState({ title: cat?.seo?.title ?? "", description: cat?.seo?.description ?? "", intro: cat?.seo?.intro ?? "" });
+  const [seoOpen, setSeoOpen] = useState(false);
+  const seoDirty = seo.title !== (cat?.seo?.title ?? "") || seo.description !== (cat?.seo?.description ?? "") || seo.intro !== (cat?.seo?.intro ?? "");
   const shown = image === undefined ? cat?.image : image;
-  const dirty = !cat || name !== cat.name || position !== String(cat.position) || specs !== cat.specKeys.join(", ") || active !== cat.active || image !== undefined;
+  const dirty = !cat || name !== cat.name || position !== String(cat.position) || specs !== cat.specKeys.join(", ") || active !== cat.active || image !== undefined || seoDirty;
 
   function save() {
     onError(null);
@@ -29,6 +32,7 @@ function CategoryRow({ cat, onError }: { cat: Row | null; onError: (m: string | 
         position,
         active,
         specKeys: specs.split(",").map((s) => s.trim()).filter(Boolean),
+        seo,
         ...(image !== undefined ? { image } : {}),
       });
       if (!res.ok) return onError(res.error);
@@ -60,7 +64,10 @@ function CategoryRow({ cat, onError }: { cat: Row | null; onError: (m: string | 
         <input value={name} onChange={(e) => setName(e.target.value)} placeholder={cat ? "" : "Nom de la nouvelle catégorie"} className="field !h-10 text-sm font-semibold" aria-label="Nom du rayon" />
         {cat && (
           <p className="mt-1 text-xs text-muted">
-            {cat.count} produit{cat.count > 1 ? "s" : ""} · /categorie/{cat.slug}
+            {cat.count} produit{cat.count > 1 ? "s" : ""} · /categorie/{cat.slug} ·{" "}
+            <button type="button" onClick={() => setSeoOpen((o) => !o)} className="font-semibold text-accent-ink hover:underline">
+              {seoOpen ? "Masquer Google" : seo.title || seo.description || seo.intro ? "Google ✓" : "Google & introduction"}
+            </button>
           </p>
         )}
       </div>
@@ -82,6 +89,28 @@ function CategoryRow({ cat, onError }: { cat: Row | null; onError: (m: string | 
           </button>
         )}
       </div>
+      {cat && seoOpen && (
+        <div className="grid gap-3 rounded-btn bg-surface p-4 md:col-span-5 md:grid-cols-2">
+          <div>
+            <label className="mb-1 block text-[12.5px] font-semibold" htmlFor={`seo-t-${cat.slug}`}>
+              Titre Google <span className="font-normal text-muted">({(seo.title || cat.name).length}/60)</span>
+            </label>
+            <input id={`seo-t-${cat.slug}`} value={seo.title} onChange={(e) => setSeo((x) => ({ ...x, title: e.target.value }))} placeholder={`${cat.name} au meilleur prix au Maroc`} className="field !h-10 text-sm" />
+          </div>
+          <div>
+            <label className="mb-1 block text-[12.5px] font-semibold" htmlFor={`seo-d-${cat.slug}`}>
+              Description Google <span className="font-normal text-muted">({seo.description.length}/160)</span>
+            </label>
+            <input id={`seo-d-${cat.slug}`} value={seo.description} onChange={(e) => setSeo((x) => ({ ...x, description: e.target.value }))} placeholder="Vide = générée automatiquement" className="field !h-10 text-sm" />
+          </div>
+          <div className="md:col-span-2">
+            <label className="mb-1 block text-[12.5px] font-semibold" htmlFor={`seo-i-${cat.slug}`}>
+              Texte d&apos;introduction <span className="font-normal text-muted">(affiché sous le titre du rayon)</span>
+            </label>
+            <textarea id={`seo-i-${cat.slug}`} value={seo.intro} onChange={(e) => setSeo((x) => ({ ...x, intro: e.target.value }))} rows={2} placeholder="Ex. Des accessoires d'origine, testés par notre équipe et garantis." className="field text-sm" />
+          </div>
+        </div>
+      )}
     </li>
   );
 }

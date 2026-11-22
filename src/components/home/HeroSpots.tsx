@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Plus } from "lucide-react";
-import { formatPrice } from "@/lib/format";
+import { priceLabel } from "@/lib/format";
 
 export type HeroSpot = { slug: string; x: number; y: number; name: string; price: number };
 
@@ -45,7 +45,7 @@ export function HeroSpots({ spots, width, height }: { spots: HeroSpot[]; width: 
           <Link
             key={s.slug}
             href={`/produit/${s.slug}`}
-            aria-label={`${s.name} · ${formatPrice(s.price)}`}
+            aria-label={`${s.name} · ${priceLabel(s.price)}`}
             className="group/spot pointer-events-auto absolute z-10 grid size-11 -translate-x-1/2 -translate-y-1/2 animate-fade-in place-items-center hover:z-20 focus-visible:z-20"
             style={{ left: p.left, top: p.top, animationDelay: `${500 + i * 120}ms` }}
           >
@@ -59,7 +59,7 @@ export function HeroSpots({ spots, width, height }: { spots: HeroSpot[]; width: 
             >
               <span className="min-w-0">
                 <span className="block truncate text-[12.5px] font-semibold leading-tight">{s.name}</span>
-                <span className="tabular block text-[12.5px] font-bold text-accent-ink">{formatPrice(s.price)}</span>
+                <span className="tabular block text-[12.5px] font-bold text-accent-ink">{priceLabel(s.price)}</span>
               </span>
               <ArrowRight className="size-4 shrink-0 rtl:rotate-180" />
             </span>

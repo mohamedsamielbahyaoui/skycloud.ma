@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Download } from "lucide-react";
-import { requireAdmin } from "@/lib/auth";
+import { requireManager } from "@/lib/auth";
 import { Card, PageHeader } from "@/components/admin/ui";
-import { ImportForm, PasswordForm } from "@/components/admin/TeamForms";
+import { ImportWizard } from "@/components/admin/ImportWizard";
+import { getDb } from "@/lib/db";
 
 export const metadata: Metadata = { title: "Import / export" };
 
@@ -13,10 +14,11 @@ const EXPORTS = [
 ] as const;
 
 export default async function Page() {
-  const me = await requireAdmin();
+  await requireManager();
+  const [last] = await (await getDb()).query<{ id: number }>(`SELECT id FROM import_backups WHERE undone_at IS NULL ORDER BY id DESC LIMIT 1`);
   return (
     <>
-      <PageHeader title="Import / export" subtitle="Fichiers CSV lisibles dans Excel, LibreOffice ou Google Sheets." />
+      <PageHeader title="Import / export" subtitle="Mettez à jour prix, stocks et fiches en masse depuis Excel. Exports au format CSV, lisibles dans Excel, LibreOffice ou Google Sheets." />
       <div className="grid gap-5 lg:grid-cols-2">
         <Card className="p-5">
           <h2 className="mb-1 font-extrabold">Exporter</h2>
@@ -38,18 +40,13 @@ export default async function Page() {
         <Card className="p-5">
           <h2 className="mb-1 font-extrabold">Importer des produits</h2>
           <p className="mb-4 text-[13px] leading-relaxed text-muted">
-            Exportez les produits, modifiez prix, promotions et stocks dans votre tableur, puis réimportez le fichier. Une ligne dont le « slug » n&apos;existe pas crée un nouveau produit (nom, catégorie et prix requis). Si une ligne est
-            invalide, rien n&apos;est modifié.
+            1. Exportez les produits · 2. Modifiez prix, promotions, stocks ou visibilité dans Excel · 3. Déposez le fichier ici (Excel ou CSV) : vous voyez chaque changement avant de valider. Colonne vide = valeur inchangée. Un « slug »
+            inconnu crée un produit (nom, catégorie et prix requis).
           </p>
-          <ImportForm />
+          <ImportWizard canUndo={!!last} />
         </Card>
       </div>
-      {me.role !== "admin" && (
-        <Card className="mt-5 p-5">
-          <h2 className="mb-4 font-extrabold">Mon mot de passe</h2>
-          <PasswordForm />
-        </Card>
-      )}
+
     </>
   );
 }

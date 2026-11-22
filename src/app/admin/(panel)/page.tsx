@@ -9,21 +9,26 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { getDb } from "@/lib/db";
+import { periodOf, salesStats } from "@/lib/analytics";
+import { HBars, Kpi, PeriodTabs } from "@/components/admin/charts";
 import { listOrders, orderStats } from "@/lib/orders";
 import { formatDate, formatPrice } from "@/lib/format";
 import { Card, DemoTag, PageHeader, StatusBadge } from "@/components/admin/ui";
 
-export default async function Dashboard() {
+export default async function Dashboard({ searchParams }: { searchParams: Promise<{ periode?: string }> }) {
+  const days = periodOf((await searchParams).periode);
   const db = await getDb();
-  const [stats, recent, low, [counts]] = await Promise.all([
+  const [stats, recent, low, [counts], sales] = await Promise.all([
     orderStats(db.query),
     listOrders(db.query, { limit: 6 }),
+    // Seuil d'alerte propre à chaque produit (3 par défaut)
     db.query<{ id: number; name: string; stock: number }>(
-      `SELECT id, name, stock FROM products WHERE active AND stock <= 3 ORDER BY stock, name LIMIT 8`,
+      `SELECT id, name, stock FROM products WHERE active AND stock <= coalesce((extra->>'lowStock')::int, 3) ORDER BY stock, name LIMIT 8`,
     ),
     db.query<{ products: number; inactive: number }>(
       `SELECT count(*) FILTER (WHERE active)::int AS products, count(*) FILTER (WHERE NOT active)::int AS inactive FROM products`,
     ),
+    salesStats(db.query, days),
   ]);
   const tiles = [
     {
@@ -58,7 +63,22 @@ export default async function Dashboard() {
       <PageHeader
         title="Tableau de bord"
         subtitle="L'activité de la boutique en un coup d'œil."
-      />
+      >
+        <PeriodTabs base="/admin" value={days} />
+      </PageHeader>
+      {stats.pending > 0 && (
+        <Link href="/admin/commandes?statut=nouvelle" className="mb-4 flex items-center justify-between gap-3 rounded-card bg-ink px-5 py-4 text-white transition hover:bg-ink/90">
+          <span>
+            <span className="block font-bold">
+              {stats.pending} commande{stats.pending > 1 ? "s" : ""} à confirmer
+            </span>
+            <span className="text-[13px] text-white/70">Appelez ou écrivez au client sur WhatsApp pour valider la livraison.</span>
+          </span>
+          <span className="flex shrink-0 items-center gap-1.5 rounded-btn bg-white px-4 py-2 text-[13px] font-bold text-ink">
+            Traiter maintenant <ArrowRight className="size-4" />
+          </span>
+        </Link>
+      )}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {tiles.map((t) => (
           <Link
@@ -80,6 +100,31 @@ export default async function Dashboard() {
             </p>
           </Link>
         ))}
+      </div>
+
+      <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Kpi label={`Chiffre d'affaires · ${days} j`} value={formatPrice(Math.round(sales.kpis.revenue))} />
+        <Kpi label="Panier moyen" value={formatPrice(Math.round(sales.kpis.avgBasket))} />
+        <Kpi label="Taux d'annulation" value={`${Math.round(sales.kpis.cancelRate * 100)} %`} tone={sales.kpis.cancelRate > 0.25 ? "warn" : undefined} />
+        <Link href="/admin/commandes?vue=a-encaisser" className="block transition hover:-translate-y-0.5">
+          <Kpi label={`À encaisser (${sales.kpis.unpaidCount})`} value={formatPrice(Math.round(sales.kpis.unpaid))} hint="Expédiées ou livrées, pas encore marquées « Encaissé »." tone={sales.kpis.unpaid ? "warn" : undefined} />
+        </Link>
+      </div>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <Card className="p-5">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="font-extrabold">Meilleures ventes</h2>
+            <Link href={`/admin/statistiques?periode=${days}`} className="flex items-center gap-1 text-[13px] font-semibold text-accent hover:underline">
+              Statistiques <ArrowRight className="size-4" />
+            </Link>
+          </div>
+          <HBars items={sales.best.map((b) => ({ label: b.name, value: b.qty, sub: formatPrice(Math.round(b.revenue)) }))} format={(v) => `${v} vendu${v > 1 ? "s" : ""}`} empty="Les produits les plus vendus apparaîtront ici." />
+        </Card>
+        <Card className="p-5">
+          <h2 className="mb-4 font-extrabold">Commandes par ville</h2>
+          <HBars items={sales.byCity} format={(v) => `${v}`} empty="La répartition par ville apparaîtra avec les commandes." />
+        </Card>
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.6fr_1fr]">

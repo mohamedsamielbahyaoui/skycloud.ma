@@ -18,7 +18,7 @@ import {
   Truck,
   UserRound,
 } from "lucide-react";
-import { placeOrder } from "@/app/actions/checkout";
+import { checkPromo, placeOrder } from "@/app/actions/checkout";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
 import { shippingFee } from "@/lib/shipping";
@@ -114,6 +114,8 @@ export function CheckoutForm({ account }: { account: Saved | null }) {
     storePickup,
     address: storeAddress,
     name: storeName,
+    ordersOpen,
+    closedMessage,
   } = useStore();
   const { removed } = useCartSync();
   const [zoneId, setZoneId] = useState(
@@ -149,7 +151,37 @@ export function CheckoutForm({ account }: { account: Saved | null }) {
   const pickup = mode === "retrait";
   const zone = pickup ? undefined : shippingZones.find((z) => z.id === zoneId);
   const shipping = pickup ? 0 : zone ? shippingFee(zone, subtotal) : null;
-  const total = subtotal + (shipping ?? 0);
+  // Code de réduction : aperçu calculé par le serveur, revérifié à la validation
+  const [promoInput, setPromoInput] = useState("");
+  const [promo, setPromo] = useState<{ code: string; discount: number; label: string } | null>(null);
+  const [promoMsg, setPromoMsg] = useState<string | null>(null);
+  const [promoBusy, setPromoBusy] = useState(false);
+  const cartKey = lines.map((l) => `${l.slug}:${l.qty}`).join(",");
+  async function applyPromo(code: string, silent = false) {
+    if (!code.trim()) return;
+    setPromoBusy(true);
+    try {
+      const r = await checkPromo({ code, items: lines.map((l) => ({ slug: l.slug, qty: l.qty })), zoneId: pickup ? "" : zoneId, mode });
+      if (r.ok) {
+        setPromo({ code: r.code, discount: r.discount, label: r.label });
+        setPromoMsg(null);
+      } else {
+        setPromo(null);
+        if (!silent || promo) setPromoMsg(r.error);
+      }
+    } catch {
+      setPromoMsg("Vérification impossible. Réessayez.");
+    } finally {
+      setPromoBusy(false);
+    }
+  }
+  // Le panier ou la zone change : la réduction est recalculée
+  useEffect(() => {
+    if (promo) applyPromo(promo.code, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cartKey, zoneId, mode]);
+  const discount = promo ? Math.min(promo.discount, subtotal + (shipping ?? 0)) : 0;
+  const total = subtotal + (shipping ?? 0) - discount;
   const busy = pending || done;
 
   function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -174,6 +206,7 @@ export function CheckoutForm({ account }: { account: Saved | null }) {
           acceptCgv: cgv,
           requestId: requestId.current,
           items: lines.map((l) => ({ slug: l.slug, qty: l.qty })),
+          promoCode: promo?.code,
         });
       } catch {
         // Réseau coupé : rien n'est perdu, le même envoi peut être relancé sans créer de doublon
@@ -270,7 +303,42 @@ export function CheckoutForm({ account }: { account: Saved | null }) {
                 : formatPrice(shipping)}
           </dd>
         </div>
+        {promo && (
+          <div className="flex justify-between gap-3 text-success">
+            <dt className="flex items-center gap-2">
+              {t("Code")} <span className="tabular rounded bg-emerald-50 px-1.5 py-px text-[12.5px] font-bold">{promo.code}</span>
+              <button type="button" onClick={() => (setPromo(null), setPromoInput(""))} className="text-[12px] font-semibold text-muted underline underline-offset-2 hover:text-ink">
+                {t("Retirer")}
+              </button>
+            </dt>
+            <dd className="tabular font-semibold">−{formatPrice(discount)}</dd>
+          </div>
+        )}
       </dl>
+      {!promo && (
+        <div className="mt-3">
+          <div className="flex gap-2">
+            <input
+              value={promoInput}
+              onChange={(e) => (setPromoInput(e.target.value.toUpperCase()), setPromoMsg(null))}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  applyPromo(promoInput);
+                }
+              }}
+              placeholder={t("Code de réduction")}
+              aria-label={t("Code de réduction")}
+              autoComplete="off"
+              className="field !h-10 min-w-0 flex-1 text-sm uppercase"
+            />
+            <button type="button" onClick={() => applyPromo(promoInput)} disabled={promoBusy || !promoInput.trim()} className="h-10 shrink-0 rounded-btn bg-ink px-4 text-[13px] font-semibold text-white transition hover:bg-accent disabled:opacity-40">
+              {t("Appliquer")}
+            </button>
+          </div>
+          {promoMsg && <p className="mt-1.5 text-[12.5px] font-medium text-danger">{promoMsg}</p>}
+        </div>
+      )}
       <div className="mt-3.5 flex items-center justify-between rounded-btn bg-accent-soft px-4 py-3.5">
         <span className="text-[15px] font-bold">{t("Total à payer")}</span>
         <Price value={total} size="lg" className="text-accent-ink" />
@@ -281,7 +349,7 @@ export function CheckoutForm({ account }: { account: Saved | null }) {
   const confirm = (
     <button
       type="submit"
-      disabled={busy}
+      disabled={!ordersOpen || busy}
       aria-busy={busy}
       className="btn btn-primary h-[52px] w-full min-w-0 flex-1 text-base font-bold max-lg:h-12 max-lg:text-[15px]"
     >
@@ -301,6 +369,11 @@ export function CheckoutForm({ account }: { account: Saved | null }) {
       noValidate
       className="mt-5 grid gap-4 max-lg:pb-20 lg:grid-cols-[1fr_400px] lg:items-start lg:gap-7"
     >
+      {!ordersOpen && (
+        <p className="rounded-card bg-highlight-soft p-4 text-sm font-semibold lg:col-span-2" role="alert">
+          {closedMessage}
+        </p>
+      )}
       <div className="space-y-4">
         <RemovedNotice names={removed} />
         {demoMode && (

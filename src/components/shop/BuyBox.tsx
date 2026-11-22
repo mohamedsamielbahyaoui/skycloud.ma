@@ -3,6 +3,7 @@ import { useT } from "@/lib/i18n-client";
 
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Check, ShoppingBag } from "lucide-react";
 import { useCart } from "@/lib/cart";
@@ -35,6 +36,7 @@ export function BuyBox({ slug, name, price, image, stock, url }: Props) {
     };
   }, []);
   const out = stock <= 0;
+  const request = price <= 0; // « Prix sur demande » : pas d'achat en ligne
   const max = Math.min(99, Math.max(1, stock));
 
   function onAdd() {
@@ -69,6 +71,18 @@ export function BuyBox({ slug, name, price, image, stock, url }: Props) {
     </button>
   );
 
+  if (request) {
+    const ask = (className = "") =>
+      whatsapp ? (
+        <a href={whatsappUrl(whatsapp, `Bonjour, quel est le prix de : ${name} ?\n${url}`)} target="_blank" rel="noopener" className={`flex h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#0D7A3E] px-6 text-[15px] font-bold text-white transition-colors hover:bg-[#0A6534] ${className}`}>
+          <WhatsAppIcon className="size-5" /> {t("Demander le prix sur WhatsApp")}
+        </a>
+      ) : (
+        <Link href="/contact" className={`btn btn-dark h-[52px] text-[15px] font-bold ${className}`}>{t("Nous contacter")}</Link>
+      );
+    return <div ref={main}>{ask("w-full")}</div>;
+  }
+
   return (
     <>
       <div ref={main} className="flex gap-3">
@@ -80,14 +94,16 @@ export function BuyBox({ slug, name, price, image, stock, url }: Props) {
           {t("Commander maintenant")}
         </button>
       )}
-      <a
-        href={whatsappUrl(whatsapp, `Bonjour, je suis intéressé(e) par : ${name} (${formatPrice(price)})\n${url}`)}
-        target="_blank"
-        rel="noopener"
-        className="mt-2.5 flex h-11 items-center justify-center gap-2 text-sm font-semibold text-ink/80 hover:text-ink hover:underline"
-      >
-        <WhatsAppIcon className="size-5 text-[#0D7A3E]" /> {t("Poser une question sur WhatsApp")}
-      </a>
+      {whatsapp && (
+        <a
+          href={whatsappUrl(whatsapp, `Bonjour, je suis intéressé(e) par : ${name} (${formatPrice(price)})\n${url}`)}
+          target="_blank"
+          rel="noopener"
+          className="mt-2.5 flex h-11 items-center justify-center gap-2 text-sm font-semibold text-ink/80 hover:text-ink hover:underline"
+        >
+          <WhatsAppIcon className="size-5 text-[#0D7A3E]" /> {t("Poser une question sur WhatsApp")}
+        </a>
+      )}
 
       {/* Barre d'achat flottante : apparaît quand le bouton principal n'est plus à l'écran */}
       <div

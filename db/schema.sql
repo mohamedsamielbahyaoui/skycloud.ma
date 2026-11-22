@@ -121,3 +121,120 @@ CREATE TABLE IF NOT EXISTS login_attempts (
   at  timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS login_attempts_key_idx ON login_attempts(key, at);
+
+-- Fiche produit complète : code-barres, référence fabricant, état, garantie, promo datée, seuil d'alerte, Google, traductions, image détourée
+ALTER TABLE products ADD COLUMN IF NOT EXISTS extra jsonb NOT NULL DEFAULT '{}';
+-- Commandes : note interne, encaissement, retour
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS admin_note text NOT NULL DEFAULT '';
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS paid_at timestamptz;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS returned_at timestamptz;
+-- Rayons : référencement Google et texte d'introduction
+ALTER TABLE categories ADD COLUMN IF NOT EXISTS seo jsonb NOT NULL DEFAULT '{}';
+
+-- Historique des mouvements de stock
+CREATE TABLE IF NOT EXISTS stock_movements (
+  id           serial PRIMARY KEY,
+  product_id   int REFERENCES products(id) ON DELETE CASCADE,
+  product_name text NOT NULL DEFAULT '',
+  delta        int NOT NULL,
+  reason       text NOT NULL,
+  note         text NOT NULL DEFAULT '',
+  order_id     int,
+  stock_after  int,
+  created_at   timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS stock_movements_created_idx ON stock_movements(created_at DESC);
+-- Codes de réduction
+CREATE TABLE IF NOT EXISTS promo_codes (
+  code       text PRIMARY KEY,
+  kind       text NOT NULL CHECK (kind IN ('percent','fixed','shipping')),
+  value      numeric NOT NULL DEFAULT 0,
+  min_cents  int NOT NULL DEFAULT 0,
+  starts_on  date,
+  ends_on    date,
+  max_uses   int,
+  used       int NOT NULL DEFAULT 0,
+  categories jsonb NOT NULL DEFAULT '[]',
+  active     boolean NOT NULL DEFAULT true,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS discount_cents int NOT NULL DEFAULT 0;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS promo_code text;
+
+-- Journal d'activité du back-office
+CREATE TABLE IF NOT EXISTS audit_log (
+  id          serial PRIMARY KEY,
+  admin_id    int,
+  admin_email text NOT NULL DEFAULT '',
+  action      text NOT NULL,
+  target      text NOT NULL DEFAULT '',
+  details     text NOT NULL DEFAULT '',
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS audit_log_created_idx ON audit_log(created_at DESC);
+-- Invitations à rejoindre le back-office (lien valable 48 h, une seule fois)
+CREATE TABLE IF NOT EXISTS admin_invites (
+  token_hash text PRIMARY KEY,
+  email      text NOT NULL,
+  role       text NOT NULL DEFAULT 'gestionnaire',
+  expires_at timestamptz NOT NULL,
+  used_at    timestamptz,
+  created_by text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE admin_users ADD COLUMN IF NOT EXISTS last_login_at timestamptz;
+-- Clients : accord pour recevoir des offres, demandes de suppression (loi 09-08)
+ALTER TABLE customers ADD COLUMN IF NOT EXISTS marketing_optin boolean NOT NULL DEFAULT false;
+CREATE TABLE IF NOT EXISTS deletion_requests (
+  id          serial PRIMARY KEY,
+  customer_id int REFERENCES customers(id) ON DELETE SET NULL,
+  phone       text NOT NULL,
+  name        text NOT NULL DEFAULT '',
+  reason      text NOT NULL DEFAULT '',
+  status      text NOT NULL DEFAULT 'ouverte',
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  closed_at   timestamptz
+);
+
+-- Double authentification (secret chiffré)
+ALTER TABLE admin_users ADD COLUMN IF NOT EXISTS totp_secret text;
+ALTER TABLE admin_users ADD COLUMN IF NOT EXISTS totp_pending text;
+ALTER TABLE admin_users ADD COLUMN IF NOT EXISTS totp_enabled boolean NOT NULL DEFAULT false;
+
+-- Messages du formulaire de contact
+CREATE TABLE IF NOT EXISTS messages (
+  id          serial PRIMARY KEY,
+  name        text NOT NULL,
+  phone       text NOT NULL DEFAULT '',
+  email       text NOT NULL DEFAULT '',
+  subject     text NOT NULL DEFAULT '',
+  body        text NOT NULL,
+  status      text NOT NULL DEFAULT 'nouveau',
+  ip          text NOT NULL DEFAULT '',
+  handled_by  text NOT NULL DEFAULT '',
+  handled_at  timestamptz,
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS messages_created_idx ON messages(created_at DESC);
+
+-- Sauvegarde avant chaque import (permet d'annuler le dernier import)
+CREATE TABLE IF NOT EXISTS import_backups (
+  id            serial PRIMARY KEY,
+  created_by    text NOT NULL DEFAULT '',
+  products      jsonb NOT NULL DEFAULT '[]',
+  created_slugs jsonb NOT NULL DEFAULT '[]',
+  undone_at     timestamptz,
+  created_at    timestamptz NOT NULL DEFAULT now()
+);
+
+-- Studio de l'accueil : un brouillon (status = 'draft') et l'historique des versions publiées
+CREATE TABLE IF NOT EXISTS home_versions (
+  id           serial PRIMARY KEY,
+  status       text NOT NULL CHECK (status IN ('draft', 'published')),
+  data         jsonb NOT NULL,
+  note         text NOT NULL DEFAULT '',
+  created_by   text NOT NULL DEFAULT '',
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  published_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS home_versions_status_idx ON home_versions(status, id DESC);

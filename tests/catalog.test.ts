@@ -9,7 +9,7 @@ import { contrastText, mergeSettings } from "@/lib/store-pure";
 const p = (o: Partial<Product>): Product => ({
   id: 1, slug: "a", sku: "", name: "Produit", brand: "anker", brandName: "ANKER", category: "chargeurs", price: 100, promoPrice: null,
   stock: 5, shortDescription: "", description: "", images: [], attributes: {}, variantGroup: null, variantLabel: null,
-  featured: false, active: true, createdAt: "2026-01-01T00:00:00.000Z", ...o,
+  featured: false, active: true, createdAt: "2026-01-01T00:00:00.000Z", extra: {}, ...o,
 });
 const all = [
   p({ id: 1, slug: "a", name: "Chargeur Anker 20 W", price: 99, attributes: { Puissance: "20 W" } }),

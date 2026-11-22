@@ -7,6 +7,11 @@ export function formatPrice(value: number) {
   return `${nf.format(value)} ${storeConfig.currency}`;
 }
 
+/** Prix lisible, ou « Prix sur demande » quand le prix vaut 0. */
+export function priceLabel(value: number) {
+  return value > 0 ? formatPrice(value) : "Prix sur demande";
+}
+
 /** Lien WhatsApp. Sans numéro configuré (démo), WhatsApp laisse l'utilisateur choisir un contact. */
 export function whatsappUrl(number: string, message: string) {
   const text = encodeURIComponent(message);

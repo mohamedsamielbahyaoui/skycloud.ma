@@ -274,6 +274,7 @@ export function StoreTeaser({ store }: { store: Store }) {
 
 export function StoreSection({ store }: { store: Store }) {
   const { contact, identity } = store;
+  if (!contact.address && !contact.mapsQuery && !contact.phone && !contact.whatsapp) return null;
   return (
     <section className="container-x mt-12 md:mt-16">
       <div className="mb-5 flex md:mb-7">

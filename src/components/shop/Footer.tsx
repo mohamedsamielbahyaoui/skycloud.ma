@@ -1,3 +1,4 @@
+import { SOCIALS, SocialIcon } from "../SocialIcon";
 import { t } from "@/lib/i18n";
 import Link from "next/link";
 import { Banknote, Mail, MapPin, Phone, Truck } from "lucide-react";
@@ -37,9 +38,22 @@ export async function Footer({ store }: { store: Store }) {
               </li>
             )}
           </ul>
-          <a href={whatsappUrl(contact.whatsapp, "Bonjour, j'ai une question.")} target="_blank" rel="noopener" className="mt-5 inline-flex h-10 items-center gap-2 rounded-btn bg-white/10 px-4 text-[13px] font-semibold text-white transition hover:bg-[#0D7A3E]">
-            <WhatsAppIcon className="size-[18px]" /> {t("Écrire sur WhatsApp")}
-          </a>
+          {contact.whatsapp && (
+            <a href={whatsappUrl(contact.whatsapp, "Bonjour, j'ai une question.")} target="_blank" rel="noopener" className="mt-5 inline-flex h-10 items-center gap-2 rounded-btn bg-white/10 px-4 text-[13px] font-semibold text-white transition hover:bg-[#0D7A3E]">
+              <WhatsAppIcon className="size-[18px]" /> {t("Écrire sur WhatsApp")}
+            </a>
+          )}
+          {SOCIALS.some((s) => contact.social?.[s.key]) && (
+            <ul className="mt-4 flex gap-2" aria-label={t("Réseaux sociaux")}>
+              {SOCIALS.filter((s) => contact.social?.[s.key]).map((s) => (
+                <li key={s.key}>
+                  <a href={contact.social![s.key]} target="_blank" rel="noopener" aria-label={s.label} title={s.label} className="grid size-10 place-items-center rounded-full bg-white/10 text-white transition hover:bg-accent">
+                    <SocialIcon name={s.key} className="size-[18px]" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         <FooterCol title={t("Catégories")} links={categories.map((c) => ({ href: `/categorie/${c.slug}`, label: c.name }))} />
         <FooterCol
@@ -48,6 +62,7 @@ export async function Footer({ store }: { store: Store }) {
             { href: "/compte", label: t("Mon compte") },
             { href: "/livraison", label: t("Livraison et paiement") },
             { href: "/retours", label: t("Retours et garanties") },
+            ...((store.home.faq ?? []).some((x) => x.q && x.a) ? [{ href: "/faq", label: t("Questions fréquentes") }] : []),
             { href: "/cgv", label: t("Conditions générales de vente") },
             { href: "/mentions-legales", label: t("Mentions légales") },
             { href: "/confidentialite", label: t("Confidentialité") },

@@ -5,12 +5,17 @@ import { hashPassword, verifyPassword } from "./password";
 import { CUSTOMER_COOKIE, CUSTOMER_DAYS, readCustomer, signCustomer } from "./session-token";
 import { normalizePhone } from "./validation";
 
-export type Customer = { id: number; phone: string; name: string; city: string; address: string };
+export type Customer = { id: number; phone: string; name: string; city: string; address: string; marketingOptin: boolean; deletionPending: boolean };
 
 export async function getCustomer(): Promise<Customer | null> {
   const id = await readCustomer((await cookies()).get(CUSTOMER_COOKIE)?.value);
   if (!id) return null;
-  const [c] = await (await getDb()).query<Customer>(`SELECT id, phone, name, city, address FROM customers WHERE id = $1`, [id]);
+  const [c] = await (await getDb()).query<Customer>(
+    `SELECT id, phone, name, city, address, marketing_optin AS "marketingOptin",
+            EXISTS (SELECT 1 FROM deletion_requests d WHERE d.customer_id = c.id AND d.status = 'ouverte') AS "deletionPending"
+     FROM customers c WHERE id = $1`,
+    [id],
+  );
   return c ?? null;
 }
 

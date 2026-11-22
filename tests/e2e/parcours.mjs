@@ -157,8 +157,25 @@ const errors = [];
 
   // Fiche produit du back-office
   await page.locator("tbody tr a").first().click();
-  await page.waitForSelector("text=Caractéristiques techniques");
+  await page.waitForSelector('[role="tab"]:has-text("Prix & stock")');
+  check(true, "fiche produit à onglets");
+  await page.click('[role="tab"]:has-text("Google")');
+  check(await page.getByText("Aperçu dans Google").isVisible(), "aperçu Google affiché");
+  const ficheHref = await page.locator('a:has-text("Voir la fiche")').getAttribute("href");
+  const editUrl = page.url();
+  await page.click('[role="tab"]:has-text("Général")');
   await shot(page, "a-produit", true);
+  const warrantyBefore = await page.inputValue("#warranty");
+  await page.fill("#warranty", "6 mois");
+  await page.click('button[type="submit"]:has-text("Enregistrer")');
+  await page.waitForURL("**/admin/produits?ok=enregistre");
+  await page.goto(`${BASE}${ficheHref}`);
+  check(await page.getByText("6 mois").first().isVisible(), "garantie saisie visible sur la fiche produit");
+  await page.goto(editUrl);
+  await page.waitForSelector("#warranty");
+  await page.fill("#warranty", warrantyBefore);
+  await page.click('button[type="submit"]:has-text("Enregistrer")');
+  await page.waitForURL("**/admin/produits?ok=enregistre");
 
   // Paramètres : changement de nom puis retour
   await page.goto(`${BASE}/admin/parametres`);

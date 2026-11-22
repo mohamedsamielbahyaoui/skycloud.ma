@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 /* eslint-disable @next/next/no-img-element */
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -11,7 +13,7 @@ import { Label } from "./ProductForm";
 
 type Props = { settings: StoreSettings; demoMode: boolean };
 
-const LEGAL: { key: keyof StoreSettings["legal"]; label: string }[] = [
+const LEGAL: { key: "livraison" | "retours" | "cgv" | "mentions" | "confidentialite"; label: string }[] = [
   { key: "livraison", label: "Livraison et paiement" },
   { key: "retours", label: "Retours et garanties" },
   { key: "cgv", label: "Conditions générales de vente" },
@@ -29,9 +31,18 @@ export function SettingsForm({ settings, demoMode }: Props) {
   const [commerce, setCommerce] = useState(settings.commerce);
   const [messages, setMessages] = useState(settings.home.messages);
   const [legal, setLegal] = useState(settings.legal);
+  const [faq, setFaq] = useState(settings.home.faq ?? []);
+  const social = contact.social ?? {};
+  const biz = contact.business ?? {};
+  const setSocial = (k: string, v: string) => setContact((c) => ({ ...c, social: { ...(c.social ?? {}), [k]: v } }));
+  const setBiz = (k: string, v: string) => setContact((c) => ({ ...c, business: { ...(c.business ?? {}), [k]: v } }));
   const [logos, setLogos] = useState<{ light?: string | null; dark?: string | null }>({});
   const [scenes, setScenes] = useState<Record<string, string | null | undefined>>({});
-  const [legalTab, setLegalTab] = useState<keyof StoreSettings["legal"]>("livraison");
+  const [legalTab, setLegalTab] = useState<(typeof LEGAL)[number]["key"]>("livraison");
+  const [legalLang, setLegalLang] = useState<"fr" | "ar" | "en">("fr");
+  const legalValue = legalLang === "fr" ? legal[legalTab] : (legal[legalLang]?.[legalTab] ?? "");
+  const setLegalValue = (v: string) =>
+    setLegal((l) => (legalLang === "fr" ? { ...l, [legalTab]: v } : { ...l, [legalLang]: { ...(l[legalLang] ?? {}), [legalTab]: v } }));
 
   const logoSrc = (k: "light" | "dark") => (logos[k] === undefined ? (k === "light" ? settings.identity.logoLight : settings.identity.logoDark) : logos[k]);
   async function pickLogo(k: "light" | "dark", file?: File) {
@@ -61,7 +72,7 @@ export function SettingsForm({ settings, demoMode }: Props) {
     e.preventDefault();
     setMsg(null);
     start(async () => {
-      const res = await saveSettings({ identity, theme, contact, commerce, messages: messages.filter((m) => m.trim()), legal, logos, scenes });
+      const res = await saveSettings({ identity, theme, contact, commerce, messages: messages.filter((m) => m.trim()), legal, logos, scenes, faq: faq.filter((x) => x.q.trim() || x.a.trim()) });
       setMsg(res.ok ? { ok: true, text: "Paramètres enregistrés. La boutique est à jour." } : { ok: false, text: res.error });
       if (res.ok) {
         setLogos({});
@@ -131,7 +142,7 @@ export function SettingsForm({ settings, demoMode }: Props) {
 
       <section className={box}>
         <h2 className="mb-1 font-extrabold">Photos de la page d&apos;accueil</h2>
-        <p className="mb-4 text-xs text-muted">Photos de fond de la bannière et des deux encarts. Format paysage, 1 Mo maximum par photo (JPEG ou WebP). Sans envoi, les photos fournies avec le site sont utilisées.</p>
+        <p className="mb-4 text-xs text-muted">Photos de fond de la bannière et des deux encarts. Format paysage, 1 Mo maximum par photo (JPEG ou WebP). Sans envoi, les photos fournies avec le site sont utilisées. Titre, bouton, ordre des sections et menu : <Link href="/admin/accueil" className="font-semibold text-accent-ink underline">Studio de l&apos;accueil</Link>.</p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {(
             [
@@ -332,6 +343,83 @@ export function SettingsForm({ settings, demoMode }: Props) {
       </section>
 
       <section className={box}>
+        <h2 className="mb-1 font-extrabold">Commandes en ligne</h2>
+        <p className="mb-4 text-xs text-muted">Fermez temporairement les commandes (vacances, inventaire) : le site reste visible, le bouton de commande est désactivé.</p>
+        <label className="flex cursor-pointer items-center justify-between gap-3 rounded-btn bg-surface px-4 py-3 text-sm font-semibold">
+          {commerce.ordersOpen === false ? "Commandes fermées" : "Les clients peuvent commander"}
+          <input type="checkbox" checked={commerce.ordersOpen !== false} onChange={(e) => setCommerce((c) => ({ ...c, ordersOpen: e.target.checked }))} className="peer sr-only" />
+          <span className="relative h-6 w-11 shrink-0 rounded-full bg-line transition peer-checked:bg-success after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5" />
+        </label>
+        {commerce.ordersOpen === false && (
+          <div className="mt-4">
+            <Label htmlFor="closedMessage">Message affiché aux clients</Label>
+            <input id="closedMessage" value={commerce.closedMessage ?? ""} onChange={(e) => setCommerce((c) => ({ ...c, closedMessage: e.target.value }))} placeholder="Ex. Magasin fermé jusqu'au 5 avril. Commandes possibles par WhatsApp." className="field" maxLength={240} />
+          </div>
+        )}
+      </section>
+
+      <section className={box}>
+        <h2 className="mb-1 font-extrabold">Réseaux sociaux</h2>
+        <p className="mb-4 text-xs text-muted">Icônes du pied de page et de la page Contact. Vide = icône masquée.</p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {(
+            [
+              ["instagram", "Instagram", "https://instagram.com/…"],
+              ["facebook", "Facebook", "https://facebook.com/…"],
+              ["tiktok", "TikTok", "https://tiktok.com/@…"],
+              ["youtube", "YouTube", "https://youtube.com/@…"],
+            ] as const
+          ).map(([k, label, ph]) => (
+            <div key={k}>
+              <Label htmlFor={`social-${k}`}>{label}</Label>
+              <input id={`social-${k}`} type="url" value={social[k] ?? ""} onChange={(e) => setSocial(k, e.target.value)} placeholder={ph} className="field" />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className={box}>
+        <h2 className="mb-1 font-extrabold">Informations légales</h2>
+        <p className="mb-4 text-xs text-muted">Imprimées en bas des bons de commande ; à reprendre dans les mentions légales.</p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {(
+            [
+              ["company", "Raison sociale", "Ex. SPACE PC MAROC SARL"],
+              ["ice", "ICE", "15 chiffres"],
+              ["rc", "Registre du commerce (RC)", "Ex. 12345 Salé"],
+              ["taxId", "Identifiant fiscal (IF)", ""],
+            ] as const
+          ).map(([k, label, ph]) => (
+            <div key={k}>
+              <Label htmlFor={`biz-${k}`}>{label}</Label>
+              <input id={`biz-${k}`} value={biz[k] ?? ""} onChange={(e) => setBiz(k, e.target.value)} placeholder={ph} className="field" />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className={box}>
+        <h2 className="mb-1 font-extrabold">Questions fréquentes</h2>
+        <p className="mb-4 text-xs text-muted">Affichées sur la page « Questions fréquentes » (lien dans le pied de page). Ex. garantie, livraison, état des PC.</p>
+        <div className="space-y-3">
+          {faq.map((item, i) => (
+            <div key={i} className="rounded-btn bg-surface p-3">
+              <div className="flex gap-2">
+                <input value={item.q} onChange={(e) => setFaq((l) => l.map((x, n) => (n === i ? { ...x, q: e.target.value } : x)))} placeholder="Question" className="field !h-10 text-sm font-semibold" aria-label={`Question ${i + 1}`} />
+                <button type="button" onClick={() => setFaq((l) => l.filter((_, n) => n !== i))} className="grid size-10 shrink-0 place-items-center rounded-btn text-muted transition hover:bg-red-50 hover:text-danger" aria-label="Supprimer la question">
+                  <Trash2 className="size-4" />
+                </button>
+              </div>
+              <textarea value={item.a} onChange={(e) => setFaq((l) => l.map((x, n) => (n === i ? { ...x, a: e.target.value } : x)))} placeholder="Réponse" rows={2} className="field mt-2 text-sm" aria-label={`Réponse ${i + 1}`} />
+            </div>
+          ))}
+        </div>
+        <button type="button" onClick={() => setFaq((l) => [...l, { q: "", a: "" }])} className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-btn bg-surface px-3 text-[13px] font-semibold transition hover:bg-line">
+          <Plus className="size-4" /> Ajouter une question
+        </button>
+      </section>
+
+      <section className={box}>
         <h2 className="mb-1 font-extrabold">Textes légaux et d&apos;information</h2>
         <p className="mb-4 text-xs text-muted">Une ligne courte suivie d&apos;un paragraphe devient un intertitre. Laissez une ligne vide entre deux parties.</p>
         <div className="mb-3 flex gap-1.5 overflow-x-auto">
@@ -341,7 +429,25 @@ export function SettingsForm({ settings, demoMode }: Props) {
             </button>
           ))}
         </div>
-        <textarea value={legal[legalTab]} onChange={(e) => setLegal({ ...legal, [legalTab]: e.target.value })} rows={12} className="field text-sm" aria-label={LEGAL.find((l) => l.key === legalTab)?.label} />
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <span className="text-xs text-muted">{legalLang === "fr" ? "Texte de référence." : "Vide = texte français affiché aux visiteurs dans cette langue."}</span>
+          <span className="inline-flex rounded-btn bg-surface p-0.5" role="tablist" aria-label="Langue du texte">
+            {(["fr", "ar", "en"] as const).map((l) => (
+              <button
+                key={l}
+                type="button"
+                role="tab"
+                aria-selected={legalLang === l}
+                onClick={() => setLegalLang(l)}
+                className={`relative h-7 rounded-[8px] px-2.5 text-[11.5px] font-bold uppercase transition ${legalLang === l ? "bg-white text-ink shadow-soft" : "text-muted hover:text-ink"}`}
+              >
+                {l}
+                {l !== "fr" && !legal[l]?.[legalTab] && <span className="absolute right-1 top-1 size-1.5 rounded-full bg-amber-500" />}
+              </button>
+            ))}
+          </span>
+        </div>
+        <textarea value={legalValue} onChange={(e) => setLegalValue(e.target.value)} rows={12} dir={legalLang === "ar" ? "rtl" : undefined} className="field text-sm" aria-label={LEGAL.find((l) => l.key === legalTab)?.label} />
       </section>
 
       {demoMode && (

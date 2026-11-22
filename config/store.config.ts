@@ -36,8 +36,19 @@ export type StoreSettings = {
     mapsUrl: string;
     mapsQuery: string; // position de la carte : « latitude,longitude » ou adresse complète. Vide = pas de carte.
     hours: { days: string; time: string }[];
+    /** Réseaux sociaux (lien complet). Vide = icône masquée. */
+    social?: { instagram?: string; facebook?: string; tiktok?: string; youtube?: string };
+    /** Informations légales imprimées sur les bons de commande. */
+    business?: { company?: string; ice?: string; rc?: string; taxId?: string };
   };
-  commerce: { cashOnDelivery: boolean; storePickup: boolean; shippingZones: ShippingZone[] };
+  commerce: {
+    cashOnDelivery: boolean;
+    storePickup: boolean;
+    shippingZones: ShippingZone[];
+    /** false = commandes en ligne fermées (vacances, inventaire…). */
+    ordersOpen?: boolean;
+    closedMessage?: string;
+  };
   home: {
     messages: string[]; // bandeau défilant en haut du site
     heroSlides: HeroSlide[];
@@ -47,10 +58,21 @@ export type StoreSettings = {
     scenes?: { hero?: string | null; nouveautes?: string | null; contact?: string | null; store?: string | null };
     /** Avis Google : à recopier depuis la fiche du magasin (aucun avis inventé). Vide ou count = 0 : section masquée. */
     reviews?: { rating: number; count: number; url: string; items: { author: string; rating: number; text: string; date: string }[] };
+    /** Questions fréquentes (page /faq). Vide = page masquée. */
+    faq?: { q: string; a: string }[];
   };
   reassurance: { icon: "truck" | "wallet" | "badge" | "chat"; title: string; text: string }[];
   seo: { title: string; description: string };
-  legal: { livraison: string; retours: string; cgv: string; mentions: string; confidentialite: string };
+  legal: {
+    livraison: string;
+    retours: string;
+    cgv: string;
+    mentions: string;
+    confidentialite: string;
+    /** Traductions (vides = texte français affiché). */
+    ar?: Partial<Record<"livraison" | "retours" | "cgv" | "mentions" | "confidentialite", string>>;
+    en?: Partial<Record<"livraison" | "retours" | "cgv" | "mentions" | "confidentialite", string>>;
+  };
 };
 
 /**

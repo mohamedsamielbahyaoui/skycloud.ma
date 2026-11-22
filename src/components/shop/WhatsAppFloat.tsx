@@ -13,6 +13,7 @@ export function WhatsAppFloat() {
   const pathname = usePathname();
   // Sur mobile, la barre du bas contient déjà WhatsApp ; le bouton rond n'y apparaît que sur les pages sans cette barre.
   const noTabBar = pathname.startsWith("/produit/") || pathname.startsWith("/commande");
+  if (!whatsapp) return null;
   return (
     <a
       href={whatsappUrl(whatsapp, "Bonjour, j'ai une question sur un produit.")}

@@ -47,10 +47,10 @@ export function OrderStatusControl({ id, status }: { id: number; status: OrderSt
   );
 }
 
-export function PrintButton() {
+export function PrintButton({ label = "Imprimer" }: { label?: string }) {
   return (
     <button onClick={() => window.print()} className="inline-flex h-10 items-center gap-2 rounded-btn bg-white px-4 text-[13.5px] font-semibold ring-1 ring-line transition hover:ring-ink/40 print:hidden">
-      <Printer className="size-4" /> Imprimer
+      <Printer className="size-4" /> {label}
     </button>
   );
 }

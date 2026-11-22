@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { AlertCircle, Check, Loader2 } from "lucide-react";
-import { loginCustomerAction, registerCustomerAction, updateProfileAction } from "@/app/actions/account";
+import { loginCustomerAction, registerCustomerAction, requestDeletionAction, updateProfileAction } from "@/app/actions/account";
 import { useT } from "@/lib/i18n-client";
 
 const lab = "mb-1.5 block text-[13.5px] font-semibold";
@@ -90,7 +90,7 @@ export function AuthCard({ next }: { next?: string }) {
   );
 }
 
-export function ProfileForm({ customer }: { customer: { name: string; phone: string; city: string; address: string } }) {
+export function ProfileForm({ customer }: { customer: { name: string; phone: string; city: string; address: string; marketingOptin?: boolean } }) {
   const t = useT();
   const [state, action, pending] = useActionState(updateProfileAction, undefined);
   return (
@@ -121,10 +121,33 @@ export function ProfileForm({ customer }: { customer: { name: string; phone: str
           <input id="p-address" name="address" defaultValue={customer.address} autoComplete="street-address" className="field" />
         </div>
       </div>
+      <label className="flex cursor-pointer items-start gap-2.5 text-[13.5px]">
+        <input type="checkbox" name="optin" defaultChecked={!!customer.marketingOptin} className="mt-0.5 size-4 accent-[var(--accent)]" />
+        <span>{t("J'accepte de recevoir les offres et nouveautés du magasin (WhatsApp ou SMS). Modifiable à tout moment.")}</span>
+      </label>
       <Alert state={state} />
       <button disabled={pending} className="btn btn-primary w-fit">
         {pending && <Loader2 className="size-5 animate-spin" />} {t("Enregistrer")}
       </button>
     </form>
+  );
+}
+
+export function DeletionRequest({ pending: already }: { pending: boolean }) {
+  const t = useT();
+  const [state, action, pending] = useActionState(requestDeletionAction, undefined);
+  if (already && !state) return <p className="text-[13.5px] text-muted">{t("Votre demande de suppression est enregistrée : le magasin la traite rapidement.")}</p>;
+  return (
+    <details className="group">
+      <summary className="cursor-pointer text-[13.5px] font-semibold text-danger">{t("Demander la suppression de mon compte")}</summary>
+      <form action={action} className="mt-3 grid gap-3">
+        <p className="text-[13px] text-muted">{t("Conformément à la loi 09-08, vous pouvez demander la suppression de votre compte et de vos données. Les factures et commandes nécessaires à nos obligations légales sont conservées.")}</p>
+        <textarea name="reason" rows={2} maxLength={500} placeholder={t("Motif (facultatif)")} className="field text-sm" />
+        <Alert state={state} />
+        <button disabled={pending} className="btn w-fit text-danger ring-1 ring-red-200 hover:bg-red-50">
+          {pending && <Loader2 className="size-5 animate-spin" />} {t("Envoyer la demande")}
+        </button>
+      </form>
+    </details>
   );
 }

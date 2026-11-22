@@ -48,6 +48,7 @@ export function Breadcrumb({ items }: { items: { label: string; href?: string }[
 type Props = {
   title: string;
   intro?: string;
+  lead?: string; // paragraphe d'introduction (rayon)
   breadcrumb: { label: string; href?: string }[];
   basePath: string;
   searchParams: SearchParams;
@@ -55,7 +56,7 @@ type Props = {
   emptyHint?: string;
 };
 
-export async function Listing({ title, intro, breadcrumb, basePath, searchParams, category, emptyHint }: Props) {
+export async function Listing({ title, intro, lead, breadcrumb, basePath, searchParams, category, emptyHint }: Props) {
   const { products, categories } = await getCatalog();
   const one = (k: string) => (Array.isArray(searchParams[k]) ? searchParams[k]![0] : searchParams[k]) as string | undefined;
   const rayon = category ?? one("rayon");
@@ -105,6 +106,7 @@ export async function Listing({ title, intro, breadcrumb, basePath, searchParams
               <span className="tabular font-semibold text-ink">{result.total}</span> {result.total > 1 ? t("produits") : t("produit")}
               {intro ? ` · ${intro}` : ""}
             </p>
+            {lead && <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-ink/75">{lead}</p>}
           </div>
           <div className="flex items-center gap-2">
             <FiltersMobile data={data} activeCount={chips.length} total={result.total} />

@@ -29,6 +29,21 @@ export async function updateProfileAction(_p: State, form: FormData): Promise<St
   if (!me) redirect("/compte");
   const name = val(form, "name").trim().slice(0, 80);
   if (name.length < 3) return { error: "Indiquez votre nom complet.", field: "name" };
-  await (await getDb()).query(`UPDATE customers SET name = $2, city = $3, address = $4 WHERE id = $1`, [me.id, name, val(form, "city").trim().slice(0, 60), val(form, "address").trim().slice(0, 200)]);
+  await (await getDb()).query(`UPDATE customers SET name = $2, city = $3, address = $4, marketing_optin = $5 WHERE id = $1`, [
+    me.id,
+    name,
+    val(form, "city").trim().slice(0, 60),
+    val(form, "address").trim().slice(0, 200),
+    form.get("optin") === "on",
+  ]);
   return { ok: "Informations enregistrées." };
+}
+
+/** Loi 09-08 : le client demande la suppression de son compte ; le magasin la traite depuis le back-office. */
+export async function requestDeletionAction(_p: State, form: FormData): Promise<State> {
+  const me = await getCustomer();
+  if (!me) redirect("/compte");
+  if (me.deletionPending) return { ok: "Votre demande est déjà enregistrée : le magasin la traite rapidement." };
+  await (await getDb()).query(`INSERT INTO deletion_requests (customer_id, phone, name, reason) VALUES ($1,$2,$3,$4)`, [me.id, me.phone, me.name, val(form, "reason").trim().slice(0, 500)]);
+  return { ok: "Demande enregistrée. Le magasin supprimera votre compte et vous préviendra." };
 }

@@ -1,4 +1,4 @@
-import { t } from "@/lib/i18n";
+import { getLang, t } from "@/lib/i18n";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -18,14 +18,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = (await getCatalog()).products.find((x) => x.slug === slug);
   if (!p) return {};
-  const description = (p.shortDescription || p.description).slice(0, 160);
+  const description = (p.extra.seoDescription || p.shortDescription || p.description).slice(0, 320);
   return {
-    title: p.name,
+    title: p.extra.seoTitle ? { absolute: p.extra.seoTitle } : p.name,
     description,
     alternates: { canonical: `/produit/${slug}` },
     openGraph: { title: p.name, description, images: p.images[0] ? [{ url: p.images[0] }] : undefined },
   };
 }
+
+/** Ordre d'affichage de la fiche technique (téléphones, montres, audio, charge). */
+const SPEC_ORDER = ["Type", "Format", "Écran", "Affichage", "Afficheur", "Résolution", "Luminosité maximale annoncée", "Système", "Processeur", "Modèle du processeur",
+  "Mémoire vive", "Stockage", "Mémoire et stockage", "Puissance", "Puissance annoncée", "Puissance de charge annoncée", "Capacité", "Capacité annoncée",
+  "Batterie", "Autonomie", "Autonomie annoncée", "Recharge", "Recharge rapide", "Recharge sans fil", "Connectivité", "Connexion", "Bluetooth", "Connectique",
+  "Port", "Prise", "Réduction de bruit", "Réduction du bruit", "Microphones", "Haut-parleurs", "Audio", "Codecs", "Compatibilité", "Téléphone compatible",
+  "Protection", "Indice de protection", "Résistance à l’eau", "Boîtier", "Bracelet", "Longueur", "Finition", "Finition / configuration", "Accessoire inclus", "État"];
 
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
@@ -37,10 +44,22 @@ export default async function ProductPage({ params }: Props) {
   const price = effectivePrice(p);
   const discount = discountPercent(p);
   const out = p.stock <= 0;
-  const low = !out && p.stock <= 3;
+  const low = !out && p.stock <= (p.extra.lowStock ?? 3);
   const variants = p.variantGroup ? products.filter((x) => x.variantGroup === p.variantGroup) : [];
   const related = products.filter((x) => x.category === p.category && x.slug !== p.slug && x.variantGroup !== (p.variantGroup ?? "—")).slice(0, 5);
-  const specs = Object.entries(p.attributes).filter(([, v]) => v);
+  // Fiche technique dans un ordre logique (la base ne conserve pas l'ordre des clés) ; la famille de processeur sert aux filtres
+  const rank = (k: string) => (SPEC_ORDER.indexOf(k) + 1 || 99);
+  const specs = Object.entries(p.attributes)
+    .filter(([k, v]) => v && !(k === "Processeur" && p.attributes["Modèle du processeur"]))
+    .sort(([a], [b]) => rank(a) - rank(b));
+  const etat = p.extra.condition || p.attributes["État"];
+  // Textes traduits saisis dans le back-office (sinon le français)
+  const lang = await getLang();
+  const loc = (fr: string, ar?: string, en?: string) => (lang === "ar" && ar ? ar : lang === "en" && en ? en : fr);
+  const pName = loc(p.name, p.extra.nameAr, p.extra.nameEn);
+  const pShort = loc(p.shortDescription, p.extra.shortAr, p.extra.shortEn);
+  const pDesc = loc(p.description, p.extra.descriptionAr, p.extra.descriptionEn);
+  const isNew = !etat || /^neuf/i.test(etat);
   const url = `https://${store.domain}/produit/${p.slug}`;
   const zones = store.commerce.shippingZones;
 
@@ -52,13 +71,13 @@ export default async function ProductPage({ params }: Props) {
     brand: p.brandName ? { "@type": "Brand", name: p.brandName } : undefined,
     description: p.shortDescription || p.description,
     image: p.images.map((i) => (i.startsWith("http") ? i : `https://${store.domain}${i}`)),
-    offers: {
+    offers: price <= 0 ? undefined : {
       "@type": "Offer",
       url,
       priceCurrency: "MAD",
       price: price.toFixed(2),
       availability: out ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
-      itemCondition: "https://schema.org/NewCondition",
+      itemCondition: isNew ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition",
     },
   };
 
@@ -82,23 +101,35 @@ export default async function ProductPage({ params }: Props) {
               {p.brandName}
             </Link>
           )}
-          <h1 className="mt-2 text-[26px] font-bold leading-[1.12] tracking-[-0.01em] md:text-[36px]">{p.name}</h1>
+          <h1 className="mt-2 text-[26px] font-bold leading-[1.12] tracking-[-0.01em] md:text-[36px]">{pName}</h1>
           <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-muted">
             {p.sku && (
               <span>
                 {t("Réf.")} <span className="tabular text-ink/80">{p.sku}</span>
               </span>
             )}
-            <span>
-              {t("État :")} <span className="text-ink/80">{t("neuf")}</span>
-            </span>
+            {etat && (
+              <span>
+                {t("État :")} <span className="text-ink/80">{etat}</span>
+              </span>
+            )}
+            {p.extra.warranty && (
+              <span>
+                {t("Garantie :")} <span className="text-ink/80">{p.extra.warranty}</span>
+              </span>
+            )}
+            {p.extra.manufacturerRef && (
+              <span>
+                {t("Réf. fabricant :")} <span className="tabular text-ink/80">{p.extra.manufacturerRef}</span>
+              </span>
+            )}
           </p>
-          {p.shortDescription && <p className="mt-3 text-[15px] leading-relaxed text-muted md:text-base">{p.shortDescription}</p>}
+          {pShort && <p className="mt-3 text-[15px] leading-relaxed text-muted md:text-base">{pShort}</p>}
 
           <div className="mt-6 flex flex-wrap items-end gap-x-4 gap-y-1">
             <Price value={price} size="xl" className={discount > 0 ? "text-danger" : ""} />
             {discount > 0 && <span className="tabular pb-1.5 text-lg text-muted line-through">{formatPrice(p.price)}</span>}
-            <span className="pb-2 text-xs text-muted">TTC</span>
+            {price > 0 && <span className="pb-2 text-xs text-muted">TTC</span>}
           </div>
           <p className={`mt-3 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[13px] font-semibold ${out ? "bg-surface text-muted" : low ? "bg-amber-50 text-amber-800" : "bg-emerald-50 text-success"}`}>
             <span className={`size-2 rounded-full ${out ? "bg-muted" : low ? "bg-amber-500" : "bg-success"}`} />
@@ -172,9 +203,9 @@ export default async function ProductPage({ params }: Props) {
             <li className="flex gap-3.5 p-4">
               <PackageCheck className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.7} />
               <div>
-                <p className="font-semibold">{t("Produit neuf")}</p>
+                <p className="font-semibold">{p.extra.warranty ? `${t("Garantie magasin")} : ${p.extra.warranty}` : t("Garantie magasin")}</p>
                 <p className="mt-0.5 text-muted">
-                  {t("Référence d'origine.")}{" "}
+                  {t("Service après-vente assuré par le magasin.")}{" "}
                   <Link href="/retours" className="font-medium text-ink underline underline-offset-2">
                     {t("Retours et garanties")}
                   </Link>
@@ -185,13 +216,13 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </div>
 
-      {(p.description || specs.length > 0) && (
+      {(pDesc || specs.length > 0) && (
         <div className="mt-10 grid gap-10 border-t border-line pt-8 md:mt-14 md:pt-10 lg:grid-cols-[1.08fr_1fr] lg:gap-14">
-          {p.description && (
+          {pDesc && (
             <section>
               <h2 className="text-[22px] font-bold tracking-[-0.01em] md:text-[28px]">{t("Description")}</h2>
               <div className="mt-4 space-y-3 text-[15px] leading-[1.75] text-ink/80">
-                {p.description.split(/\n+/).map((para, i) => (
+                {pDesc.split(/\n+/).map((para, i) => (
                   <p key={i}>{para}</p>
                 ))}
               </div>

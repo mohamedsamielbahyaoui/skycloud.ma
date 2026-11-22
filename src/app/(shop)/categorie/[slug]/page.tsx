@@ -9,7 +9,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const cat = (await getCatalog()).categories.find((c) => c.slug === slug);
   if (!cat) return {};
-  return { title: cat.name, description: `${cat.name} : prix en dirhams, paiement à la livraison partout au Maroc.`, alternates: { canonical: `/categorie/${slug}` } };
+  return {
+    title: cat.seo.title ? { absolute: cat.seo.title } : cat.name,
+    description: cat.seo.description || cat.seo.intro?.slice(0, 160) || `${cat.name} : prix en dirhams, paiement à la livraison partout au Maroc.`,
+    alternates: { canonical: `/categorie/${slug}` },
+  };
 }
 
 export default async function CategoryPage({ params, searchParams }: Props) {
@@ -19,6 +23,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   return (
     <Listing
       title={cat.name}
+      lead={cat.seo.intro}
       breadcrumb={[{ label: "Catalogue", href: "/boutique" }, { label: cat.name }]}
       basePath={`/categorie/${slug}`}
       searchParams={await searchParams}

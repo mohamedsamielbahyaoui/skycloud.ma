@@ -21,7 +21,10 @@
       "address": "Galerie Commerciale Al-Maârid, Sala Al Jadida",
       "mapsUrl": "https://maps.app.goo.gl/mKoafBtMC3PyqhN56",
       "mapsQuery": "33.9997787,-6.7455237",
-      "hours": []
+      "hours": [],
+      "social": {
+        "instagram": "https://www.instagram.com/nabil_store__/"
+      }
     },
     "seo": {
       "title": "Nabil Store — Smart phone & gadget",

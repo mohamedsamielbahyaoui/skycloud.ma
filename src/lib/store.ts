@@ -42,6 +42,8 @@ export async function saveSetting<K extends SettingsKey>(key: K, value: StoreSet
 
 /** Sous-ensemble public transmis aux composants navigateur. */
 export type PublicStore = {
+  ordersOpen: boolean;
+  closedMessage: string;
   name: string;
   shortName: string;
   demoMode: boolean;
@@ -55,6 +57,8 @@ export type PublicStore = {
 
 export function toPublicStore(s: Store): PublicStore {
   return {
+    ordersOpen: s.commerce.ordersOpen !== false,
+    closedMessage: s.commerce.closedMessage || "Les commandes en ligne sont fermées pour le moment. Contactez-nous par téléphone ou WhatsApp.",
     name: s.identity.name,
     shortName: s.identity.shortName,
     demoMode: s.demoMode,

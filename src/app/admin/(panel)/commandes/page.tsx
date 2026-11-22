@@ -11,25 +11,30 @@ import {
 } from "@/lib/orders";
 import { formatDate, formatPrice } from "@/lib/format";
 import { Card, DemoTag, PageHeader, StatusBadge } from "@/components/admin/ui";
+import { OrdersBulkBar } from "@/components/admin/OrderTools";
 
 export const metadata: Metadata = { title: "Commandes" };
 
 export default async function OrdersPage({
   searchParams,
 }: {
-  searchParams: Promise<{ statut?: string; q?: string }>;
+  searchParams: Promise<{ statut?: string; q?: string; vue?: string }>;
 }) {
-  const { statut, q } = await searchParams;
+  const { statut, q, vue } = await searchParams;
+  const unpaid = vue === "a-encaisser";
   const status = ORDER_STATUSES.includes(statut as OrderStatus)
     ? (statut as OrderStatus)
     : undefined;
   const db = await getDb();
   const [orders, counts] = await Promise.all([
-    listOrders(db.query, { status, search: q }),
+    listOrders(db.query, { status, search: q, unpaid }),
     db.query<{ status: OrderStatus; n: number }>(
       `SELECT status, count(*)::int AS n FROM orders GROUP BY status`,
     ),
   ]);
+  const [{ n: unpaidCount }] = await db.query<{ n: number }>(
+    `SELECT count(*)::int AS n FROM orders WHERE status IN ('expediee','livree') AND paid_at IS NULL AND returned_at IS NULL AND NOT is_demo`,
+  );
   const countOf = (s: OrderStatus) =>
     counts.find((c) => c.status === s)?.n ?? 0;
   const total = counts.reduce((a, c) => a + c.n, 0);
@@ -56,7 +61,8 @@ export default async function OrdersPage({
       />
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <div className="flex flex-1 gap-2 overflow-x-auto pb-1">
-          {tab("/admin/commandes", "Toutes", total, !status)}
+          {tab("/admin/commandes", "Toutes", total, !status && !unpaid)}
+          {tab("/admin/commandes?vue=a-encaisser", "À encaisser", unpaidCount, unpaid)}
           {ORDER_STATUSES.map((s) =>
             tab(
               `/admin/commandes?statut=${s}`,
@@ -78,6 +84,7 @@ export default async function OrdersPage({
           />
         </form>
       </div>
+      {orders.length > 0 && <OrdersBulkBar />}
       <Card className="overflow-x-auto">
         {orders.length > 0 && (
           <ul className="divide-y divide-line md:hidden">
@@ -117,7 +124,8 @@ export default async function OrdersPage({
           <table className="w-full min-w-[720px] text-sm max-md:hidden">
             <thead className="border-b border-line text-left text-[11.5px] uppercase tracking-wider text-muted">
               <tr>
-                <th className="px-5 py-3 font-bold">Commande</th>
+                <th className="w-10 py-3 pl-5" />
+                <th className="px-3 py-3 font-bold">Commande</th>
                 <th className="px-3 py-3 font-bold">Client</th>
                 <th className="px-3 py-3 font-bold">Ville</th>
                 <th className="px-3 py-3 text-center font-bold">Articles</th>
@@ -131,7 +139,10 @@ export default async function OrdersPage({
                   key={o.id}
                   className="group relative transition hover:bg-surface"
                 >
-                  <td className="px-5 py-3.5">
+                  <td className="relative z-10 py-3.5 pl-5">
+                    <input type="checkbox" name="ids" value={o.id} form="bulk-orders" className="size-4 accent-[var(--accent)]" aria-label={`Sélectionner ${o.number}`} />
+                  </td>
+                  <td className="px-3 py-3.5">
                     <Link
                       href={`/admin/commandes/${o.id}`}
                       className="tabular flex items-center gap-2 font-bold after:absolute after:inset-0"
@@ -154,6 +165,11 @@ export default async function OrdersPage({
                   </td>
                   <td className="px-3 py-3.5">
                     <StatusBadge status={o.status} />
+                    {o.returnedAt ? (
+                      <span className="ms-1.5 rounded bg-surface px-1.5 py-px text-[11px] font-semibold text-muted">retour</span>
+                    ) : o.paidAt ? (
+                      <span className="ms-1.5 rounded bg-emerald-50 px-1.5 py-px text-[11px] font-semibold text-success">encaissé</span>
+                    ) : null}
                   </td>
                   <td className="tabular px-5 py-3.5 text-right font-bold">
                     {formatPrice(o.total)}

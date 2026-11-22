@@ -61,8 +61,9 @@ export function NewUserForm() {
           Rôle
         </label>
         <select id="u-role" name="role" className="field" defaultValue="gestionnaire">
-          <option value="gestionnaire">Gestionnaire : commandes, produits, clients</option>
-          <option value="admin">Administrateur : tout, y compris paramètres et comptes</option>
+          <option value="gestionnaire">Gestionnaire : commandes, produits, stock, clients</option>
+          <option value="employe">Employé : commandes et stock uniquement</option>
+          <option value="admin">Administrateur : tout, y compris paramètres et accès</option>
         </select>
       </div>
       <div className="flex items-end">

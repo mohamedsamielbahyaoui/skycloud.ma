@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { normalize } from "@/lib/catalog-filter";
-import { formatPrice } from "@/lib/format";
+import { priceLabel } from "@/lib/format";
 
 export type SearchItem = { slug: string; name: string; brand: string; category: string;
   sku?: string; price: number; image: string | null };
@@ -134,7 +134,7 @@ export function SearchBox({ index, shortcuts, className = "", inputId }: { index
                         <span className="block truncate text-sm font-medium">{r.name}</span>
                         <span className="block text-xs text-muted">{r.category}</span>
                       </span>
-                      <span className="tabular text-sm font-bold">{formatPrice(r.price)}</span>
+                      <span className="tabular text-sm font-bold">{priceLabel(r.price)}</span>
                     </Link>
                   </li>
                 ))}

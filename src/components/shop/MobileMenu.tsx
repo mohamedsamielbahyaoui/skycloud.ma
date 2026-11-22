@@ -14,7 +14,7 @@ import { LangSwitch } from "./LangSwitch";
 type Cat = { slug: string; name: string; image: string | null; count: number };
 
 /** Menu mobile : tuiles de catégories illustrées (apparition en cascade), raccourcis, contact. */
-export function MobileMenu({ categories, budgetMax }: { categories: Cat[]; budgetMax: number }) {
+export function MobileMenu({ categories, budgetMax, links: custom }: { categories: Cat[]; budgetMax: number; links?: { href: string; label: string }[] }) {
   const t = useT();
   const [open, setOpen] = useState(false);
   const store = useStore();
@@ -31,9 +31,15 @@ export function MobileMenu({ categories, budgetMax }: { categories: Cat[]; budge
     };
   }, [open]);
 
+  // Liens du menu choisis dans le Studio de l'accueil (hors rayons, déjà affichés en tuiles)
+  const top = custom
+    ? custom.map((l) => ({ ...l, icon: l.href.includes("promo=1") || l.href.includes("max=") ? Tag : Sparkles }))
+    : [
+        { href: "/boutique?tri=nouveautes", label: t("Nouveautés"), icon: Sparkles },
+        { href: `/boutique?max=${budgetMax}&tri=prix-asc`, label: t("Petits prix"), icon: Tag },
+      ];
   const links = [
-    { href: "/boutique?tri=nouveautes", label: t("Nouveautés"), icon: Sparkles },
-    { href: `/boutique?max=${budgetMax}&tri=prix-asc`, label: t("Petits prix"), icon: Tag },
+    ...top,
     { href: "/favoris", label: t("Favoris"), icon: Heart },
     { href: "/compte", label: t("Mon compte"), icon: UserRound },
     { href: "/contact", label: t("Magasin et contact"), icon: MapPin },

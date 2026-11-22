@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import { requireAdmin } from "@/lib/auth";
+import { requireManager } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { Card, PageHeader } from "@/components/admin/ui";
 import { BrandLogoRow } from "@/components/admin/BrandLogoRow";
@@ -9,7 +9,7 @@ import { BrandLogoRow } from "@/components/admin/BrandLogoRow";
 export const metadata: Metadata = { title: "Marques" };
 
 export default async function BrandsPage() {
-  await requireAdmin();
+  await requireManager();
   const brands = await (await getDb()).query<{ slug: string; name: string; logo: string | null; n: number }>(
     `SELECT b.slug, b.name, b.logo, (SELECT count(*)::int FROM products p WHERE p.brand = b.slug) AS n FROM brands b ORDER BY b.name`,
   );

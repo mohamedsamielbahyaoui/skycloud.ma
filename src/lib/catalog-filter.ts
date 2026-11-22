@@ -72,6 +72,7 @@ export function listProducts(all: Product[], f: Filters, specKeys: string[] = []
   const matches = (p: Product, skip?: string) => {
     const price = effectivePrice(p);
     if (skip !== "brand" && f.brands?.length && !f.brands.includes(p.brand)) return false;
+    if ((f.min != null || f.max != null) && price <= 0) return false;
     if (f.min != null && price < f.min) return false;
     if (f.max != null && price > f.max) return false;
     if (f.inStock && p.stock <= 0) return false;
@@ -103,7 +104,7 @@ export function listProducts(all: Product[], f: Filters, specKeys: string[] = []
       values: countBy(scope.filter((p) => matches(p, `spec:${key}`)), (p) => (p.attributes[key] ? [p.attributes[key], p.attributes[key]] : null)),
     }))
     .filter((s) => s.values.length > 1);
-  const prices = scope.map(effectivePrice);
+  const prices = scope.map(effectivePrice).filter((v) => v > 0);
   const priceRange = prices.length ? { min: Math.floor(Math.min(...prices)), max: Math.ceil(Math.max(...prices)) } : null;
 
   // 3. Résultats filtrés + tri
@@ -113,7 +114,7 @@ export function listProducts(all: Product[], f: Filters, specKeys: string[] = []
   filtered.sort((a, b) => {
     switch (sort) {
       case "prix-asc":
-        return effectivePrice(a) - effectivePrice(b) || byName(a, b);
+        return (effectivePrice(a) || Infinity) - (effectivePrice(b) || Infinity) || byName(a, b);
       case "prix-desc":
         return effectivePrice(b) - effectivePrice(a) || byName(a, b);
       case "nouveautes":

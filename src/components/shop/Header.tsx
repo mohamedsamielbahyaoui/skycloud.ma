@@ -13,9 +13,12 @@ import { CartButton } from "./CartButton";
 import { MobileMenu } from "./MobileMenu";
 import { FavLink } from "./FavButton";
 import { LangSwitch } from "./LangSwitch";
+import { getHomeLayout } from "@/lib/studio";
+import { stopHomePreview } from "@/app/admin/studio-actions";
+import { Eye } from "lucide-react";
 
 export async function Header({ store }: { store: Store }) {
-  const { products, categories } = await getCatalog();
+  const [{ products, categories }, { layout, preview }] = await Promise.all([getCatalog(), getHomeLayout()]);
   const cats = categories
     .map((c) => ({ ...c, name: t(c.name), ...categoryStats(products, c.slug), image: c.image ?? products.find((p) => p.category === c.slug)?.images[0] ?? null }))
     .filter((c) => c.count > 0);
@@ -23,10 +26,20 @@ export async function Header({ store }: { store: Store }) {
   const index = products.map((p) => ({ slug: p.slug, name: p.name, brand: p.brandName, sku: p.sku, category: catName.get(p.category) ?? "", price: effectivePrice(p), image: p.images[0] ?? null }));
   const shortcuts = cats.slice(0, 6).map((c) => ({ href: `/categorie/${c.slug}`, label: c.name }));
   const { contact, identity, home } = store;
+  // Menu choisi dans le Studio de l'accueil, sinon automatique
+  const budgetHref = `/boutique?max=${home.budgetMax}&tri=prix-asc`;
+  const menu = layout.menu ?? [...cats.slice(0, 6).map((c) => ({ href: `/categorie/${c.slug}`, label: c.name })), { href: "/boutique?tri=nouveautes", label: t("Nouveautés") }, { href: budgetHref, label: t("Petits prix") }];
+  const isAuto = layout.menu === null;
   const action = "hidden h-11 items-center gap-2 rounded-full px-3 text-[13.5px] font-semibold transition-colors hover:bg-surface";
 
   return (
     <HeaderShell>
+      {preview && (
+        <form action={stopHomePreview} className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-highlight px-4 py-2 text-center text-[13px] font-semibold text-on-highlight">
+          <Eye className="size-4" /> Aperçu du brouillon : seuls vous le voyez, rien n&apos;est encore publié.
+          <button className="rounded-full bg-black/15 px-3 py-1 text-[12.5px] font-bold transition hover:bg-black/25">Quitter l&apos;aperçu</button>
+        </form>
+      )}
       {/* Bandeau : se replie au défilement */}
       <div className="grid grid-rows-[1fr] bg-dark text-white/85 max-md:hidden">
         <div className="overflow-hidden">
@@ -55,7 +68,7 @@ export async function Header({ store }: { store: Store }) {
 
       {/* Ligne principale */}
       <div className="container-x flex h-[56px] items-center gap-1.5 md:h-[74px] md:gap-6">
-        <MobileMenu categories={cats.map((c) => ({ slug: c.slug, name: c.name, image: c.image, count: c.count }))} budgetMax={home.budgetMax} />
+        <MobileMenu categories={cats.map((c) => ({ slug: c.slug, name: c.name, image: c.image, count: c.count }))} budgetMax={home.budgetMax} links={isAuto ? undefined : menu.filter((m) => !m.href.startsWith("/categorie/"))} />
         <Logo name={identity.name} src={identity.logoLight} className="h-8 md:h-[42px]" />
         <SearchBox index={index} shortcuts={shortcuts} className="hidden flex-1 md:block lg:mx-4" />
         <div className="ms-auto flex items-center gap-0.5 md:ms-0 md:gap-1">
@@ -116,20 +129,28 @@ export async function Header({ store }: { store: Store }) {
             </div>
           </div>
           <ul className="flex min-w-0 flex-1 items-center overflow-hidden ps-2">
-            {cats.slice(0, 6).map((c) => (
-              <li key={c.slug} className="shrink-0">
-                <Link href={`/categorie/${c.slug}`} className="block rounded-full px-3 py-2 text-[13.5px] font-medium text-ink/80 transition-colors hover:bg-surface hover:text-ink">
-                  {c.name}
+            {(isAuto ? menu.slice(0, -2) : menu).map((m, i) => (
+              <li key={`${m.href}-${i}`} className="shrink-0">
+                <Link
+                  href={m.href}
+                  className={`block rounded-full px-3 py-2 text-[13.5px] transition-colors ${m.href === budgetHref || m.href.includes("promo=1") ? "font-semibold text-accent-ink hover:bg-accent-soft" : "font-medium text-ink/80 hover:bg-surface hover:text-ink"}`}
+                >
+                  {m.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <Link href="/boutique?tri=nouveautes" className="hidden rounded-full px-3 py-2 text-[13.5px] font-semibold text-ink transition-colors hover:bg-surface lg:block">
-            {t("Nouveautés")}
-          </Link>
-          <Link href={`/boutique?max=${home.budgetMax}&tri=prix-asc`} className="hidden rounded-full px-3 py-2 text-[13.5px] font-semibold text-accent-ink transition-colors hover:bg-accent-soft lg:block">
-            {t("Petits prix")}
-          </Link>
+          {/* Menu automatique : Nouveautés et Petits prix restent visibles à droite, comme avant */}
+          {isAuto &&
+            menu.slice(-2).map((m) => (
+              <Link
+                key={m.href}
+                href={m.href}
+                className={`hidden rounded-full px-3 py-2 text-[13.5px] font-semibold transition-colors lg:block ${m.href === budgetHref ? "text-accent-ink hover:bg-accent-soft" : "text-ink hover:bg-surface"}`}
+              >
+                {m.label}
+              </Link>
+            ))}
         </div>
       </nav>
     </HeaderShell>

@@ -1,3 +1,5 @@
+"use client";
+import { useT } from "@/lib/i18n-client";
 import { storeConfig } from "@config/store.config";
 
 const nf = new Intl.NumberFormat("fr-FR");
@@ -11,8 +13,17 @@ const SIZES = {
   xl: ["text-[34px] md:text-[40px]", "text-[16px] md:text-[18px]"],
 } as const;
 
+const REQUEST = { sm: "text-[13px]", md: "text-[15px]", lg: "text-[19px]", xl: "text-[24px] md:text-[28px]" } as const;
+
+/** Produit sans prix affiché : on invite à demander le prix. */
+function PriceOnRequest({ size, className }: { size: keyof typeof SIZES; className: string }) {
+  const t = useT();
+  return <span className={`inline-flex font-bold leading-tight tracking-[-0.01em] ${REQUEST[size]} ${className}`}>{t("Prix sur demande")}</span>;
+}
+
 /** Prix : montant en gros, devise en petit. Les centimes ne s'affichent que s'il y en a. */
 export function Price({ value, size = "md", className = "" }: { value: number; size?: keyof typeof SIZES; className?: string }) {
+  if (value <= 0) return <PriceOnRequest size={size} className={className} />;
   const int = Math.floor(value);
   const cents = Math.round((value - int) * 100);
   const [big, small] = SIZES[size];

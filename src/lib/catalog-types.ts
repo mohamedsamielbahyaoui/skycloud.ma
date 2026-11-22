@@ -1,3 +1,47 @@
+/** Informations complémentaires d'une fiche produit (toutes facultatives). */
+export type ProductExtra = {
+  barcode?: string; // code-barres EAN
+  manufacturerRef?: string; // référence fabricant (affichée sur la fiche)
+  subcategory?: string;
+  condition?: string; // Neuf, Comme neuf, Reconditionné, Occasion…
+  warranty?: string; // ex. 6 mois
+  promoStart?: string; // AAAA-MM-JJ : promo active à partir de ce jour
+  promoEnd?: string; // AAAA-MM-JJ : promo active jusqu'à ce jour inclus
+  lowStock?: number; // seuil d'alerte (défaut 3)
+  seoTitle?: string;
+  seoDescription?: string;
+  nameAr?: string;
+  nameEn?: string;
+  shortAr?: string;
+  shortEn?: string;
+  descriptionAr?: string;
+  descriptionEn?: string;
+  cutout?: string; // image détourée (bannière d'accueil)
+};
+
+export const CONDITIONS = ["Neuf", "Neuf, jamais utilisé", "Comme neuf", "Parfait état", "Très bon état", "Reconditionné", "Occasion"] as const;
+export const WARRANTIES = ["", "1 mois", "3 mois", "4 mois", "6 mois", "1 an", "2 ans"] as const;
+
+/** La promo est-elle en cours aujourd'hui (dates incluses) ? Sans date : toujours. */
+export function promoActive(extra: ProductExtra | undefined, now = new Date()) {
+  const day = now.toISOString().slice(0, 10);
+  if (extra?.promoStart && day < extra.promoStart) return false;
+  if (extra?.promoEnd && day > extra.promoEnd) return false;
+  return true;
+}
+
+/** Éléments manquants d'une fiche (bandeau « Fiche à compléter »). */
+export function missingInfo(p: Pick<Product, "images" | "shortDescription" | "description" | "price" | "extra" | "attributes">) {
+  const out: string[] = [];
+  if (!p.images.length) out.push("Aucune photo");
+  if (!p.shortDescription.trim()) out.push("Description courte manquante");
+  if (!p.description.trim()) out.push("Description manquante");
+  if (!Object.keys(p.attributes).length) out.push("Caractéristiques manquantes");
+  if (!p.extra.warranty) out.push("Garantie non renseignée");
+  if (!p.extra.condition && !p.attributes["État"]) out.push("État non renseigné");
+  return out;
+}
+
 export type Product = {
   id: number;
   slug: string;
@@ -18,13 +62,18 @@ export type Product = {
   featured: boolean;
   active: boolean;
   createdAt: string;
+  extra: ProductExtra;
 };
 
-export type Category = { slug: string; name: string; image: string | null; position: number; specKeys: string[]; active: boolean };
+export type CategorySeo = { title?: string; description?: string; intro?: string };
+export type Category = { slug: string; name: string; image: string | null; position: number; specKeys: string[]; active: boolean; seo: CategorySeo };
 export type Brand = { slug: string; name: string; logo?: string | null };
 
 export const effectivePrice = (p: Pick<Product, "price" | "promoPrice">) =>
   p.promoPrice != null && p.promoPrice < p.price ? p.promoPrice : p.price;
+
+/** Prix à 0 : « Prix sur demande » (pas de vente en ligne pour ce produit). */
+export const onRequest = (p: Pick<Product, "price" | "promoPrice">) => effectivePrice(p) <= 0;
 
 export const discountPercent = (p: Pick<Product, "price" | "promoPrice">) =>
   p.promoPrice != null && p.promoPrice < p.price ? Math.round((1 - p.promoPrice / p.price) * 100) : 0;

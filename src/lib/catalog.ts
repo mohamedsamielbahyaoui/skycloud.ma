@@ -1,7 +1,7 @@
 /** Lecture du catalogue depuis la base (mise en cache, invalidée par le back-office). */
 import { unstable_cache } from "next/cache";
 import { fromCents, getDb, type Query } from "./db";
-import type { Brand, Category, Product } from "./catalog-types";
+import { promoActive, type Brand, type Category, type CategorySeo, type Product, type ProductExtra } from "./catalog-types";
 
 export * from "./catalog-types";
 
@@ -25,6 +25,7 @@ type ProductRow = {
   featured: boolean;
   active: boolean;
   created_at: Date | string;
+  extra: ProductExtra | null;
 };
 
 export const PRODUCT_SELECT = `SELECT p.*, b.name AS brand_name FROM products p LEFT JOIN brands b ON b.slug = p.brand`;
@@ -50,10 +51,11 @@ export function mapProduct(r: ProductRow): Product {
     featured: r.featured,
     active: r.active,
     createdAt: new Date(r.created_at).toISOString(),
+    extra: r.extra ?? {},
   };
 }
 
-type CategoryRow = { slug: string; name: string; image: string | null; position: number; spec_keys: string[]; active: boolean };
+type CategoryRow = { slug: string; name: string; image: string | null; position: number; spec_keys: string[]; active: boolean; seo: CategorySeo | null };
 export const mapCategory = (r: CategoryRow): Category => ({
   slug: r.slug,
   name: r.name,
@@ -61,6 +63,7 @@ export const mapCategory = (r: CategoryRow): Category => ({
   position: r.position,
   specKeys: r.spec_keys ?? [],
   active: r.active,
+  seo: r.seo ?? {},
 });
 
 export async function fetchProducts(q: Query, where = "", params: unknown[] = []) {
@@ -81,10 +84,12 @@ export const getCatalog = unstable_cache(
       fetchCategories(db.query),
       db.query<Brand>(`SELECT slug, name, logo FROM brands ORDER BY name`),
     ]);
-    return { products, categories: categories.filter((c) => c.active), brands };
+    // Boutique : une promo programmée n'apparaît qu'entre ses dates
+    const live = products.map((p) => (p.promoPrice != null && !promoActive(p.extra) ? { ...p, promoPrice: null } : p));
+    return { products: live, categories: categories.filter((c) => c.active), brands };
   },
   ["catalog"],
-  { tags: ["catalog"] },
+  { tags: ["catalog"], revalidate: 600 },
 );
 
 export async function getProductBySlug(slug: string) {

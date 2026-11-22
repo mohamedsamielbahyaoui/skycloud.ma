@@ -1179,5 +1179,185 @@ export const DICT: Record<string, { en: string; ar: string }> = {
   "État :": {
     "en": "Condition:",
     "ar": "الحالة:"
+  },
+  "Prix sur demande": {
+    "en": "Price on request",
+    "ar": "السعر عند الطلب"
+  },
+  "Demander le prix sur WhatsApp": {
+    "en": "Ask for the price on WhatsApp",
+    "ar": "اطلب السعر عبر واتساب"
+  },
+  "Garantie magasin": {
+    "en": "Store warranty",
+    "ar": "ضمان المتجر"
+  },
+  "Service après-vente assuré par le magasin.": {
+    "en": "After-sales service provided by the store.",
+    "ar": "خدمة ما بعد البيع يضمنها المتجر."
+  },
+  "Service après-vente (SAV)": {
+    "en": "After-sales service",
+    "ar": "خدمة ما بعد البيع"
+  },
+  "Bureautique & Pro": {
+    "en": "Office & Business",
+    "ar": "مكتبية واحترافية"
+  },
+  "Gamer & Graphisme": {
+    "en": "Gaming & Design",
+    "ar": "ألعاب وتصميم"
+  },
+  "Tactiles & x360": {
+    "en": "Touchscreen & x360",
+    "ar": "شاشة لمس وقابلة للطي"
+  },
+  "Ultraportables": {
+    "en": "Ultraportables",
+    "ar": "حواسيب خفيفة"
+  },
+  "Petits budgets : moins de {price}": {
+    "en": "Small budgets: under {price}",
+    "ar": "ميزانيات صغيرة: أقل من {price}"
+  },
+  "Votre partenaire informatique au Maroc": {
+    "en": "Your computer partner in Morocco",
+    "ar": "شريككم في المعلوميات بالمغرب"
+  },
+  "PC portables HP, Dell, Lenovo, Asus et Acer, livrés partout au Maroc": {
+    "en": "HP, Dell, Lenovo, Asus and Acer laptops, delivered across Morocco",
+    "ar": "حواسيب محمولة HP وDell وLenovo وAsus وAcer، مع التوصيل إلى جميع أنحاء المغرب"
+  },
+  "Garantie magasin et service après-vente": {
+    "en": "Store warranty and after-sales service",
+    "ar": "ضمان المتجر وخدمة ما بعد البيع"
+  },
+  "Processeur": {
+    "en": "Processor",
+    "ar": "المعالج"
+  },
+  "Mémoire vive": {
+    "en": "Memory (RAM)",
+    "ar": "الذاكرة العشوائية"
+  },
+  "Stockage": {
+    "en": "Storage",
+    "ar": "التخزين"
+  },
+  "Écran": {
+    "en": "Screen",
+    "ar": "الشاشة"
+  },
+  "Petits budgets": {
+    "en": "Small budgets",
+    "ar": "ميزانيات صغيرة"
+  },
+  "Garantie :": {
+    "en": "Warranty:",
+    "ar": "الضمان:"
+  },
+  "Réf. fabricant :": {
+    "en": "Manufacturer ref.:",
+    "ar": "مرجع المصنع:"
+  },
+  "Questions fréquentes": {
+    "en": "Frequently asked questions",
+    "ar": "الأسئلة الشائعة"
+  },
+  "Réseaux sociaux": {
+    "en": "Social networks",
+    "ar": "شبكات التواصل الاجتماعي"
+  },
+  "Code de réduction": {
+    "en": "Discount code",
+    "ar": "رمز التخفيض"
+  },
+  "Code": {
+    "en": "Code",
+    "ar": "الرمز"
+  },
+  "Retirer": {
+    "en": "Remove",
+    "ar": "إزالة"
+  },
+  "J'accepte de recevoir les offres et nouveautés du magasin (WhatsApp ou SMS). Modifiable à tout moment.": {
+    "en": "I agree to receive the store's offers and news (WhatsApp or SMS). You can change this at any time.",
+    "ar": "أوافق على تلقي عروض ومستجدات المتجر (واتساب أو رسائل قصيرة). يمكن تغيير ذلك في أي وقت."
+  },
+  "Votre demande de suppression est enregistrée : le magasin la traite rapidement.": {
+    "en": "Your deletion request has been recorded: the store will process it shortly.",
+    "ar": "تم تسجيل طلب الحذف: سيعالجه المتجر قريباً."
+  },
+  "Demander la suppression de mon compte": {
+    "en": "Request deletion of my account",
+    "ar": "طلب حذف حسابي"
+  },
+  "Conformément à la loi 09-08, vous pouvez demander la suppression de votre compte et de vos données. Les factures et commandes nécessaires à nos obligations légales sont conservées.": {
+    "en": "Under Law 09-08, you can request deletion of your account and data. Invoices and orders required for our legal obligations are kept.",
+    "ar": "وفقاً للقانون 09-08، يمكنك طلب حذف حسابك وبياناتك. نحتفظ بالفواتير والطلبات الضرورية لالتزاماتنا القانونية."
+  },
+  "Motif (facultatif)": {
+    "en": "Reason (optional)",
+    "ar": "السبب (اختياري)"
+  },
+  "Envoyer la demande": {
+    "en": "Send the request",
+    "ar": "إرسال الطلب"
+  },
+  "Mes données": {
+    "en": "My data",
+    "ar": "بياناتي"
+  },
+  "Écrivez-nous": {
+    "en": "Write to us",
+    "ar": "راسلونا"
+  },
+  "Une question sur un produit, sa disponibilité, la garantie ? Laissez-nous un message : nous vous répondons par téléphone, WhatsApp ou e-mail.": {
+    "en": "A question about a product, its availability, the warranty? Leave us a message: we reply by phone, WhatsApp or e-mail.",
+    "ar": "سؤال عن منتج أو توفره أو الضمان؟ اترك لنا رسالة: نرد عليك بالهاتف أو واتساب أو البريد الإلكتروني."
+  },
+  "Sujet": {
+    "en": "Subject",
+    "ar": "الموضوع"
+  },
+  "Ex. Disponibilité d'un produit, compatibilité, garantie…": {
+    "en": "E.g. product availability, compatibility, warranty…",
+    "ar": "مثال: توفر منتج، التوافق، الضمان…"
+  },
+  "Votre message": {
+    "en": "Your message",
+    "ar": "رسالتك"
+  },
+  "Envoyer le message": {
+    "en": "Send the message",
+    "ar": "إرسال الرسالة"
+  },
+  "facultatif": {
+    "en": "optional",
+    "ar": "اختياري"
+  },
+  "Suivez-nous": {
+    "en": "Follow us",
+    "ar": "تابعونا"
+  },
+  "Merci ! Votre message est bien envoyé. Nous vous répondons rapidement.": {
+    "en": "Thank you! Your message has been sent. We will reply shortly.",
+    "ar": "شكراً! تم إرسال رسالتك. سنرد عليك قريباً."
+  },
+  "Indiquez votre nom.": {
+    "en": "Please enter your name.",
+    "ar": "يرجى إدخال اسمك."
+  },
+  "Votre message est un peu court.": {
+    "en": "Your message is a little short.",
+    "ar": "رسالتك قصيرة بعض الشيء."
+  },
+  "Indiquez un téléphone ou un e-mail pour qu'on vous réponde.": {
+    "en": "Give a phone number or e-mail so we can reply.",
+    "ar": "أدخل رقم هاتف أو بريداً إلكترونياً لنتمكن من الرد."
+  },
+  "Adresse e-mail invalide.": {
+    "en": "Invalid e-mail address.",
+    "ar": "بريد إلكتروني غير صالح."
   }
 };
