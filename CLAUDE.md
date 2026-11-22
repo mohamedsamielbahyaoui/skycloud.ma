@@ -1,5 +1,11 @@
 # Master Template e-commerce — consignes pour Claude
 
+## 🏪 Ce dépôt = la boutique Nabil Store (à lire en premier)
+- Site en ligne : https://nabil-store-ma.vercel.app · back-office `/admin` · projet Vercel `nabil-store` (équipe DIGITEX, scope `digitex4`).
+- État complet, historique et reste à faire : **`docs/NABIL-STORE.md`**.
+- Commandes fictives (420, déjà en ligne) : `data/demo/` (JSON + CSV), rechargeables avec `npm run demo:import`.
+- Ne jamais écrire d'identifiant ou de mot de passe dans le dépôt.
+
 - Langue : répondre en français, avec grands titres et emojis, explications claires.
 - Économie de tokens : pas d'audit exhaustif, pas d'agents parallèles, travailler par étapes validées.
 - Personnalisation boutique : back-office `/admin/parametres` ; valeurs de départ dans `config/store.config.ts` ; catalogue de départ `catalog/data/*.json`.

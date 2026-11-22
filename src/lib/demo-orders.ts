@@ -156,3 +156,103 @@ export async function seedDemoOrders(db: Db, zones: ShippingZone[], opts: { coun
     return inserted.length;
   });
 }
+
+/* ───────── Instantané : exporter / recharger les commandes générées (fichier data/demo/commandes-fictives.json) ───────── */
+
+export type DemoOrderSnapshot = {
+  number: string;
+  status: string;
+  customerName: string;
+  phone: string;
+  city: string;
+  address: string;
+  zoneId: string;
+  zoneName: string;
+  subtotal: number;
+  shipping: number;
+  total: number;
+  createdAt: string;
+  updatedAt: string;
+  paidAt: string | null;
+  items: { slug: string; name: string; image: string | null; unitPrice: number; qty: number }[];
+};
+
+/** Commandes générées uniquement (jamais celles des visiteurs), avec leurs articles. */
+export async function exportDemoSeed(q: Query): Promise<DemoOrderSnapshot[]> {
+  const orders = await q<{ id: number; number: string; status: string; customer_name: string; phone: string; city: string; address: string; zone_id: string; zone_name: string; subtotal_cents: number; shipping_cents: number; total_cents: number; created_at: Date | string; updated_at: Date | string; paid_at: Date | string | null }>(
+    `SELECT id, number, status, customer_name, phone, city, address, zone_id, zone_name, subtotal_cents, shipping_cents, total_cents, created_at, updated_at, paid_at
+     FROM orders WHERE is_demo AND request_id LIKE '${DEMO_SEED_PREFIX}%' ORDER BY created_at`,
+  );
+  const items = await q<{ order_id: number; slug: string; name: string; image: string | null; unit_price_cents: number; qty: number }>(
+    `SELECT i.order_id, i.slug, i.name, i.image, i.unit_price_cents, i.qty FROM order_items i JOIN orders o ON o.id = i.order_id
+     WHERE o.is_demo AND o.request_id LIKE '${DEMO_SEED_PREFIX}%' ORDER BY i.id`,
+  );
+  const iso = (v: Date | string) => new Date(v).toISOString();
+  return orders.map((o) => ({
+    number: o.number,
+    status: o.status,
+    customerName: o.customer_name,
+    phone: o.phone,
+    city: o.city,
+    address: o.address,
+    zoneId: o.zone_id,
+    zoneName: o.zone_name,
+    subtotal: o.subtotal_cents / 100,
+    shipping: o.shipping_cents / 100,
+    total: o.total_cents / 100,
+    createdAt: iso(o.created_at),
+    updatedAt: iso(o.updated_at),
+    paidAt: o.paid_at ? iso(o.paid_at) : null,
+    items: items.filter((i) => i.order_id === o.id).map((i) => ({ slug: i.slug, name: i.name, image: i.image, unitPrice: i.unit_price_cents / 100, qty: i.qty })),
+  }));
+}
+
+/**
+ * Recharge un instantané (mêmes dates, statuts, clients et articles). Les produits sont retrouvés par leur slug ;
+ * le stock n'est pas modifié. `replace` retire d'abord les commandes générées déjà présentes.
+ */
+export async function importDemoSeed(db: Db, orders: DemoOrderSnapshot[], opts: { replace?: boolean } = {}) {
+  if (!orders.length) return 0;
+  if (opts.replace) await clearDemoSeed(db);
+  return db.tx(async (q) => {
+    const ids = new Map((await q<{ id: number; slug: string }>(`SELECT id, slug FROM products`)).map((p) => [p.slug, p.id]));
+    const cents = (v: number) => Math.round(v * 100);
+    let n = 0;
+    // Par paquets de 100 commandes : une requête pour les commandes, une pour leurs articles
+    for (let start = 0; start < orders.length; start += 100) {
+      const chunk = orders.slice(start, start + 100);
+      const params: unknown[] = [];
+      const keys = chunk.map(() => `${DEMO_SEED_PREFIX}${randomBytes(9).toString("hex")}`);
+      const values = chunk.map((o, k) => {
+        const row = [randomBytes(18).toString("base64url"), o.status, o.customerName, o.phone, o.city, o.address, o.zoneId, o.zoneName, cents(o.subtotal), cents(o.shipping), cents(o.total), keys[k], o.createdAt, o.updatedAt, o.paidAt];
+        const base = params.length;
+        params.push(...row);
+        return `(${row.map((_, j) => `$${base + j + 1}`).join(",")}, true)`;
+      });
+      const inserted = await q<{ id: number; request_id: string }>(
+        `INSERT INTO orders (public_token, status, customer_name, phone, city, address, zone_id, zone_name, subtotal_cents, shipping_cents, total_cents,
+                             request_id, created_at, updated_at, paid_at, is_demo)
+         VALUES ${values.join(",")} RETURNING id, request_id`,
+        params,
+      );
+      const idOf = new Map(inserted.map((r) => [r.request_id, r.id]));
+      const itemParams: unknown[] = [];
+      const itemValues: string[] = [];
+      chunk.forEach((o, k) => {
+        for (const it of o.items) {
+          const row = [idOf.get(keys[k]), ids.get(it.slug) ?? null, it.slug, it.name, it.image, cents(it.unitPrice), it.qty];
+          const base = itemParams.length;
+          itemParams.push(...row);
+          itemValues.push(`(${row.map((_, j) => `$${base + j + 1}`).join(",")})`);
+        }
+      });
+      if (itemValues.length) await q(`INSERT INTO order_items (order_id, product_id, slug, name, image, unit_price_cents, qty) VALUES ${itemValues.join(",")}`, itemParams);
+      n += inserted.length;
+    }
+    await q(
+      `UPDATE orders SET number = 'C' || to_char(created_at, 'YYMM') || '-' || lpad(id::text, 5, '0')
+       WHERE number IS NULL AND request_id LIKE '${DEMO_SEED_PREFIX}%'`,
+    );
+    return n;
+  });
+}

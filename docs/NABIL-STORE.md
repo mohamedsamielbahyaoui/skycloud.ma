@@ -36,10 +36,14 @@ Les nouvelles tables sont ajoutées automatiquement au déploiement (aucune donn
 - Générateur de commandes fictives (encart « Données de démonstration » en bas du tableau de bord, mode démo +
   rôle Administrateur) : 420 commandes sur 8 mois, marquées « Fictive », sans toucher au stock ; bouton « Tout supprimer ».
 - En ligne : 420 commandes fictives générées. Avant l'ouverture réelle : « Tout supprimer », puis `STORE_DEMO_MODE=false` sur Vercel.
+- Copie dans le dépôt : `data/demo/commandes-fictives.json` (+ `.csv`), rechargeable avec `npm run demo:import`
+  (export depuis le site : `/admin/export/demo`, connecté). Voir `data/demo/README.md`.
 - Code : `src/lib/demo-orders.ts`, `src/lib/analytics.ts`, `src/components/admin/charts.tsx`, `src/components/admin/TrendChart.tsx`.
 
 ## Où se trouve quoi
-- Code : ce dépôt. Base de données : Neon `nabil-store-db` (produits, commandes, comptes). Site : projet Vercel `nabil-store`.
+- Code : ce dépôt, branche `main` (version à jour). Base de données : Neon `nabil-store-db` (produits, commandes, comptes).
+  Site : projet Vercel `nabil-store`, publié avec `vercel deploy --prod` (voir CLAUDE.md).
+- Catalogue de départ : `catalog/data/*.json` · commandes fictives : `data/demo/`.
 - Identifiants et secrets : jamais dans le dépôt (variables Vercel « sensibles »).
 
 ## Reste à faire (cahier des charges)

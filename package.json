@@ -10,6 +10,7 @@
     "test": "vitest run",
     "db:setup": "tsx scripts/db-setup.ts",
     "admin:create": "tsx scripts/create-admin.ts",
+    "demo:import": "tsx scripts/demo-orders-import.ts",
     "catalog:import": "node scripts/import-catalog.mjs",
     "store:create": "node scripts/create-store.mjs",
     "zip": "node scripts/make-zip.mjs",

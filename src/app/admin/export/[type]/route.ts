@@ -2,12 +2,20 @@ import { getAdmin } from "@/lib/auth";
 import { getDb, fromCents } from "@/lib/db";
 import { toCsv } from "@/lib/csv";
 import { STATUS_LABELS, type OrderStatus } from "@/lib/order-status";
+import { exportDemoSeed } from "@/lib/demo-orders";
 
 /** Exports CSV du back-office (produits, commandes, clients). Session administrateur obligatoire. */
 export async function GET(_req: Request, { params }: { params: Promise<{ type: string }> }) {
   if (!(await getAdmin())) return new Response("Non autorisé", { status: 401 });
   const { type } = await params;
   const db = await getDb();
+  // Instantané des commandes de démonstration générées (JSON, rechargeable avec « npm run demo:import »)
+  if (type === "demo") {
+    const orders = await exportDemoSeed(db.query);
+    return new Response(JSON.stringify({ format: "commandes-fictives/1", exportedAt: new Date().toISOString(), count: orders.length, orders }, null, 1), {
+      headers: { "Content-Type": "application/json; charset=utf-8", "Content-Disposition": `attachment; filename="commandes-fictives.json"`, "Cache-Control": "no-store" },
+    });
+  }
   let rows: (string | number | boolean | null)[][];
 
   if (type === "produits") {

@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { openPglite, type Db } from "@/lib/db";
 import { setupDatabase } from "@/lib/db-setup";
-import { clearDemoSeed, countDemoSeed, seedDemoOrders } from "@/lib/demo-orders";
+import { clearDemoSeed, countDemoSeed, exportDemoSeed, importDemoSeed, seedDemoOrders } from "@/lib/demo-orders";
 import { salesStats } from "@/lib/analytics";
 
 const zones = [
@@ -45,6 +45,18 @@ describe("commandes de démonstration", () => {
     const year = await salesStats(db.query, 365, { includeDemo: true });
     expect(year.granularity).toBe("week");
     expect(year.series.reduce((a, p) => a + p.orders, 0)).toBe(year.byDay.reduce((a, d) => a + d.orders, 0));
+  });
+
+  it("exporte puis recharge un instantané identique (aller-retour)", async () => {
+    const snap = await exportDemoSeed(db.query);
+    expect(snap).toHaveLength(60);
+    const before = await stockSum();
+    expect(await importDemoSeed(db, snap, { replace: true })).toBe(60);
+    expect(await stockSum()).toBe(before);
+    const again = await exportDemoSeed(db.query);
+    // Les numéros changent (nouveaux identifiants) ; tout le reste doit être identique
+    const strip = (s: typeof snap) => s.map((o) => ({ ...o, number: "" }));
+    expect(strip(again)).toEqual(strip(snap));
   });
 
   it("supprime uniquement les commandes générées", async () => {
