@@ -2,109 +2,25 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, MapPin, Phone, StickyNote } from "lucide-react";
+import { ArrowLeft, MapPin, Phone, Printer, StickyNote } from "lucide-react";
 import { getDb } from "@/lib/db";
 import { getOrder } from "@/lib/orders";
 import { formatDate, formatPrice, telLink, whatsappUrl } from "@/lib/format";
 import { WhatsAppIcon } from "@/components/Icon";
 import { Card, DemoTag, StatusBadge } from "@/components/admin/ui";
-import { OrderStatusControl, PrintButton } from "@/components/admin/OrderStatusControl";
+import { OrderStatusControl } from "@/components/admin/OrderStatusControl";
 import { OrderMoney, OrderNote } from "@/components/admin/OrderTools";
-import { getStore } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Commande" };
 
 export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {
   const id = Number((await params).id);
   if (!Number.isInteger(id)) notFound();
-  const [order, store] = await Promise.all([getOrder((await getDb()).query, "id", id), getStore()]);
+  const order = await getOrder((await getDb()).query, "id", id);
   if (!order) notFound();
-  const biz = store.contact.business ?? {};
   const wa = `212${order.phone.slice(1)}`;
   return (
     <>
-      {/* ───── Bon de commande imprimable (n'apparaît qu'à l'impression) ───── */}
-      <div className="hidden text-[12.5px] text-black print:block">
-        <div className="flex items-start justify-between gap-6 border-b-2 border-black pb-4">
-          <div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            {store.identity.logoLight ? <img src={store.identity.logoLight} alt={store.identity.name} className="h-14 w-auto" /> : <p className="text-xl font-extrabold">{store.identity.name}</p>}
-            <p className="mt-2 leading-snug">
-              {biz.company || store.identity.name}
-              {store.contact.address && <><br />{store.contact.address}</>}
-              {store.contact.phone && <><br />Tél. {store.contact.phone}</>}
-              {store.contact.email && <><br />{store.contact.email}</>}
-            </p>
-          </div>
-          <div className="text-right">
-            <p className="text-xl font-extrabold">Bon de commande</p>
-            <p className="tabular mt-1 text-base font-bold">{order.number}</p>
-            <p>{formatDate(order.createdAt)}</p>
-          </div>
-        </div>
-        <div className="mt-4 grid grid-cols-2 gap-6">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider">Client</p>
-            <p className="mt-1 font-bold">{order.customerName}</p>
-            <p className="tabular">{order.phone}</p>
-            <p>
-              {order.address}, {order.city}
-            </p>
-            {order.note && <p className="mt-1 italic">Remarque : {order.note}</p>}
-          </div>
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider">Livraison</p>
-            <p className="mt-1">{order.zoneName}</p>
-            <p>Paiement à la livraison, en espèces</p>
-          </div>
-        </div>
-        <table className="mt-5 w-full border-collapse">
-          <thead>
-            <tr className="border-y border-black text-left">
-              <th className="py-2">Article</th>
-              <th className="py-2 text-center">Qté</th>
-              <th className="py-2 text-right">Prix unitaire</th>
-              <th className="py-2 text-right">Total</th>
-            </tr>
-          </thead>
-          <tbody>
-            {order.items.map((it) => (
-              <tr key={it.slug} className="border-b border-black/20">
-                <td className="py-2 pr-3">{it.name}</td>
-                <td className="tabular py-2 text-center">{it.qty}</td>
-                <td className="tabular py-2 text-right">{formatPrice(it.unitPrice)}</td>
-                <td className="tabular py-2 text-right">{formatPrice(it.unitPrice * it.qty)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <div className="ml-auto mt-3 w-64 space-y-1">
-          <p className="flex justify-between">
-            <span>Sous-total</span> <span className="tabular">{formatPrice(order.subtotal)}</span>
-          </p>
-          <p className="flex justify-between">
-            <span>Livraison</span> <span className="tabular">{order.shipping === 0 ? "Offerte" : formatPrice(order.shipping)}</span>
-          </p>
-          {order.discount > 0 && (
-            <p className="flex justify-between">
-              <span>Réduction ({order.promoCode})</span> <span className="tabular">−{formatPrice(order.discount)}</span>
-            </p>
-          )}
-          <p className="flex justify-between border-t-2 border-black pt-1.5 text-base font-extrabold">
-            <span>Total à payer</span> <span className="tabular">{formatPrice(order.total)}</span>
-          </p>
-        </div>
-        <div className="mt-12 grid grid-cols-2 gap-10">
-          <p className="border-t border-black pt-1.5">Signature du livreur</p>
-          <p className="border-t border-black pt-1.5">Signature du client</p>
-        </div>
-        {(biz.company || biz.ice || biz.rc || biz.taxId) && (
-          <p className="mt-10 border-t border-black/30 pt-2 text-center text-[10.5px]">
-            {[biz.company, biz.ice && `ICE ${biz.ice}`, biz.rc && `RC ${biz.rc}`, biz.taxId && `IF ${biz.taxId}`].filter(Boolean).join(" · ")}
-          </p>
-        )}
-      </div>
-
       <div className="print:hidden">
       <Link href="/admin/commandes" className="mb-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-muted hover:text-ink print:hidden">
         <ArrowLeft className="size-4" /> Toutes les commandes
@@ -116,7 +32,9 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
           </h1>
           <p className="mt-1 text-sm text-muted">Passée le {formatDate(order.createdAt)}</p>
         </div>
-        <PrintButton label="Bon de commande" />
+        <a href={`/admin/bon/${order.id}?print=1`} target="_blank" rel="noopener" className="inline-flex h-10 items-center gap-2 rounded-btn bg-white px-4 text-[13.5px] font-semibold ring-1 ring-line transition hover:ring-ink/40">
+          <Printer className="size-4" /> Bon de commande
+        </a>
       </div>
 
       {order.isDemo && <p className="mb-5 rounded-btn bg-highlight-soft px-4 py-3 text-sm font-medium">Commande fictive passée sur le site de démonstration : ne pas préparer ni expédier.</p>}

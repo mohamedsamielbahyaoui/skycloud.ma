@@ -72,7 +72,9 @@ const errors = [];
   check(true, "téléphone invalide refusé");
   await page.fill("#phone", "06 12 34 56 78");
   await page.check('input[name="cgv"]');
-  check(await page.locator("text=988").first().isVisible(), "total avec livraison : 958 + 30 = 988 DH");
+  // Frais de la 1re zone : ceux de la boutique (config/store.overrides.json), sinon ceux du modèle (30 DH)
+  const fee = JSON.parse(fs.readFileSync("config/store.overrides.json", "utf8")).defaults?.commerce?.shippingZones?.[0]?.fee ?? 30;
+  check(await page.locator(`text=${958 + fee}`).first().isVisible(), `total avec livraison : 958 + ${fee} = ${958 + fee} DH`);
   await shot(page, "m-commande", true);
   await page.click('button:has-text("Confirmer ma commande")');
   await page.waitForURL("**/commande/confirmation/**", { timeout: 30000 });
