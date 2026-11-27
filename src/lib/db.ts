@@ -56,8 +56,28 @@ export async function applySchema(db: Db) {
 type Global = { __storeDb?: Promise<Db> };
 const g = globalThis as Global;
 
+/**
+ * Cloudflare Workers : une connexion ne peut pas servir à deux requêtes différentes.
+ * On en ouvre donc une par requête (clé : le contexte d'exécution de la requête), partagée
+ * par toutes les lectures de cette requête.
+ */
+const onWorkers = typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers";
+const perRequest = new WeakMap<object, Promise<Db>>();
+
+async function requestDb(url: string): Promise<Db> {
+  const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+  const { ctx } = await getCloudflareContext({ async: true });
+  let db = perRequest.get(ctx);
+  if (!db) {
+    db = openPostgres(url);
+    perRequest.set(ctx, db); // les sockets sont fermés par Cloudflare à la fin de la requête
+  }
+  return db;
+}
+
 /** Connexion unique par processus (survit au rechargement à chaud en développement). */
 export function getDb(): Promise<Db> {
+  if (onWorkers && process.env.DATABASE_URL) return requestDb(process.env.DATABASE_URL);
   g.__storeDb ??= (async () => {
     const url = process.env.DATABASE_URL;
     if (url) return openPostgres(url);

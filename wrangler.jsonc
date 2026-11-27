@@ -1,0 +1,13 @@
+{
+  // Hébergement Cloudflare Workers via OpenNext (voir docs/CLOUDFLARE.md)
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sky-cloud",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Optimisation des images de next/image (Cloudflare Images)
+  "images": { "binding": "IMAGES" },
+  "observability": { "enabled": true },
+  "upload_source_maps": true
+}

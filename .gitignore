@@ -46,3 +46,8 @@ next-env.d.ts
 .data
 dist
 backups
+
+# Cloudflare (OpenNext / Wrangler)
+.open-next
+.wrangler
+.dev.vars*
