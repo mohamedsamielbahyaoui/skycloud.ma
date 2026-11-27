@@ -79,7 +79,10 @@ export type StoreSettings = {
  * store.overrides.json : écrit par « npm run store:create » pour une nouvelle boutique
  * (nom, couleurs, domaine…). Vide dans le modèle maître.
  */
-type Overrides = { demoMode?: boolean; domain?: string; defaults?: { [K in keyof StoreSettings]?: Partial<StoreSettings[K]> } };
+/** Devis : durée de validité et remises pour les grosses commandes (paliers sur le sous-total, en %). */
+export type QuoteSettings = { validityDays: number; discounts: { min: number; pct: number }[] };
+
+type Overrides = { demoMode?: boolean; domain?: string; quotes?: Partial<QuoteSettings>; defaults?: { [K in keyof StoreSettings]?: Partial<StoreSettings[K]> } };
 const overrides = overridesJson as Overrides;
 
 const base = {
@@ -91,6 +94,8 @@ const base = {
   demoMode: true,
   currency: "DH",
   domain: "modele-boutique.vercel.app",
+  /** Devis téléchargeables depuis le panier (/devis). Aucune remise dans le modèle. */
+  quotes: { validityDays: 15, discounts: [] } as QuoteSettings,
 
   /* Modèle neutre : aucune information d'un vrai magasin. Les infos de chaque boutique se saisissent
      dans config/store.overrides.json (voir docs/NOUVEAU-MAGASIN.md) ou dans le back-office (Paramètres). */
@@ -189,5 +194,6 @@ export const storeConfig = {
   ...base,
   demoMode: overrides.demoMode ?? base.demoMode,
   domain: overrides.domain ?? base.domain,
+  quotes: { ...base.quotes, ...overrides.quotes } as QuoteSettings,
   defaults: withOverrides(base.defaults),
 };

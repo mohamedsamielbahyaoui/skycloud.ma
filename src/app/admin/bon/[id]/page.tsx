@@ -88,9 +88,9 @@ export default async function BonDeCommande({ params, searchParams }: Props) {
           <thead>
             <tr className="border-b border-line text-left text-[11px] font-bold uppercase tracking-[0.12em] text-muted">
               <th className="py-2.5 pr-3">Article</th>
-              <th className="py-2.5 text-center">Qté</th>
-              <th className="py-2.5 text-right">Prix unitaire</th>
-              <th className="py-2.5 text-right">Total</th>
+              <th className="whitespace-nowrap px-3 py-2.5 text-center">Qté</th>
+              <th className="whitespace-nowrap py-2.5 pl-4 text-right">Prix unitaire</th>
+              <th className="whitespace-nowrap py-2.5 pl-4 text-right">Total</th>
             </tr>
           </thead>
           <tbody>
@@ -98,11 +98,11 @@ export default async function BonDeCommande({ params, searchParams }: Props) {
               <tr key={it.slug} className="border-b border-line align-top">
                 <td className="py-3 pr-3">
                   <p className="font-medium">{it.name}</p>
-                  {skus.get(it.slug) && <p className="mt-0.5 text-[11px] text-muted">{skus.get(it.slug)}</p>}
+                  {skus.get(it.slug) && <p className="mt-0.5 break-all text-[11px] text-muted">{skus.get(it.slug)}</p>}
                 </td>
-                <td className="tabular py-3 text-center">{it.qty}</td>
-                <td className="tabular py-3 text-right">{formatPrice(it.unitPrice)}</td>
-                <td className="tabular py-3 text-right font-medium">{formatPrice(it.unitPrice * it.qty)}</td>
+                <td className="tabular px-3 py-3 text-center">{it.qty}</td>
+                <td className="tabular whitespace-nowrap py-3 pl-4 text-right">{formatPrice(it.unitPrice)}</td>
+                <td className="tabular whitespace-nowrap py-3 pl-4 text-right font-medium">{formatPrice(it.unitPrice * it.qty)}</td>
               </tr>
             ))}
           </tbody>

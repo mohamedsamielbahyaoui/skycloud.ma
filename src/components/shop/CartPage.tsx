@@ -4,7 +4,7 @@ import { useT } from "@/lib/i18n-client";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Info, ShoppingBag, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, FileText, Info, ShoppingBag, Trash2 } from "lucide-react";
 import { refreshCart } from "@/app/actions/cart";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
@@ -140,6 +140,9 @@ export function CartPage() {
           </div>
           <Link href="/commande" className="btn btn-primary mt-4 h-[54px] w-full text-base font-bold">
             Passer la commande <ArrowRight className="size-[18px]" />
+          </Link>
+          <Link href="/devis" className="btn btn-outline mt-2.5 h-12 w-full text-[14.5px] font-semibold">
+            <FileText className="size-[18px]" /> {t("Obtenir un devis (PDF)")}
           </Link>
           {cashOnDelivery && <p className="mt-3 text-center text-xs text-muted">{t("Paiement en espèces à la livraison · Sans création de compte")}</p>}
         </div>

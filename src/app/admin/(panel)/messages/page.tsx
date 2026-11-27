@@ -30,7 +30,7 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
   const wa = sel?.phone ? `212${sel.phone.replace(/\D/g, "").replace(/^0/, "")}` : "";
   return (
     <>
-      <PageHeader title="Messages" subtitle="Demandes reçues via le formulaire de la page Contact." />
+      <PageHeader title="Messages" subtitle="Demandes reçues par le site : contact, devis et devis caméras." />
       <nav className="mb-4 flex gap-1 overflow-x-auto border-b border-line" aria-label="Vues">
         {TABS.map(([v, label]) => (
           <Link key={v} href={`/admin/messages${v ? `?vue=${v}` : ""}`} className={`-mb-px flex shrink-0 items-center gap-1.5 border-b-2 px-3 pb-2.5 text-[13.5px] font-semibold transition ${vue === v ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"}`}>

@@ -1,6 +1,19 @@
 {
   "demoMode": true,
   "domain": "douiri-info.vercel.app",
+  "quotes": {
+    "validityDays": 15,
+    "discounts": [
+      {
+        "min": 5000,
+        "pct": 3
+      },
+      {
+        "min": 10000,
+        "pct": 5
+      }
+    ]
+  },
   "defaults": {
     "identity": {
       "name": "Douiri Info",

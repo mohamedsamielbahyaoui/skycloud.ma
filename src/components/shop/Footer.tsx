@@ -71,6 +71,8 @@ export async function Footer({ store }: { store: Store }) {
             { href: "/mentions-legales", label: t("Mentions légales") },
             { href: "/confidentialite", label: t("Confidentialité") },
             { href: "/contact", label: t("Contact et magasin") },
+            { href: "/devis", label: t("Demander un devis") },
+            { href: "/devis-cameras", label: t("Devis caméras de surveillance") },
           ]}
         />
         <div>
