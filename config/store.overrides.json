@@ -16,11 +16,11 @@
   },
   "defaults": {
     "identity": {
-      "name": "Douiri Info",
-      "shortName": "Douiri Info",
+      "name": "Sky Cloud",
+      "shortName": "Sky Cloud",
       "tagline": "Matériel informatique à Tamesna",
-      "logoLight": null,
-      "logoDark": null
+      "logoLight": "/brand/logo.png",
+      "logoDark": "/brand/logo-blanc.png"
     },
     "theme": {
       "accent": "#1565C0",
@@ -40,7 +40,7 @@
       }
     },
     "seo": {
-      "title": "Douiri Info — Matériel informatique à Tamesna",
+      "title": "Sky Cloud — Matériel informatique à Tamesna",
       "description": "Ordinateurs, accessoires informatiques et high-tech à Tamesna. Prix en dirhams, paiement à la livraison partout au Maroc, retrait gratuit en magasin."
     },
     "commerce": {
