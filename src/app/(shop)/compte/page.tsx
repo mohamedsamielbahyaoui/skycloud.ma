@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { ChevronRight, LogOut, Package } from "lucide-react";
 import { logoutCustomerAction } from "@/app/actions/account";
 import { getCustomer } from "@/lib/customer";
@@ -9,12 +9,13 @@ import { getLang, t } from "@/lib/i18n";
 import { STATUS_LABELS, type OrderStatus } from "@/lib/order-status";
 import { Breadcrumb } from "@/components/shop/Listing";
 import { AuthCard, DeletionRequest, ProfileForm } from "@/components/shop/AccountForms";
+import { SessionOrders } from "@/components/shop/SessionOrders";
 
 export const metadata: Metadata = { title: "Mon compte", robots: { index: false }, alternates: { canonical: null } };
 
 type Row = { number: string; public_token: string; status: OrderStatus; total_cents: number; created_at: Date; n: number };
 
-export default async function AccountPage({ searchParams }: { searchParams: Promise<{ suite?: string }> }) {
+export default async function AccountPage({ searchParams }: { searchParams: Promise<{ suite?: string; inscription?: string }> }) {
   await getLang();
   const me = await getCustomer();
   if (!me)
@@ -22,12 +23,13 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
       <div className="container-x pt-5 md:pt-8">
         <h1 className="text-center text-[26px] font-bold tracking-[-0.015em] md:text-[34px]">{t("Mon compte")}</h1>
         <p className="mx-auto mt-2 max-w-md text-center text-[15px] text-muted">{t("Retrouvez vos commandes et commandez plus vite, sans ressaisir vos coordonnées.")}</p>
-        <AuthCard next={(await searchParams).suite} />
+        <AuthCard next={(await searchParams).suite} initialTab={(await searchParams).inscription ? "register" : "login"} />
+        <SessionOrders loggedIn={false} variant="compact" />
       </div>
     );
 
   const orders = await (await getDb()).query<Row>(
-    `SELECT o.number, o.public_token, o.status, o.total_cents, o.created_at, (SELECT coalesce(sum(qty),0)::int FROM order_items WHERE order_id = o.id) AS n
+    `SELECT o.number, o.public_token, o.status, o.total_cents, o.created_at, (SELECT coalesce(sum(qty),0) FROM order_items WHERE order_id = o.id) AS n
      FROM orders o WHERE o.customer_id = $1 ORDER BY o.created_at DESC LIMIT 100`,
     [me.id],
   );
@@ -70,7 +72,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         ) : (
           <div className="mt-3 rounded-[18px] bg-surface px-5 py-8 text-center">
             <p className="text-[15px] font-semibold">{t("Aucune commande pour le moment")}</p>
-            <p className="mt-1 text-[13.5px] text-muted">{t("Les commandes passées en étant connecté apparaîtront ici.")}</p>
+            <p className="mt-1 text-[13.5px] text-muted">{t("Vos prochaines commandes apparaîtront ici.")}</p>
             <Link href="/boutique" className="btn btn-primary mt-4">
               {t("Voir le catalogue")}
             </Link>
@@ -81,7 +83,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
       <section className="mt-5 rounded-card bg-white p-5 shadow-pop md:p-7">
         <h2 className="text-[18px] font-bold">{t("Mes informations")}</h2>
         <p className="mb-4 mt-1 text-[13.5px] text-muted">{t("Elles pré-remplissent le formulaire de commande.")}</p>
-        <ProfileForm customer={me} />
+        <ProfileForm customer={{ name: me.name, phone: me.phone, email: me.email, city: me.city, address: me.address, marketingOptin: !!me.marketingOptin }} />
       </section>
 
       <section className="mt-5 rounded-card bg-white p-5 shadow-pop md:p-7">

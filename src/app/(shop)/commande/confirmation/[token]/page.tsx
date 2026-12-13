@@ -1,9 +1,11 @@
 import { t } from "@/lib/i18n";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { notFound } from "next/navigation";
-import { AlertCircle, Banknote, Check, MapPin, Phone, Truck } from "lucide-react";
+import { Banknote, Check, MapPin, Package, Phone, Truck } from "lucide-react";
+import { getCustomer } from "@/lib/customer";
+import { KeepOrdersCta } from "@/components/shop/SessionOrders";
 import { getDb } from "@/lib/db";
 import { getOrder, STATUS_LABELS } from "@/lib/orders";
 import { getStore } from "@/lib/store";
@@ -17,7 +19,7 @@ export const metadata: Metadata = { title: "Commande enregistrée", robots: { in
 export default async function ConfirmationPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   if (!/^[\w-]{16,40}$/.test(token)) notFound();
-  const [order, store] = await Promise.all([getOrder((await getDb()).query, "token", token), getStore()]);
+  const [order, store, me] = await Promise.all([getOrder((await getDb()).query, "token", token), getStore(), getCustomer()]);
   if (!order) notFound();
 
   const recap = [`Commande ${order.number}`, ...order.items.map((i) => `• ${i.qty} × ${i.name}`), `Total : ${formatPrice(order.total)}`, `${order.customerName} — ${order.phone}`, `${order.address}, ${order.city}`].join("\n");
@@ -48,36 +50,27 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ t
           {order.status !== "nouvelle" && <p className={`mx-auto mt-4 w-fit rounded-full px-4 py-1.5 text-[13.5px] font-semibold ${order.status === "annulee" ? "bg-red-50 text-danger" : "bg-emerald-50 text-success"}`}>{STATUS_LABELS[order.status]}</p>}
         </div>
 
-        {order.isDemo ? (
-          <p className="mt-4 flex items-start gap-2.5 rounded-card bg-highlight-soft p-4 text-sm font-medium" role="note">
-            <AlertCircle className="mt-0.5 size-4 shrink-0" />
-            {t("Commande fictive (site de démonstration) : elle ne sera ni préparée, ni livrée, et aucun message n'a été envoyé.")}
-          </p>
-        ) : (
-          <div className="mt-4 rounded-card bg-white shadow-soft p-5 md:p-6">
-            <h2 className="text-[17px] font-bold">{t("Et maintenant ?")}</h2>
-            <ol className="mt-4 grid gap-4 sm:grid-cols-3">
-              {steps.map((st, i) => (
-                <li key={st.title} className="flex gap-3 sm:flex-col sm:gap-2">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent-soft text-accent">
-                    <st.icon className="size-[18px]" />
+        <div className="mt-4 rounded-card bg-white shadow-soft p-5 md:p-6">
+          <h2 className="text-[17px] font-bold">{t("Et maintenant ?")}</h2>
+          <ol className="mt-4 grid gap-4 sm:grid-cols-3">
+            {steps.map((st, i) => (
+              <li key={st.title} className="flex gap-3 sm:flex-col sm:gap-2">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent-soft text-accent">
+                  <st.icon className="size-[18px]" />
+                </span>
+                <span>
+                  <span className="block text-[14px] font-bold">
+                    {i + 1}. {st.title}
                   </span>
-                  <span>
-                    <span className="block text-[14px] font-bold">
-                      {i + 1}. {st.title}
-                    </span>
-                    <span className="text-[13.5px] leading-snug text-muted">{st.text}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-            {(
-              <a href={whatsappUrl(store.contact.whatsapp, `Bonjour, je viens de passer cette commande :\n${recap}`)} target="_blank" rel="noopener" className="btn mt-5 w-full bg-[#0D7A3E] text-white hover:bg-[#0A6534] sm:w-auto">
-                <WhatsAppIcon className="size-5" /> {t("Envoyer le récapitulatif sur WhatsApp")}
-              </a>
-            )}
-          </div>
-        )}
+                  <span className="text-[13.5px] leading-snug text-muted">{st.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <a href={whatsappUrl(store.contact.whatsapp, `Bonjour, je viens de passer cette commande :\n${recap}`)} target="_blank" rel="noopener" className="btn mt-5 w-full bg-[#0D7A3E] text-white hover:bg-[#0A6534] sm:w-auto">
+            <WhatsAppIcon className="size-5" /> {t("Envoyer le récapitulatif sur WhatsApp")}
+          </a>
+        </div>
 
         <div className="mt-4 overflow-hidden rounded-card bg-white shadow-soft">
           <h2 className="px-5 pt-5 text-[17px] font-bold md:px-6">{t("Récapitulatif")}</h2>
@@ -143,7 +136,12 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ t
           </div>
         </div>
 
+        {!me && !order.customerId && <KeepOrdersCta className="mt-4" />}
+
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <Link href={me ? "/compte" : "/commande/mes-commandes"} className="btn btn-outline">
+            <Package className="size-[18px]" /> {t("Mes commandes")}
+          </Link>
           <Link href="/boutique" className="btn btn-dark">
             {t("Continuer mes achats")}
           </Link>

@@ -187,7 +187,7 @@ export function HomeStudio({ initial, live: liveProp, draftInfo, versions, defau
   const heroImage = banner.image || defaults.image;
 
   const status = dirty
-    ? { tone: "bg-amber-100 text-amber-900", text: "Modifications non enregistrées" }
+    ? { tone: "bg-accent-soft text-accent-ink", text: "Modifications non enregistrées" }
     : differsFromLive
       ? { tone: "bg-blue-100 text-blue-900", text: draftInfo ? `Brouillon enregistré ${when(draftInfo.savedAt)}, pas encore publié` : "Brouillon enregistré, pas encore publié" }
       : { tone: "bg-emerald-100 text-emerald-900", text: "À jour : identique au site en ligne" };
@@ -450,7 +450,7 @@ export function HomeStudio({ initial, live: liveProp, draftInfo, versions, defau
                       </li>
                     ))}
                   </ol>
-                  {menu.length === 0 && <p className="mt-3 rounded-btn bg-amber-50 p-3 text-xs font-semibold text-amber-900">Aucun lien : la barre n&apos;affichera que « Toutes les catégories ».</p>}
+                  {menu.length === 0 && <p className="mt-3 rounded-btn bg-accent-soft p-3 text-xs font-semibold text-accent-ink">Aucun lien : la barre n&apos;affichera que « Toutes les catégories ».</p>}
                   {menu.some((m) => !m.label.trim()) && <p className="mt-3 text-xs font-semibold text-danger">Un lien sans nom ne sera pas affiché.</p>}
                   <div className="mt-3">
                     <select

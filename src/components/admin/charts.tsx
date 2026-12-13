@@ -1,5 +1,5 @@
 /** Graphiques simples du back-office (barres en CSS, couleur de la boutique). */
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { PERIODS } from "@/lib/analytics";
 
 export function PeriodTabs({ base, value }: { base: string; value: number }) {
@@ -72,7 +72,7 @@ export function Kpi({ label, value, hint, tone }: { label: string; value: string
   return (
     <div className="rounded-card bg-white p-5 ring-1 ring-line">
       <p className="text-[13px] text-muted">{label}</p>
-      <p className={`tabular font-display mt-2 text-[26px] font-extrabold leading-none tracking-tight ${tone === "warn" ? "text-amber-700" : tone === "good" ? "text-success" : ""}`}>{value}</p>
+      <p className={`tabular font-display mt-2 text-[26px] font-extrabold leading-none tracking-tight ${tone === "warn" ? "text-accent-ink" : tone === "good" ? "text-success" : ""}`}>{value}</p>
       {hint && <p className="mt-1.5 text-xs text-muted">{hint}</p>}
     </div>
   );

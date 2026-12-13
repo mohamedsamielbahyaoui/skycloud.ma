@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { AutoRefresh } from "@/components/admin/AutoRefresh";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { Search } from "lucide-react";
 import { getDb } from "@/lib/db";
-import { isDemoMode } from "@/lib/store";
 import {
   listOrders,
   ORDER_STATUSES,
@@ -11,7 +10,7 @@ import {
   type OrderStatus,
 } from "@/lib/orders";
 import { formatDate, formatPrice } from "@/lib/format";
-import { Card, DemoTag, PageHeader, StatusBadge } from "@/components/admin/ui";
+import { Card, PageHeader, StatusBadge } from "@/components/admin/ui";
 import { OrdersBulkBar } from "@/components/admin/OrderTools";
 
 export const metadata: Metadata = { title: "Commandes" };
@@ -28,13 +27,13 @@ export default async function OrdersPage({
     : undefined;
   const db = await getDb();
   const [orders, counts] = await Promise.all([
-    listOrders(db.query, { status, search: q, unpaid, includeDemo: isDemoMode() }),
+    listOrders(db.query, { status, search: q, unpaid }),
     db.query<{ status: OrderStatus; n: number }>(
-      `SELECT status, count(*)::int AS n FROM orders GROUP BY status`,
+      `SELECT status, count(*) AS n FROM orders GROUP BY status`,
     ),
   ]);
   const [{ n: unpaidCount }] = await db.query<{ n: number }>(
-    `SELECT count(*)::int AS n FROM orders WHERE status IN ('expediee','livree') AND paid_at IS NULL AND returned_at IS NULL${isDemoMode() ? "" : " AND NOT is_demo"}`,
+    `SELECT count(*) AS n FROM orders WHERE status IN ('expediee','livree') AND paid_at IS NULL AND returned_at IS NULL`,
   );
   const countOf = (s: OrderStatus) =>
     counts.find((c) => c.status === s)?.n ?? 0;
@@ -96,7 +95,7 @@ export default async function OrdersPage({
                     href={`/admin/commandes/${o.id}`}
                     className="tabular flex items-center gap-2 text-[15px] font-bold after:absolute after:inset-0"
                   >
-                    {o.number} {o.isDemo && <DemoTag />}
+                    {o.number}
                   </Link>
                   <StatusBadge status={o.status} />
                 </div>
@@ -148,7 +147,7 @@ export default async function OrdersPage({
                       href={`/admin/commandes/${o.id}`}
                       className="tabular flex items-center gap-2 font-bold after:absolute after:inset-0"
                     >
-                      {o.number} {o.isDemo && <DemoTag />}
+                      {o.number}
                     </Link>
                     <span className="text-xs text-muted">
                       {formatDate(o.createdAt)}

@@ -1,6 +1,6 @@
 import { t } from "@/lib/i18n";
 import { storeConfig } from "@config/store.config";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { ChevronLeft, ChevronRight, SearchX } from "lucide-react";
 import { getCatalog, toCard } from "@/lib/catalog";
 import { listProducts, parseFilters, type Facet } from "@/lib/catalog-filter";
@@ -10,7 +10,8 @@ import { ActiveChips, FiltersMobile, FiltersSidebar, ListingShell, PendingArea, 
 
 export type SearchParams = Record<string, string | string[] | undefined>;
 
-export function Breadcrumb({ items }: { items: { label: string; href?: string }[] }) {
+/** compact : sur mobile et tablette, une seule ligne (le dernier élément est raccourci avec « … »). */
+export function Breadcrumb({ items, compact }: { items: { label: string; href?: string }[]; compact?: boolean }) {
   const base = `https://${process.env.STORE_DOMAIN || storeConfig.domain}`;
   const ld = {
     "@context": "https://schema.org",
@@ -18,17 +19,17 @@ export function Breadcrumb({ items }: { items: { label: string; href?: string }[
     itemListElement: [{ label: "Accueil", href: "/" }, ...items].map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.label, ...(it.href ? { item: base + it.href } : {}) })),
   };
   return (
-    <nav aria-label={t("Fil d'Ariane")} className="mb-3 text-[12.5px] text-muted">
+    <nav aria-label={t("Fil d'Ariane")} className={`mb-3 text-[12.5px] text-muted ${compact ? "max-lg:mb-2" : ""}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
-      <ol className="flex flex-wrap items-center gap-1.5">
-        <li>
+      <ol className={`flex flex-wrap items-center gap-1.5 ${compact ? "max-lg:flex-nowrap max-lg:overflow-hidden" : ""}`}>
+        <li className="shrink-0">
           <Link href="/" className="hover:text-ink">
             {t("Accueil")}
           </Link>
         </li>
-        {items.map((it) => (
-          <li key={it.label} className="flex items-center gap-1.5">
-            <ChevronRight className="size-3.5" />
+        {items.map((it, i) => (
+          <li key={it.label} className={`flex items-center gap-1.5 ${compact ? (i === items.length - 1 ? "max-lg:min-w-0 max-lg:[&>span]:truncate" : "max-lg:shrink-0") : ""}`}>
+            <ChevronRight className="size-3.5 shrink-0" />
             {it.href ? (
               <Link href={it.href} className="hover:text-ink">
                 {t(it.label)}

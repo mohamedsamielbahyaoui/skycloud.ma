@@ -1,6 +1,6 @@
 import { requireManager } from "@/lib/auth";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { fetchCategories, fetchProducts } from "@/lib/catalog";

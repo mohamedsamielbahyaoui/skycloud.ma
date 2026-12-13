@@ -23,9 +23,9 @@ export const AUDIT_LABELS: Record<string, string> = {
   "rayon.enregistre": "Rayon enregistré",
   "rayon.supprime": "Rayon supprimé",
   "marque.logo": "Logo de marque",
+  "marque.creee": "Marque créée",
+  "accueil.categories": "Rayons de l'accueil",
   "parametres": "Paramètres enregistrés",
-  "demo.reinitialise": "Démonstration réinitialisée",
-  "demo.commandes": "Commandes de démonstration",
   "import.produits": "Import de produits",
   "acces.invite": "Invitation envoyée",
   "acces.active": "Accès activé",
@@ -62,7 +62,7 @@ export type AuditEntry = { id: number; adminEmail: string; action: string; targe
 
 export async function listAudit(q: Query, opts: { search?: string; limit?: number } = {}) {
   const params: unknown[] = [];
-  const where = opts.search?.trim() ? `WHERE (admin_email ILIKE $${params.push(`%${opts.search.trim()}%`)} OR target ILIKE $1 OR details ILIKE $1 OR action ILIKE $1)` : "";
+  const where = opts.search?.trim() ? `WHERE (admin_email LIKE $${params.push(`%${opts.search.trim()}%`)} OR target LIKE $1 OR details LIKE $1 OR action LIKE $1)` : "";
   const rows = await q<{ id: number; admin_email: string; action: string; target: string; details: string; created_at: string | Date }>(
     `SELECT * FROM audit_log ${where} ORDER BY created_at DESC, id DESC LIMIT ${Math.min(opts.limit ?? 200, 1000)}`,
     params,

@@ -1,69 +1,78 @@
 [
-  {
-    "slug": "montres",
-    "name": "Montres et bracelets",
-    "nameAr": "ساعات وأساور ذكية",
-    "image": "/catalog/_categories/montres.webp",
-    "specKeys": [
-      "Écran",
-      "Connectivité",
-      "Batterie"
-    ]
-  },
-  {
-    "slug": "streaming",
-    "name": "TV et streaming",
-    "nameAr": "التلفاز والبث",
-    "image": "/catalog/_categories/streaming.webp",
-    "specKeys": [
-      "Résolution",
-      "Connectivité"
-    ]
-  },
-  {
-    "slug": "casques-audio",
-    "name": "Casques audio",
-    "nameAr": "سماعات الرأس",
-    "image": "/catalog/_categories/casques-audio.webp",
-    "specKeys": []
-  },
-  {
-    "slug": "ecouteurs",
-    "name": "Écouteurs sans fil",
-    "nameAr": "سماعات أذن لاسلكية",
-    "image": "/catalog/_categories/ecouteurs.webp",
-    "specKeys": []
-  },
-  {
-    "slug": "chargeurs",
-    "name": "Chargeurs",
-    "nameAr": "شواحن",
-    "image": "/catalog/_categories/chargeurs.webp",
-    "specKeys": []
-  },
-  {
-    "slug": "cables",
-    "name": "Câbles",
-    "nameAr": "الكابلات",
-    "image": "/catalog/_categories/cables.webp",
-    "specKeys": [
-      "Connectique",
-      "Puissance annoncée",
-      "Longueur"
-    ]
-  },
-  {
-    "slug": "batteries-externes",
-    "name": "Batteries externes",
-    "nameAr": null,
-    "image": "/catalog/ugreen-magnetic-wireless-power-bank-10-000-mah-space-gray/1.webp",
-    "specKeys": []
-  },
-  {
-    "slug": "accessoires",
-    "name": "Accessoires",
-    "nameAr": null,
-    "image": "/catalog/goui-pen-stylus-pour-ipad/1.webp",
-    "specKeys": []
-  }
+ {
+  "slug": "disques-durs",
+  "name": "Disques durs et SSD",
+  "specKeys": [
+   "Capacité",
+   "Format",
+   "Interface"
+  ],
+  "nameAr": null,
+  "image": "/catalog/seagate-exos-6to-nas/1.webp"
+ },
+ {
+  "slug": "reseau-wifi",
+  "name": "Réseau et Wi-Fi",
+  "specKeys": [
+   "Norme",
+   "Débits",
+   "Ports"
+  ],
+  "nameAr": null,
+  "image": "/catalog/tp-link-archer-ax53/1.webp"
+ },
+ {
+  "slug": "cameras",
+  "name": "Caméras de surveillance",
+  "specKeys": [
+   "Résolution",
+   "Usage",
+   "Connexion"
+  ],
+  "nameAr": null,
+  "image": "/catalog/tapo-c645d-kit-solaire/1.webp"
+ },
+ {
+  "slug": "televiseurs",
+  "name": "Téléviseurs",
+  "specKeys": [
+   "Taille",
+   "Technologie",
+   "Système"
+  ],
+  "nameAr": null,
+  "image": "/catalog/samsung-55-qled-q7f/1.webp"
+ },
+ {
+  "slug": "gaming-audio",
+  "name": "Gaming et audio",
+  "specKeys": [
+   "Type",
+   "Micro",
+   "Connexion"
+  ],
+  "nameAr": null,
+  "image": "/catalog/redragon-luna-h540/1.webp"
+ },
+ {
+  "slug": "accessoires",
+  "name": "Accessoires",
+  "specKeys": [
+   "Capacité",
+   "Connexion"
+  ],
+  "nameAr": null,
+  "image": "/catalog/xiaomi-tv-stick-4k/1.webp"
+ },
+ {
+  "slug": "chargeurs-cables",
+  "name": "Chargeurs et câbles",
+  "specKeys": [
+   "Puissance",
+   "Connecteur",
+   "Longueur"
+  ],
+  "nameAr": null,
+  "image": "/catalog/samsung-chargeur-50w-duo/1.webp"
+ }
 ]

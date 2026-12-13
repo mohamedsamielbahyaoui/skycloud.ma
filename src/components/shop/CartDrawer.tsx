@@ -2,7 +2,7 @@
 import { useT } from "@/lib/i18n-client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
@@ -10,8 +10,9 @@ import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
 import { useStore } from "../StoreProvider";
 import { Price } from "../Price";
+import { MAX_QTY_PER_LINE } from "@/lib/order-limits";
 
-export function QtyStepper({ value, max = 99, onChange, small }: { value: number; max?: number; onChange: (n: number) => void; small?: boolean }) {
+export function QtyStepper({ value, max = MAX_QTY_PER_LINE, onChange, small }: { value: number; max?: number; onChange: (n: number) => void; small?: boolean }) {
   const t = useT();
   const s = small ? "size-8" : "size-11";
   return (
@@ -95,7 +96,7 @@ export function CartDrawer() {
                       </button>
                     </div>
                     <div className="mt-auto flex items-center justify-between pt-2">
-                      <QtyStepper small value={l.qty} max={l.stock && l.stock > 0 ? Math.min(99, l.stock) : 99} onChange={(n) => setQty(l.slug, n)} />
+                      <QtyStepper small value={l.qty} max={l.stock && l.stock > 0 ? Math.min(MAX_QTY_PER_LINE, l.stock) : MAX_QTY_PER_LINE} onChange={(n) => setQty(l.slug, n)} />
                       <span className="tabular text-[15px] font-bold">{formatPrice(l.price * l.qty)}</span>
                     </div>
                   </div>

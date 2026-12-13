@@ -12,7 +12,6 @@ loadEnv();
 
 // Ordre d'insertion (les tables référencées d'abord)
 const TABLES = ["settings", "media", "categories", "brands", "products", "customers", "orders", "order_items", "admin_users"] as const;
-const SERIALS = ["products", "customers", "orders", "order_items", "admin_users"];
 
 async function main() {
   const { getDb } = await import("../src/lib/db");
@@ -33,18 +32,17 @@ async function main() {
     if (!file || !process.argv.includes("--confirm")) throw new Error("Usage : npm run db:restore -- <fichier.json> --confirm  (remplace tout le contenu de la base)");
     const { data } = JSON.parse(fs.readFileSync(file, "utf8")) as { data: Record<string, Record<string, unknown>[]> };
     const isJson = (v: unknown) => v !== null && typeof v === "object";
-    await db.tx(async (q) => {
-      for (const t of [...TABLES].reverse()) await q(`DELETE FROM ${t}`);
-      for (const t of TABLES) {
-        for (const row of data[t] ?? []) {
-          const cols = Object.keys(row);
-          const vals = cols.map((c) => (isJson(row[c]) ? JSON.stringify(row[c]) : row[c]));
-          const marks = cols.map((c, i) => (isJson(row[c]) ? `$${i + 1}::text::jsonb` : `$${i + 1}`));
-          await q(`INSERT INTO ${t} (${cols.map((c) => `"${c}"`).join(",")}) VALUES (${marks.join(",")})`, vals);
-        }
+    // Une seule suite d'écritures : effacement puis rechargement, par paquets (D1 limite la taille d'un lot)
+    const statements: { text: string; params?: unknown[] }[] = [];
+    for (const t of [...TABLES].reverse()) statements.push({ text: `DELETE FROM ${t}` });
+    for (const t of TABLES) {
+      for (const row of data[t] ?? []) {
+        const cols = Object.keys(row);
+        const vals = cols.map((c) => (isJson(row[c]) ? JSON.stringify(row[c]) : row[c]));
+        statements.push({ text: `INSERT INTO ${t} (${cols.map((c) => `"${c}"`).join(",")}) VALUES (${cols.map((_, k) => `$${k + 1}`).join(",")})`, params: vals });
       }
-      for (const t of SERIALS) await q(`SELECT setval(pg_get_serial_sequence('${t}', 'id'), coalesce((SELECT max(id) FROM ${t}), 0) + 1, false)`);
-    });
+    }
+    for (let k = 0; k < statements.length; k += 150) await db.batch(statements.slice(k, k + 150));
     console.log(`✓ Base restaurée depuis ${file}`);
   }
   await db.close();

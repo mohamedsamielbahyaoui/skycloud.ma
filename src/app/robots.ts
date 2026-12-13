@@ -5,10 +5,10 @@ export const dynamic = "force-dynamic";
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const store = await getStore();
-  // Une démonstration ne doit jamais apparaître dans Google
-  if (store.demoMode) return { rules: { userAgent: "*", disallow: "/" } };
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/panier", "/commande", "/recherche"] },
+    // Filtres et tris de la boutique et des rayons (?marque=…, ?tri=…) : des milliers de combinaisons sans
+    // intérêt pour les moteurs, et chacune coûte un calcul. Les pages sans filtre restent explorées.
+    rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/panier", "/commande", "/recherche", "/boutique?", "/categorie/*?"] },
     sitemap: `https://${store.domain}/sitemap.xml`,
   };
 }

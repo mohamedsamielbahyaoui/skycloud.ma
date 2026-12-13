@@ -51,7 +51,7 @@ export function OrderNote({ id, note }: { id: number; note: string }) {
 }
 
 /** Encaissement (argent récupéré auprès du livreur) et retour client. */
-export function OrderMoney({ id, status, paidAt, returnedAt, isDemo }: { id: number; status: string; paidAt: string | null; returnedAt: string | null; isDemo: boolean }) {
+export function OrderMoney({ id, status, paidAt, returnedAt }: { id: number; status: string; paidAt: string | null; returnedAt: string | null }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -68,14 +68,14 @@ export function OrderMoney({ id, status, paidAt, returnedAt, isDemo }: { id: num
         ) : paidAt ? (
           <span className="rounded-full bg-emerald-50 px-3 py-1 text-[12.5px] font-semibold text-success">Encaissé le {fmt(paidAt)}</span>
         ) : (
-          <span className="rounded-full bg-amber-50 px-3 py-1 text-[12.5px] font-semibold text-amber-800">{shipped ? "À encaisser" : "Pas encore livrée"}</span>
+          <span className="rounded-full bg-accent-soft px-3 py-1 text-[12.5px] font-semibold text-accent-ink">{shipped ? "À encaisser" : "Pas encore livrée"}</span>
         )}
       </div>
       {!returnedAt && (
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            disabled={pending || isDemo || (!shipped && !paidAt)}
+            disabled={pending || (!shipped && !paidAt)}
             onClick={() =>
               start(async () => {
                 await setOrderPaid(id, !paidAt);
@@ -107,7 +107,6 @@ export function OrderMoney({ id, status, paidAt, returnedAt, isDemo }: { id: num
           {pending && <Loader2 className="size-5 animate-spin self-center text-muted" />}
         </div>
       )}
-      {isDemo && <p className="text-xs text-muted">Commande fictive : pas d&apos;encaissement.</p>}
       {error && <p className="text-[13px] font-medium text-danger">{error}</p>}
     </div>
   );

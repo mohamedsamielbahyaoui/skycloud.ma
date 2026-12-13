@@ -4,13 +4,16 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { requireManager } from "@/lib/auth";
 import { audit } from "@/lib/audit";
 import { parseBool, parseNumber } from "@/lib/csv";
-import { fromCents, getDb, toCents } from "@/lib/db";
+import { fromCents, getDb, toCents, type Statement } from "@/lib/db";
 import { slugify } from "@/lib/format";
-import { logStock } from "@/lib/stock";
+import { stockLogStatement } from "@/lib/stock";
 
 type Cell = string | number | boolean | null;
 export type ImportChange = { slug: string; name: string; isNew: boolean; changes: { field: string; from: string; to: string }[] };
 export type ImportPreview = { ok: true; changes: ImportChange[]; created: number; updated: number; unchanged: number } | { ok: false; error: string; errors?: string[] };
+
+/** Stock donné à un nouveau produit quand la colonne « stock » est vide. */
+const DEFAULT_STOCK = 10;
 
 type Line = { slug: string; isNew: boolean; name?: string; sku?: string; brand?: string; category?: string; price: number | null; promo: number | null | undefined; stock: number | null; active?: boolean; featured?: boolean };
 type Current = { id: number; slug: string; name: string; sku: string; brand: string; category: string; price_cents: number; promo_cents: number | null; stock: number; active: boolean; featured: boolean };
@@ -58,7 +61,7 @@ async function analyze(rows: Cell[][]) {
   for (const l of lines) {
     const cur = current.get(l.slug);
     if (!cur) {
-      changes.push({ slug: l.slug, name: l.name!, isNew: true, changes: [{ field: "Nouveau produit", from: "", to: `${fmt(l.price)} · stock ${l.stock ?? 0}${l.active === false ? " · masqué" : ""}` }] });
+      changes.push({ slug: l.slug, name: l.name!, isNew: true, changes: [{ field: "Nouveau produit", from: "", to: `${fmt(l.price)} · stock ${l.stock ?? DEFAULT_STOCK}${l.active === false ? " · masqué" : ""}` }] });
       continue;
     }
     const c: ImportChange["changes"] = [];
@@ -93,40 +96,38 @@ export async function applyImport(rows: Cell[][]): Promise<{ ok: true; message: 
   const db = await getDb();
   let created = 0;
   let updated = 0;
-  await db.tx(async (q) => {
-    // Sauvegarde avant import : permet d'annuler le dernier import
-    const before = lines.filter((l) => !l.isNew).map((l) => a.current.get(l.slug)!);
-    await q(`INSERT INTO import_backups (created_by, products, created_slugs) VALUES ($1, $2::text::jsonb, $3::text::jsonb)`, [
-      me.email,
-      JSON.stringify(before),
-      JSON.stringify(lines.filter((l) => l.isNew).map((l) => l.slug)),
-    ]);
-    for (const l of lines) {
-      const brand = l.brand ? slugify(l.brand) : "";
-      if (brand) await q(`INSERT INTO brands (slug, name) VALUES ($1,$2) ON CONFLICT (slug) DO NOTHING`, [brand, l.brand]);
-      if (l.isNew) {
-        const [row] = await q<{ id: number }>(
-          `INSERT INTO products (slug, sku, name, brand, category, price_cents, promo_cents, stock, active, featured) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING id`,
-          [l.slug, l.sku ?? "", l.name, brand, l.category, toCents(l.price!), typeof l.promo === "number" ? toCents(l.promo) : null, l.stock ?? 0, l.active ?? true, l.featured ?? false],
-        );
-        await logStock(q, row.id, l.stock ?? 0, "creation", { note: "Import" });
-        created++;
-      } else {
-        const cur = a.current.get(l.slug)!;
-        await q(
-          `UPDATE products SET name = coalesce($2, name), price_cents = coalesce($3, price_cents),
-             promo_cents = CASE WHEN $4::boolean THEN $5::int ELSE promo_cents END,
-             stock = coalesce($6, stock), active = coalesce($7, active), featured = coalesce($8, featured),
-             category = coalesce($9, category), updated_at = now()
-           WHERE slug = $1`,
-          [l.slug, l.name ?? null, l.price === null ? null : toCents(l.price), l.promo !== undefined, typeof l.promo === "number" ? toCents(l.promo) : null, l.stock, l.active ?? null, l.featured ?? null, l.category ?? null],
-        );
-        if (l.stock !== null && l.stock !== cur.stock) await logStock(q, cur.id, l.stock - cur.stock, "ajustement", { note: "Import" });
-        updated++;
-      }
-    }
+  const statements: Statement[] = [];
+  // Sauvegarde avant import : permet d'annuler le dernier import
+  const before = lines.filter((l) => !l.isNew).map((l) => a.current.get(l.slug)!);
+  statements.push({
+    text: `INSERT INTO import_backups (created_by, products, created_slugs) VALUES ($1, $2, $3)`,
+    params: [me.email, before, lines.filter((l) => l.isNew).map((l) => l.slug)],
   });
-  revalidateTag("catalog");
+  for (const l of lines) {
+    const brand = l.brand ? slugify(l.brand) : "";
+    if (brand) statements.push({ text: `INSERT INTO brands (slug, name) VALUES ($1,$2) ON CONFLICT (slug) DO NOTHING`, params: [brand, l.brand] });
+    if (l.isNew) {
+      statements.push({
+        text: `INSERT INTO products (slug, sku, name, brand, category, price_cents, promo_cents, stock, active, featured) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+        params: [l.slug, l.sku ?? "", l.name, brand, l.category, toCents(l.price!), typeof l.promo === "number" ? toCents(l.promo) : null, l.stock ?? DEFAULT_STOCK, l.active ?? true, l.featured ?? false],
+      });
+      statements.push(stockLogStatement({ slug: l.slug }, l.stock ?? DEFAULT_STOCK, "creation", { note: "Import" }));
+      created++;
+    } else {
+      const cur = a.current.get(l.slug)!;
+      statements.push({
+        text: `UPDATE products SET name = coalesce($2, name), price_cents = coalesce($3, price_cents),
+             promo_cents = CASE WHEN $4 THEN $5 ELSE promo_cents END,
+             stock = coalesce($6, stock), active = coalesce($7, active), featured = coalesce($8, featured),
+             category = coalesce($9, category), updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+           WHERE slug = $1`,
+        params: [l.slug, l.name ?? null, l.price === null ? null : toCents(l.price), l.promo !== undefined, typeof l.promo === "number" ? toCents(l.promo) : null, l.stock, l.active ?? null, l.featured ?? null, l.category ?? null],
+      });
+      if (l.stock !== null && l.stock !== cur.stock) statements.push(stockLogStatement(cur.id, l.stock - cur.stock, "ajustement", { note: "Import" }));
+      updated++;
+    }
+  }
+  await db.batch(statements);  revalidateTag("catalog");
   revalidatePath("/admin/produits");
   await audit("import.produits", `${updated} mis à jour, ${created} créé(s)`);
   return { ok: true, message: `Import terminé : ${updated} produit${updated > 1 ? "s" : ""} mis à jour, ${created} créé${created > 1 ? "s" : ""}.` };
@@ -138,18 +139,19 @@ export async function undoLastImport(): Promise<{ ok: true; message: string } | 
   const db = await getDb();
   const [b] = await db.query<{ id: number; products: Current[]; created_slugs: string[] }>(`SELECT * FROM import_backups WHERE undone_at IS NULL ORDER BY id DESC LIMIT 1`);
   if (!b) return { ok: false, error: "Aucun import à annuler." };
-  await db.tx(async (q) => {
-    for (const p of b.products) {
-      const [cur] = await q<{ stock: number }>(`SELECT stock FROM products WHERE id = $1`, [p.id]);
-      await q(`UPDATE products SET name=$2, price_cents=$3, promo_cents=$4, stock=$5, active=$6, featured=$7, category=$8, updated_at=now() WHERE id=$1`, [
-        p.id, p.name, p.price_cents, p.promo_cents, p.stock, p.active, p.featured, p.category,
-      ]);
-      if (cur && cur.stock !== p.stock) await logStock(q, p.id, p.stock - cur.stock, "ajustement", { note: "Annulation d'import" });
-    }
-    if (b.created_slugs.length) await q(`DELETE FROM products WHERE slug = ANY($1::text[]) AND NOT EXISTS (SELECT 1 FROM order_items i WHERE i.product_id = products.id)`, [b.created_slugs]);
-    await q(`UPDATE import_backups SET undone_at = now() WHERE id = $1`, [b.id]);
-  });
-  revalidateTag("catalog");
+  const statements: Statement[] = [];
+  for (const p of b.products) {
+    const [cur] = await db.query<{ stock: number }>(`SELECT stock FROM products WHERE id = $1`, [p.id]);
+    statements.push({
+      text: `UPDATE products SET name=$2, price_cents=$3, promo_cents=$4, stock=$5, active=$6, featured=$7, category=$8, updated_at=strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id=$1`,
+      params: [p.id, p.name, p.price_cents, p.promo_cents, p.stock, p.active, p.featured, p.category],
+    });
+    if (cur && cur.stock !== p.stock) statements.push(stockLogStatement(p.id, p.stock - cur.stock, "ajustement", { note: "Annulation d'import" }));
+  }
+  if (b.created_slugs.length)
+    statements.push({ text: `DELETE FROM products WHERE slug IN (SELECT value FROM json_each($1)) AND NOT EXISTS (SELECT 1 FROM order_items i WHERE i.product_id = products.id)`, params: [b.created_slugs] });
+  statements.push({ text: `UPDATE import_backups SET undone_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = $1`, params: [b.id] });
+  await db.batch(statements);  revalidateTag("catalog");
   revalidatePath("/admin/produits");
   await audit("import.produits", "import annulé", `${b.products.length} produit(s) restauré(s), ${b.created_slugs.length} retiré(s)`);
   return { ok: true, message: `Dernier import annulé : ${b.products.length} produit(s) restauré(s), ${b.created_slugs.length} retiré(s).` };

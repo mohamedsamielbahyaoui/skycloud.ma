@@ -1,58 +1,106 @@
 [
-  {
-    "slug": "kieslect",
-    "name": "Kieslect"
-  },
-  {
-    "slug": "samsung",
-    "name": "Samsung"
-  },
-  {
-    "slug": "riversong",
-    "name": "Riversong"
-  },
-  {
-    "slug": "apple",
-    "name": "Apple"
-  },
-  {
-    "slug": "ugreen",
-    "name": "UGREEN"
-  },
-  {
-    "slug": "plustar",
-    "name": "PLUSTAR"
-  },
-  {
-    "slug": "essager",
-    "name": "ESSAGER"
-  },
-  {
-    "slug": "xiaomi",
-    "name": "Xiaomi"
-  },
-  {
-    "slug": "jbl",
-    "name": "JBL"
-  },
-  {
-    "slug": "qcy",
-    "name": "QCY"
-  },
-  {
-    "slug": "soundpeats",
-    "name": "SOUNDPEATS"
-  },
-  {
-    "slug": "anker",
-    "name": "ANKER"
-  },
-  {
-    "slug": "goui",
-    "name": "Goui"
-  },
-  {
-    "slug": "usams",
-    "name": "USAMS"
-  }
+ {
+  "slug": "toshiba",
+  "name": "Toshiba"
+ },
+ {
+  "slug": "tp-link",
+  "name": "TP-Link"
+ },
+ {
+  "slug": "imou",
+  "name": "Imou"
+ },
+ {
+  "slug": "western-digital",
+  "name": "Western Digital"
+ },
+ {
+  "slug": "seagate",
+  "name": "Seagate"
+ },
+ {
+  "slug": "patriot",
+  "name": "Patriot"
+ },
+ {
+  "slug": "xiaomi",
+  "name": "Xiaomi"
+ },
+ {
+  "slug": "ezviz",
+  "name": "EZVIZ"
+ },
+ {
+  "slug": "ip-com",
+  "name": "IP-COM"
+ },
+ {
+  "slug": "tapo",
+  "name": "Tapo"
+ },
+ {
+  "slug": "hiksemi",
+  "name": "Hiksemi"
+ },
+ {
+  "slug": "redragon",
+  "name": "Redragon"
+ },
+ {
+  "slug": "huawei",
+  "name": "Huawei"
+ },
+ {
+  "slug": "tcl",
+  "name": "TCL"
+ },
+ {
+  "slug": "samsung",
+  "name": "Samsung"
+ },
+ {
+  "slug": "lb-link",
+  "name": "LB-Link"
+ },
+ {
+  "slug": "ugreen",
+  "name": "UGREEN"
+ },
+ {
+  "slug": "apple",
+  "name": "Apple"
+ },
+ {
+  "slug": "dahua",
+  "name": "Dahua"
+ },
+ {
+  "slug": "uniarch",
+  "name": "Uniarch"
+ },
+ {
+  "slug": "cudy",
+  "name": "Cudy"
+ },
+ {
+  "slug": "ruijie",
+  "name": "Ruijie Reyee"
+ },
+ {
+  "slug": "logitech",
+  "name": "Logitech"
+ },
+ {
+  "slug": "uniview",
+  "name": "Uniview (UNV)"
+ },
+ {
+  "slug": "hikvision",
+  "name": "Hikvision"
+ },
+ {
+  "slug": "benq",
+  "name": "BenQ"
+ }
 ]

@@ -1,12 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // PGlite (base embarquée) et postgres ne doivent pas être empaquetés par le bundler
-  serverExternalPackages: ["@electric-sql/pglite", "postgres"],
-  // Fichiers lus à l'exécution que le traceur ne détecte pas seul
-  outputFileTracingIncludes: { "/**": ["./db/schema.sql", "./public/brands/**", "./node_modules/@electric-sql/pglite/dist/**"] },
+  // Fichiers lus à l'exécution que le traceur ne détecte pas seul (schéma SQL, marques)
+  outputFileTracingIncludes: { "/**": ["./db/schema.sql", "./public/brands/**"] },
   experimental: { serverActions: { bodySizeLimit: "6mb" } },
-  images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 86400 },
+  // Chargeur maison : les photos de l'administration (/media/…) ne passent pas par l'optimiseur (voir le fichier)
+  images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 86400, loader: "custom", loaderFile: "./src/lib/image-loader.ts" },
   poweredByHeader: false,
   async headers() {
     return [

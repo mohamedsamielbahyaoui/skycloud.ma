@@ -6,6 +6,7 @@ import { requireManager } from "@/lib/auth";
 import { audit } from "@/lib/audit";
 import { getDb } from "@/lib/db";
 import { getStore } from "@/lib/store";
+import { deleteBlob } from "@/lib/media-store";
 import { collectMedia, IMAGE_MIMES, isStoredUrl, replaceEverywhere, storeDataUrl } from "@/lib/media";
 
 type Result = { ok: true; message: string; urls?: string[] } | { ok: false; error: string };
@@ -39,9 +40,7 @@ export async function replaceMedia(from: string, dataUrl: string): Promise<Resul
     const to = await storeDataUrl(String(dataUrl), IMAGE_MIMES, 1200 * 1024);
     const store = await getStore();
     let n = 0;
-    await (await getDb()).tx(async (q) => {
-      n = await replaceEverywhere(q, from, to, store);
-    });
+    n = await replaceEverywhere(await getDb(), from, to, store);
     refresh();
     await audit("media.remplace", from, `→ ${to} (${n} emplacement${n > 1 ? "s" : ""})`);
     return { ok: true, message: n ? `Photo remplacée à ${n} endroit${n > 1 ? "s" : ""} du site.` : "Nouvelle photo enregistrée (l'ancienne n'était utilisée nulle part).", urls: [to] };
@@ -58,7 +57,11 @@ export async function deleteMedia(urls: string[]): Promise<Result> {
   const used = new Set((await collectMedia()).filter((m) => m.uses.length).map((m) => m.url));
   const free = list.filter((u) => !used.has(u));
   if (!free.length) return { ok: false, error: "Ces photos sont encore utilisées : remplacez-les ou retirez-les d'abord." };
-  await (await getDb()).query(`DELETE FROM media WHERE id = ANY($1::text[])`, [free.map((u) => u.slice(7))]);
+  const db = await getDb();
+  for (const u of free) {
+    await db.query(`DELETE FROM media WHERE id = $1`, [u.slice(7)]);
+    await deleteBlob(u.slice(7));
+  }
   await audit("media.supprime", `${free.length} photo${free.length > 1 ? "s" : ""}`);
   revalidatePath("/admin/medias");
   const kept = list.length - free.length;

@@ -1,8 +1,8 @@
 "use client";
 
 import { useT } from "@/lib/i18n-client";
-import { createContext, useContext, useEffect, useState, useTransition } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { createContext, useContext, useEffect, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Check, ChevronDown, SlidersHorizontal, X } from "lucide-react";
 import { SORTS, type Facet } from "@/lib/catalog-filter";
 
@@ -12,10 +12,27 @@ const useNav = () => useContext(NavCtx)!;
 
 /** Les filtres vivent dans l'URL : une page filtrée se partage et se retrouve avec « Précédent ». */
 export function ListingShell({ children, keep = [] }: { children: React.ReactNode; keep?: string[] }) {
-  const router = useRouter();
   const pathname = usePathname();
   const sp = useSearchParams();
-  const [pending, start] = useTransition();
+  const [pending, setPending] = useState(false);
+
+  // Navigation classique (page servie depuis la mémoire Cloudflare, voir cf-worker.ts) en gardant la position dans la page
+  const go = (url: string) => {
+    setPending(true);
+    try {
+      sessionStorage.setItem("listing:scroll", JSON.stringify({ url, y: window.scrollY }));
+    } catch {}
+    window.location.assign(url);
+  };
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("listing:scroll") ?? "null");
+      if (saved && saved.url === location.pathname + location.search) {
+        sessionStorage.removeItem("listing:scroll");
+        window.scrollTo(0, saved.y);
+      }
+    } catch {}
+  }, []);
 
   const nav: Nav = {
     pending,
@@ -27,12 +44,12 @@ export function ListingShell({ children, keep = [] }: { children: React.ReactNod
         else next.set(k, v);
       }
       next.delete("page");
-      start(() => router.replace(`${pathname}${next.size ? `?${next}` : ""}`, { scroll: false }));
+      go(`${pathname}${next.size ? `?${next}` : ""}`);
     },
     clearAll() {
       const next = new URLSearchParams();
       for (const k of ["q", "tri", ...keep]) if (sp.get(k)) next.set(k, sp.get(k)!);
-      start(() => router.replace(`${pathname}${next.size ? `?${next}` : ""}`, { scroll: false }));
+      go(`${pathname}${next.size ? `?${next}` : ""}`);
     },
   };
   return <NavCtx.Provider value={nav}>{children}</NavCtx.Provider>;

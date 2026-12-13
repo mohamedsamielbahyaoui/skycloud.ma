@@ -110,6 +110,23 @@ html {
   scroll-padding-top: 140px;
 }
 
+/* La page reste droite : rien ne peut la faire glisser de côté (clip ne casse pas les en-têtes collants) */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Téléphones : sous 16 px, Safari zoome de force sur le champ touché (recherche, formulaires) et la page
+   reste agrandie et part de travers. 16 px partout sur écran tactile : plus de zoom imposé, le zoom
+   à deux doigts reste libre. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
 body {
   background: #fff;
   color: var(--ink);

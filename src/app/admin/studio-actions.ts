@@ -20,12 +20,11 @@ async function clean(payload: unknown): Promise<HomeLayout> {
 }
 
 async function writeDraft(layout: HomeLayout, by: string) {
-  await (await getDb()).tx(async (q) => {
-    await q(`DELETE FROM home_versions WHERE status = 'draft'`);
-    await q(`INSERT INTO home_versions (status, data, created_by) VALUES ('draft', $1::text::jsonb, $2)`, [JSON.stringify(layout), by]);
-  });
+  await (await getDb()).batch([
+    { text: `DELETE FROM home_versions WHERE status = 'draft'` },
+    { text: `INSERT INTO home_versions (status, data, created_by) VALUES ('draft', $1, $2)`, params: [JSON.stringify(layout), by] },
+  ]);
 }
-
 export async function saveHomeDraft(payload: unknown): Promise<Result> {
   const me = await requireManager();
   try {
@@ -44,17 +43,15 @@ export async function publishHome(payload: unknown, note: string): Promise<Resul
   const me = await requireManager();
   try {
     const layout = await clean(payload);
-    await (await getDb()).tx(async (q) => {
-      await q(`DELETE FROM home_versions WHERE status = 'draft'`);
-      await q(`INSERT INTO home_versions (status, data, note, created_by, published_at) VALUES ('published', $1::text::jsonb, $2, $3, now())`, [
-        JSON.stringify(layout),
-        String(note ?? "").trim().slice(0, 120),
-        me.email,
-      ]);
+    await (await getDb()).batch([
+      { text: `DELETE FROM home_versions WHERE status = 'draft'` },
+      {
+        text: `INSERT INTO home_versions (status, data, note, created_by, published_at) VALUES ('published', $1, $2, $3, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`,
+        params: [JSON.stringify(layout), String(note ?? "").trim().slice(0, 120), me.email],
+      },
       // Historique : les 30 dernières versions publiées suffisent
-      await q(`DELETE FROM home_versions WHERE status = 'published' AND id NOT IN (SELECT id FROM home_versions WHERE status = 'published' ORDER BY id DESC LIMIT 30)`);
-    });
-    revalidateTag("store");
+      { text: `DELETE FROM home_versions WHERE status = 'published' AND id NOT IN (SELECT id FROM home_versions WHERE status = 'published' ORDER BY id DESC LIMIT 30)` },
+    ]);    revalidateTag("store");
     revalidatePath("/", "layout");
     await audit("accueil.publie", String(note ?? "").trim().slice(0, 120) || "Nouvelle version en ligne");
     return { ok: true, message: "C'est en ligne : les visiteurs voient le nouvel accueil.", layout };

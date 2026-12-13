@@ -2,12 +2,33 @@
   // Hébergement Cloudflare Workers via OpenNext (voir docs/CLOUDFLARE.md)
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "sky-cloud",
-  "main": ".open-next/worker.js",
+  // Entrée maison : mémoire des pages publiques (plan gratuit, 10 ms de calcul par requête), puis Next.js
+  "main": "cf-worker.ts",
+  // Compte de la boutique : Hamza (Hamzadouiri22@gmail.com)
+  "account_id": "0e15f05ccf0a634de8630b8380bfaca5",
   "compatibility_date": "2026-11-20",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Base de données (D1, comme Digitex) : binding « DB ». Remplacer database_id après « wrangler d1 create sky-cloud-db ».
+  "d1_databases": [
+    { "binding": "DB", "database_name": "sky-cloud-db", "database_id": "0cc4977c-ea91-453c-bbbf-3c2bcdad3db8" }
+  ],
+  // Photos envoyées depuis le back-office : stockées dans D1 (table media_blobs). R2 non requis.
   // Optimisation des images de next/image (Cloudflare Images)
   "images": { "binding": "IMAGES" },
+  // Numéro de la version publiée : la mémoire des pages repart à zéro à chaque publication (cf-worker.ts)
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  // Le Worker s'appelle lui-même pour calculer une page à part (voir cf-worker.ts) : si Cloudflare coupe ce
+  // calcul, le visiteur reçoit la version précédente de la page au lieu d'une erreur
+  "services": [{ "binding": "SELF", "service": "sky-cloud" }],
+  // Seule adresse publique : skycloud.ma (www redirige vers skycloud.ma dans src/middleware.ts).
+  // L'adresse technique *.workers.dev et les liens de prévisualisation sont coupés.
+  "routes": [
+    { "pattern": "skycloud.ma", "custom_domain": true },
+    { "pattern": "www.skycloud.ma", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
   "observability": { "enabled": true },
   "upload_source_maps": true
 }

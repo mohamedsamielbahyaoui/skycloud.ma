@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { useEffect } from "react";
 import { ArrowLeft, Printer } from "lucide-react";
 

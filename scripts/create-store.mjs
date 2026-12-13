@@ -12,8 +12,7 @@
  *   --admin=email@domaine    e-mail de l'administrateur (défaut : admin@<slug>.ma)
  *   --domain=boutique.ma     nom de domaine (défaut : <slug>.vercel.app)
  *   --out=../boutiques       dossier parent (défaut : ../boutiques)
- *   --empty-catalog          démarre sans produits (sinon : catalogue de démonstration)
- *   --demo                   garde le mode démonstration (commandes fictives)
+ *   --empty-catalog          démarre sans produits (sinon : catalogue de départ)
  *
  * Chaque boutique obtient son dossier, son dépôt Git, ses secrets (.env.local),
  * sa base de données et son déploiement. Rien n'est partagé entre deux clients.
@@ -73,7 +72,6 @@ for (const f of tracked) {
 
 /* 2. Identité de la boutique */
 const overrides = {
-  demoMode: !!args.demo,
   domain,
   defaults: {
     identity: { name, shortName: String(args.short ?? name.split(/\s+/)[0]), tagline: String(args.tagline ?? "High-tech, téléphonie et accessoires"), logoLight: "/brand/logo-placeholder.svg", logoDark: "/brand/logo-placeholder-white.svg" },
@@ -122,7 +120,7 @@ try {
 
 console.log(`
 ✓ Boutique créée : ${target}
-  ${copied} fichiers copiés · catalogue ${empty ? "vide" : "de démonstration"} · mode démo ${args.demo ? "activé" : "désactivé"}
+  ${copied} fichiers copiés · catalogue ${empty ? "vide" : "de départ"}
 
   Administrateur (à transmettre au commerçant, affiché une seule fois ; aussi dans .env.local)
     E-mail        ${adminEmail}

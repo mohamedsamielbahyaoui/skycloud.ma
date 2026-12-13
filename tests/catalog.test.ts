@@ -7,7 +7,7 @@ import { hashPassword, verifyPassword } from "@/lib/password";
 import { contrastText, mergeSettings } from "@/lib/store-pure";
 
 const p = (o: Partial<Product>): Product => ({
-  id: 1, slug: "a", sku: "", name: "Produit", brand: "anker", brandName: "ANKER", category: "chargeurs", price: 100, promoPrice: null,
+  id: 1, slug: "a", sku: "", name: "Produit", brand: "anker", brandName: "ANKER", brandLogo: null, category: "chargeurs", price: 100, promoPrice: null,
   stock: 5, shortDescription: "", description: "", images: [], attributes: {}, variantGroup: null, variantLabel: null,
   featured: false, active: true, createdAt: "2026-01-01T00:00:00.000Z", extra: {}, ...o,
 });

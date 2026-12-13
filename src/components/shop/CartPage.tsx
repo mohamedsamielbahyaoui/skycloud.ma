@@ -2,7 +2,7 @@
 import { useT } from "@/lib/i18n-client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, FileText, Info, ShoppingBag, Trash2 } from "lucide-react";
 import { refreshCart } from "@/app/actions/cart";
@@ -11,6 +11,7 @@ import { formatPrice } from "@/lib/format";
 import { useStore } from "../StoreProvider";
 import { Price } from "../Price";
 import { QtyStepper } from "./CartDrawer";
+import { MAX_QTY_PER_LINE } from "@/lib/order-limits";
 
 /** Met le panier à jour avec les prix et stocks actuels du serveur. */
 export function useCartSync() {
@@ -45,7 +46,7 @@ export function RemovedNotice({ names }: { names: string[] }) {
   const t = useT();
   if (!names.length) return null;
   return (
-    <p className="mb-4 flex items-start gap-2.5 rounded-card bg-amber-50 p-4 text-sm text-amber-900" role="status">
+    <p className="mb-4 flex items-start gap-2.5 rounded-card bg-accent-soft p-4 text-sm text-accent-ink" role="status">
       <Info className="mt-0.5 size-4 shrink-0" />
       <span>
         {names.length > 1 ? t("Ces produits ne sont plus disponibles et ont été retirés") : t("Ce produit n'est plus disponible et a été retiré")} de votre panier : <strong>{names.join(", ")}</strong>.
@@ -97,14 +98,14 @@ export function CartPage() {
                       {l.name}
                     </Link>
                     <p className="tabular mt-1 text-[13px] text-muted">{t("{price} l'unité", { price: formatPrice(l.price) })}</p>
-                    {l.stock !== undefined && l.stock <= 3 && <p className="mt-0.5 text-xs font-medium text-amber-700">{t("Plus que {n} en stock", { n: l.stock })}</p>}
+                    {l.stock !== undefined && l.stock <= 3 && <p className="mt-0.5 text-xs font-medium text-accent-ink">{t("Plus que {n} en stock", { n: l.stock })}</p>}
                   </div>
                   <button onClick={() => remove(l.slug)} className="-me-1 -mt-1 grid size-9 shrink-0 place-items-center rounded-full text-muted transition hover:bg-red-50 hover:text-danger" aria-label={`Retirer ${l.name} du panier`}>
                     <Trash2 className="size-[18px]" />
                   </button>
                 </div>
                 <div className="mt-auto flex items-center justify-between pt-3">
-                  <QtyStepper small value={l.qty} max={l.stock && l.stock > 0 ? Math.min(99, l.stock) : 99} onChange={(n) => setQty(l.slug, n)} />
+                  <QtyStepper small value={l.qty} max={l.stock && l.stock > 0 ? Math.min(MAX_QTY_PER_LINE, l.stock) : MAX_QTY_PER_LINE} onChange={(n) => setQty(l.slug, n)} />
                   <Price value={l.price * l.qty} />
                 </div>
               </div>

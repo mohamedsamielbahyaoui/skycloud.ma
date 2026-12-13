@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { Download, Phone, Search } from "lucide-react";
 import { requireManager } from "@/lib/auth";
 import { fromCents, getDb } from "@/lib/db";
@@ -26,10 +26,10 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
   const [agg, accounts, requests] = await Promise.all([
     db.query<Agg>(
       `SELECT phone,
-              (array_agg(customer_name ORDER BY created_at DESC))[1] AS name,
-              (array_agg(city ORDER BY created_at DESC))[1] AS city,
-              count(*)::int AS n,
-              coalesce(sum(total_cents) FILTER (WHERE status <> 'annulee'), 0)::int AS total,
+              (SELECT customer_name FROM orders o2 WHERE o2.phone = orders.phone ORDER BY o2.created_at DESC LIMIT 1) AS name,
+              (SELECT city FROM orders o2 WHERE o2.phone = orders.phone ORDER BY o2.created_at DESC LIMIT 1) AS city,
+              count(*) AS n,
+              coalesce(sum(total_cents) FILTER (WHERE status <> 'annulee'), 0) AS total,
               max(created_at) AS last
        FROM orders GROUP BY phone`,
     ),

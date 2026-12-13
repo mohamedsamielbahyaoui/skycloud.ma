@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { ArrowLeft } from "lucide-react";
 import { getCustomer } from "@/lib/customer";
 import { getLang, t } from "@/lib/i18n";
@@ -22,7 +22,7 @@ export default async function Page() {
             <p className="text-[13.5px] text-muted md:text-[15px]">{t("Livraison à domicile, paiement à la réception.")}</p>
           </div>
         </div>
-        <CheckoutForm account={me ? { name: me.name, phone: me.phone, city: me.city, address: me.address } : null} />
+        <CheckoutForm account={me ? { name: me.name, phone: me.phone, email: me.email, city: me.city, address: me.address } : null} />
       </div>
     </div>
   );

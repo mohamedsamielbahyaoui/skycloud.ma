@@ -15,16 +15,18 @@ export function AutoScroller({ children, speed = 40, className = "" }: { childre
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let pos = el.scrollLeft;
     let hover = false;
-    let holdUntil = 0; // l'utilisateur vient d'agir : on attend avant de reprendre
+    let touching = false; // doigt posé sur le défilé
+    let holdUntil = 0; // l'utilisateur vient d'agir : très courte pause avant de reprendre
     let last = performance.now();
     let raf = 0;
     const half = () => el.scrollWidth / 2;
-    const hold = (ms = 1400) => (holdUntil = performance.now() + ms);
+    // reprise quasi immédiate (le temps que l'élan du doigt ou de la molette s'arrête)
+    const hold = (ms = 250) => (holdUntil = performance.now() + ms);
 
     const tick = (now: number) => {
       const dt = Math.min(64, now - last);
       last = now;
-      if (!still && !hover && !drag && now > holdUntil && document.visibilityState === "visible") {
+      if (!still && !hover && !touching && !drag && now > holdUntil && document.visibilityState === "visible") {
         pos += (speed * dt) / 1000;
         if (pos >= half()) pos -= half();
         el.scrollLeft = pos;
@@ -58,7 +60,7 @@ export function AutoScroller({ children, speed = 40, className = "" }: { childre
     };
     const up = () => {
       if (drag?.moved) {
-        hold(900);
+        hold();
         // le relâchement ne doit pas ouvrir le lien sous le curseur
         el.addEventListener("click", (e) => (e.preventDefault(), e.stopPropagation()), { capture: true, once: true });
       }
@@ -67,7 +69,11 @@ export function AutoScroller({ children, speed = 40, className = "" }: { childre
     };
     const enter = (e: PointerEvent) => e.pointerType === "mouse" && (hover = true);
     const leave = () => (hover = false);
-    const touch = () => hold(2000);
+    const touchStart = () => (touching = true);
+    const touchEnd = () => {
+      touching = false;
+      hold();
+    };
     const noDrag = (e: Event) => e.preventDefault(); // pas d'image « fantôme » pendant le glisser
 
     el.addEventListener("scroll", onScroll, { passive: true });
@@ -76,8 +82,9 @@ export function AutoScroller({ children, speed = 40, className = "" }: { childre
     window.addEventListener("pointerup", up);
     el.addEventListener("pointerenter", enter);
     el.addEventListener("pointerleave", leave);
-    el.addEventListener("touchstart", touch, { passive: true });
-    el.addEventListener("touchend", touch, { passive: true });
+    el.addEventListener("touchstart", touchStart, { passive: true });
+    el.addEventListener("touchend", touchEnd, { passive: true });
+    el.addEventListener("touchcancel", touchEnd, { passive: true });
     el.addEventListener("dragstart", noDrag);
     raf = requestAnimationFrame(tick);
     return () => {
@@ -88,8 +95,9 @@ export function AutoScroller({ children, speed = 40, className = "" }: { childre
       window.removeEventListener("pointerup", up);
       el.removeEventListener("pointerenter", enter);
       el.removeEventListener("pointerleave", leave);
-      el.removeEventListener("touchstart", touch);
-      el.removeEventListener("touchend", touch);
+      el.removeEventListener("touchstart", touchStart);
+      el.removeEventListener("touchend", touchEnd);
+      el.removeEventListener("touchcancel", touchEnd);
       el.removeEventListener("dragstart", noDrag);
     };
   }, [speed]);

@@ -1,27 +1,26 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 
 /* eslint-disable @next/next/no-img-element */
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { AlertCircle, Check, Loader2, Plus, RotateCcw, Trash2, Upload } from "lucide-react";
-import { resetDemo, saveSettings } from "@/app/admin/actions";
+import { AlertCircle, Check, Loader2, Plus, Trash2, Upload } from "lucide-react";
+import { saveSettings } from "@/app/admin/actions";
 import { contrastText, type StoreSettings } from "@/lib/store-pure";
 import { paletteFromLogo, readAsDataUrl } from "./image-utils";
 import { Label } from "./ProductForm";
 
-type Props = { settings: StoreSettings; demoMode: boolean };
+type Props = { settings: StoreSettings };
 
 const LEGAL: { key: "livraison" | "retours" | "cgv" | "mentions" | "confidentialite"; label: string }[] = [
   { key: "livraison", label: "Livraison et paiement" },
-  { key: "retours", label: "Retours et garanties" },
   { key: "cgv", label: "Conditions générales de vente" },
   { key: "mentions", label: "Mentions légales" },
   { key: "confidentialite", label: "Confidentialité" },
 ];
 
-export function SettingsForm({ settings, demoMode }: Props) {
+export function SettingsForm({ settings }: Props) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -31,7 +30,6 @@ export function SettingsForm({ settings, demoMode }: Props) {
   const [commerce, setCommerce] = useState(settings.commerce);
   const [messages, setMessages] = useState(settings.home.messages);
   const [legal, setLegal] = useState(settings.legal);
-  const [faq, setFaq] = useState(settings.home.faq ?? []);
   const social = contact.social ?? {};
   const biz = contact.business ?? {};
   const setSocial = (k: string, v: string) => setContact((c) => ({ ...c, social: { ...(c.social ?? {}), [k]: v } }));
@@ -72,7 +70,7 @@ export function SettingsForm({ settings, demoMode }: Props) {
     e.preventDefault();
     setMsg(null);
     start(async () => {
-      const res = await saveSettings({ identity, theme, contact, commerce, messages: messages.filter((m) => m.trim()), legal, logos, scenes, faq: faq.filter((x) => x.q.trim() || x.a.trim()) });
+      const res = await saveSettings({ identity, theme, contact, commerce, messages: messages.filter((m) => m.trim()), legal, logos, scenes });
       setMsg(res.ok ? { ok: true, text: "Paramètres enregistrés. La boutique est à jour." } : { ok: false, text: res.error });
       if (res.ok) {
         setLogos({});
@@ -146,9 +144,9 @@ export function SettingsForm({ settings, demoMode }: Props) {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {(
             [
-              ["hero", "Bannière principale", "/brand/scenes/hero.webp"],
-              ["nouveautes", "Encart « Nouveautés »", "/brand/scenes/nouveautes.webp"],
-              ["contact", "Encart « Contactez-nous »", "/brand/scenes/contact.webp"],
+              ["hero", "Bannière principale", "/brand/scenes/slide-produits.webp"],
+              ["nouveautes", "Encart « Nouveautés »", "/brand/scenes/nouveautes-v2.webp"],
+              ["contact", "Encart « Contactez-nous »", "/brand/scenes/contact-v2.webp"],
               ["store", "Photo du magasin (bloc « Une équipe près de chez vous »)", ""],
             ] as const
           ).map(([k, label, fallback]) => {
@@ -211,7 +209,7 @@ export function SettingsForm({ settings, demoMode }: Props) {
             [
               ["accent", "Couleur principale", "Boutons, liens, prix en promotion"],
               ["dark", "Couleur d'enseigne", "Bandeau, pied de page, back-office"],
-              ["highlight", "Couleur d'accroche", "Étiquettes de remise, bandeau démo"],
+              ["highlight", "Couleur d'accroche", "Étiquettes de remise, bandeaux"],
             ] as const
           ).map(([k, label, hint]) => (
             <div key={k}>
@@ -254,6 +252,12 @@ export function SettingsForm({ settings, demoMode }: Props) {
               Position sur la carte
             </Label>
             <input id="c-mapq" value={contact.mapsQuery ?? ""} onChange={(e) => setContact({ ...contact, mapsQuery: e.target.value })} placeholder="33.9989577,-6.7339531" className="field" />
+          </div>
+          <div className="sm:col-span-2">
+            <Label htmlFor="c-mapp" hint="nom exact de votre fiche Google suivi de l'adresse — la carte ouvre alors votre fiche (avis, horaires) au lieu d'un simple point">
+              Fiche Google affichée sur la carte
+            </Label>
+            <input id="c-mapp" value={contact.mapsPlace ?? ""} onChange={(e) => setContact({ ...contact, mapsPlace: e.target.value })} placeholder="Nom du magasin, adresse, ville" className="field" />
           </div>
           <div className="sm:col-span-2">
             <Label htmlFor="c-addr">Adresse</Label>
@@ -356,6 +360,11 @@ export function SettingsForm({ settings, demoMode }: Props) {
             <input id="closedMessage" value={commerce.closedMessage ?? ""} onChange={(e) => setCommerce((c) => ({ ...c, closedMessage: e.target.value }))} placeholder="Ex. Magasin fermé jusqu'au 5 avril. Commandes possibles par WhatsApp." className="field" maxLength={240} />
           </div>
         )}
+        <div className="mt-4">
+          <Label htmlFor="notifyEmail">E-mail qui reçoit les nouvelles commandes</Label>
+          <input id="notifyEmail" type="email" dir="ltr" value={commerce.notifyEmail ?? ""} onChange={(e) => setCommerce((c) => ({ ...c, notifyEmail: e.target.value }))} placeholder="Ex. magasin@gmail.com" className="field" maxLength={120} />
+          <p className="mt-1 text-xs text-muted">Un e-mail récapitulatif (articles, client, adresse) part à cette adresse à chaque commande. Vide = aucun e-mail.</p>
+        </div>
       </section>
 
       <section className={box}>
@@ -399,27 +408,6 @@ export function SettingsForm({ settings, demoMode }: Props) {
       </section>
 
       <section className={box}>
-        <h2 className="mb-1 font-extrabold">Questions fréquentes</h2>
-        <p className="mb-4 text-xs text-muted">Affichées sur la page « Questions fréquentes » (lien dans le pied de page). Ex. garantie, livraison, état des PC.</p>
-        <div className="space-y-3">
-          {faq.map((item, i) => (
-            <div key={i} className="rounded-btn bg-surface p-3">
-              <div className="flex gap-2">
-                <input value={item.q} onChange={(e) => setFaq((l) => l.map((x, n) => (n === i ? { ...x, q: e.target.value } : x)))} placeholder="Question" className="field !h-10 text-sm font-semibold" aria-label={`Question ${i + 1}`} />
-                <button type="button" onClick={() => setFaq((l) => l.filter((_, n) => n !== i))} className="grid size-10 shrink-0 place-items-center rounded-btn text-muted transition hover:bg-red-50 hover:text-danger" aria-label="Supprimer la question">
-                  <Trash2 className="size-4" />
-                </button>
-              </div>
-              <textarea value={item.a} onChange={(e) => setFaq((l) => l.map((x, n) => (n === i ? { ...x, a: e.target.value } : x)))} placeholder="Réponse" rows={2} className="field mt-2 text-sm" aria-label={`Réponse ${i + 1}`} />
-            </div>
-          ))}
-        </div>
-        <button type="button" onClick={() => setFaq((l) => [...l, { q: "", a: "" }])} className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-btn bg-surface px-3 text-[13px] font-semibold transition hover:bg-line">
-          <Plus className="size-4" /> Ajouter une question
-        </button>
-      </section>
-
-      <section className={box}>
         <h2 className="mb-1 font-extrabold">Textes légaux et d&apos;information</h2>
         <p className="mb-4 text-xs text-muted">Une ligne courte suivie d&apos;un paragraphe devient un intertitre. Laissez une ligne vide entre deux parties.</p>
         <div className="mb-3 flex gap-1.5 overflow-x-auto">
@@ -442,36 +430,13 @@ export function SettingsForm({ settings, demoMode }: Props) {
                 className={`relative h-7 rounded-[8px] px-2.5 text-[11.5px] font-bold uppercase transition ${legalLang === l ? "bg-white text-ink shadow-soft" : "text-muted hover:text-ink"}`}
               >
                 {l}
-                {l !== "fr" && !legal[l]?.[legalTab] && <span className="absolute right-1 top-1 size-1.5 rounded-full bg-amber-500" />}
+                {l !== "fr" && !legal[l]?.[legalTab] && <span className="absolute right-1 top-1 size-1.5 rounded-full bg-accent" />}
               </button>
             ))}
           </span>
         </div>
         <textarea value={legalValue} onChange={(e) => setLegalValue(e.target.value)} rows={12} dir={legalLang === "ar" ? "rtl" : undefined} className="field text-sm" aria-label={LEGAL.find((l) => l.key === legalTab)?.label} />
       </section>
-
-      {demoMode && (
-        <section className={`${box} border-l-4 border-highlight`}>
-          <h2 className="mb-1 font-extrabold">Réinitialiser la démonstration</h2>
-          <p className="mb-4 text-sm text-muted">Supprime toutes les commandes fictives et recharge le catalogue de départ (prix, stocks, produits). Les paramètres ci-dessus sont conservés.</p>
-          <button
-            type="button"
-            disabled={pending}
-            onClick={() =>
-              confirm("Réinitialiser les commandes et le catalogue de la démo ?") &&
-              start(async () => {
-                const res = await resetDemo();
-                setMsg(res.ok ? { ok: true, text: "Démonstration réinitialisée." } : { ok: false, text: res.error });
-                router.refresh();
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              })
-            }
-            className="inline-flex h-10 items-center gap-2 rounded-btn px-4 text-[13.5px] font-semibold ring-1 ring-line transition hover:bg-surface"
-          >
-            <RotateCcw className="size-4" /> Réinitialiser la démo
-          </button>
-        </section>
-      )}
 
       <div className="sticky bottom-4 z-10 flex justify-end rounded-card bg-white p-3 shadow-pop ring-1 ring-line">
         <button type="submit" disabled={pending} className="flex h-12 items-center justify-center gap-2 rounded-btn bg-accent px-8 text-sm font-bold text-on-accent transition hover:bg-accent-hover disabled:opacity-70">

@@ -1,11 +1,11 @@
 "use client";
 import { useT } from "@/lib/i18n-client";
 
-import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Check, ShoppingBag } from "lucide-react";
 import { useCart } from "@/lib/cart";
+import { MAX_QTY_PER_LINE } from "@/lib/order-limits";
 import { formatPrice, whatsappUrl } from "@/lib/format";
 import { useStore } from "../StoreProvider";
 import { WhatsAppIcon } from "../Icon";
@@ -16,13 +16,17 @@ type Props = { slug: string; name: string; price: number; image: string | null; 
 
 export function BuyBox({ slug, name, price, image, stock, url }: Props) {
   const t = useT();
-  const router = useRouter();
   const { add, setOpen } = useCart();
   const { whatsapp } = useStore();
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const main = useRef<HTMLDivElement>(null);
   const [bar, setBar] = useState(false); // barre fixe : seulement quand le bouton principal n'est plus à l'écran
+  // Signale la barre au bouton WhatsApp flottant, qui remonte alors au-dessus d'elle (sinon il reste en bas)
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-buybar", bar);
+    return () => document.documentElement.removeAttribute("data-buybar");
+  }, [bar]);
   useEffect(() => {
     // mesure au défilement : fiable même quand on dépasse le bouton d'un seul coup
     const on = () => main.current && setBar(main.current.getBoundingClientRect().bottom < 0);
@@ -36,7 +40,7 @@ export function BuyBox({ slug, name, price, image, stock, url }: Props) {
   }, []);
   const out = stock <= 0;
   const request = price <= 0; // « Prix sur demande » : pas d'achat en ligne
-  const max = Math.min(99, Math.max(1, stock));
+  const max = Math.min(MAX_QTY_PER_LINE, Math.max(1, stock));
 
   function onAdd() {
     add({ slug, name, price, image, stock }, qty);
@@ -48,7 +52,7 @@ export function BuyBox({ slug, name, price, image, stock, url }: Props) {
   function buyNow() {
     add({ slug, name, price, image, stock }, qty);
     setOpen(false);
-    router.push("/commande");
+    window.location.assign("/commande");
   }
 
   const addButton = (className = "") => (
@@ -56,7 +60,7 @@ export function BuyBox({ slug, name, price, image, stock, url }: Props) {
       type="button"
       onClick={onAdd}
       disabled={out}
-      className={`flex h-[52px] items-center justify-center gap-2.5 rounded-full text-[15px] font-bold transition-colors disabled:bg-line disabled:text-muted ${added ? "bg-success text-white" : "bg-accent text-on-accent hover:bg-accent-hover"} ${className}`}
+      className={`flex h-12 items-center justify-center gap-2.5 rounded-full text-[15px] font-bold lg:h-[52px] transition-colors disabled:bg-line disabled:text-muted ${added ? "bg-success text-white" : "bg-accent text-on-accent hover:bg-accent-hover"} ${className}`}
     >
       {added ? (
         <>
@@ -87,7 +91,7 @@ export function BuyBox({ slug, name, price, image, stock, url }: Props) {
         {addButton("flex-1")}
       </div>
       {!out && (
-        <button type="button" onClick={buyNow} className="btn btn-dark mt-2.5 h-[52px] w-full text-[15px] font-bold">
+        <button type="button" onClick={buyNow} className="btn btn-dark mt-2 h-12 w-full text-[15px] font-bold lg:mt-2.5 lg:h-[52px]">
           {t("Commander maintenant")}
         </button>
       )}
@@ -96,7 +100,7 @@ export function BuyBox({ slug, name, price, image, stock, url }: Props) {
           href={whatsappUrl(whatsapp, `Bonjour, je suis intéressé(e) par : ${name} (${formatPrice(price)})\n${url}`)}
           target="_blank"
           rel="noopener"
-          className="mt-2.5 flex h-11 items-center justify-center gap-2 text-sm font-semibold text-ink/80 hover:text-ink hover:underline"
+          className="mt-1 flex h-10 items-center justify-center gap-2 text-sm font-semibold text-ink/80 hover:text-ink hover:underline lg:mt-2.5 lg:h-11"
         >
           <WhatsAppIcon className="size-5 text-[#0D7A3E]" /> {t("Poser une question sur WhatsApp")}
         </a>

@@ -53,7 +53,7 @@ export function QuickToggles({ id, active, featured }: { id: number; active: boo
     });
   return (
     <span className={`relative z-10 inline-flex gap-1 ${pending ? "opacity-50" : ""}`}>
-      <button onClick={() => set({ featured: !featured })} title={featured ? "Retirer de la une" : "Mettre à la une"} aria-pressed={featured} className={`grid size-9 place-items-center rounded-[9px] transition hover:bg-surface ${featured ? "text-amber-500" : "text-muted/50"}`}>
+      <button onClick={() => set({ featured: !featured })} title={featured ? "Retirer de la une" : "Mettre à la une"} aria-pressed={featured} className={`grid size-9 place-items-center rounded-[9px] transition hover:bg-surface ${featured ? "text-accent" : "text-muted/50"}`}>
         <Star className="size-[18px]" fill={featured ? "currentColor" : "none"} />
       </button>
       <button onClick={() => set({ active: !active })} title={active ? "Masquer de la boutique" : "Afficher dans la boutique"} aria-pressed={active} className={`grid size-9 place-items-center rounded-[9px] transition hover:bg-surface ${active ? "text-success" : "text-muted/60"}`}>

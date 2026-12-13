@@ -18,8 +18,12 @@ export async function generateMetadata(): Promise<Metadata> {
     description: store.seo.description,
     alternates: { canonical: "/" },
     openGraph: { type: "website", locale: "fr_MA", siteName: store.identity.name, images: store.identity.logoLight ? [{ url: store.identity.logoLight }] : undefined },
+    // Icônes en fichiers fixes (public/) : servies directement par Cloudflare, sans calcul (plan gratuit)
+    icons: {
+      icon: [{ url: "/icon.png", type: "image/png", sizes: "512x512" }],
+      apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
+    },
     formatDetection: { telephone: false },
-    robots: store.demoMode ? { index: false, follow: false } : undefined,
   };
 }
 

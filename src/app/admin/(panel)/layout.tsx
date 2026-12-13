@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { ExternalLink, LogOut, TriangleAlert } from "lucide-react";
 import { logoutAction } from "@/app/admin/actions";
 import { requireAdmin } from "@/lib/auth";
@@ -18,7 +18,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     getStore(),
     orderStats(db.query),
     isEphemeralDb(),
-    db.query<{ n: number }>(`SELECT count(*)::int AS n FROM messages WHERE status = 'nouveau'`),
+    db.query<{ n: number }>(`SELECT count(*) AS n FROM messages WHERE status = 'nouveau'`),
   ]);
   return (
     <div className="min-h-screen bg-surface lg:grid lg:grid-cols-[250px_1fr]">
@@ -43,7 +43,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </div>
       </aside>
       <div className="min-w-0">
-        {store.demoMode && <p className="bg-highlight px-4 py-1.5 text-center text-[12px] font-semibold text-on-highlight">Mode démonstration : les commandes sont fictives.</p>}
         {ephemeral && (
           <p className="flex items-center justify-center gap-2 bg-red-600 px-4 py-2 text-center text-[12.5px] font-semibold text-white">
             <TriangleAlert className="size-4 shrink-0" /> Base de données temporaire : les modifications et commandes seront perdues au redémarrage. Configurez DATABASE_URL.

@@ -1,5 +1,5 @@
 import { t } from "@/lib/i18n";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 
 export default function NotFound() {
   return (

@@ -5,16 +5,16 @@ import { IMAGE_MIMES, isStoredUrl, storeDataUrl } from "@/lib/media";
 /** Actions du back-office. Chacune vérifie la session : une action serveur est un point d'entrée public. */
 import { audit } from "@/lib/audit";
 import { STATUS_LABELS } from "@/lib/order-status";
-import { logStock } from "@/lib/stock";
+import { logStock, stockLogStatement } from "@/lib/stock";
 import { normalizeCode } from "@/lib/promo";
 import { revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { login, logout, requireAdmin, requireOwner, requireManager, loginSecondFactor } from "@/lib/auth";
-import { getDb, toCents } from "@/lib/db";
-import { resetDemoData } from "@/lib/db-setup";
+import { getDb, toCents, type Statement } from "@/lib/db";
 import { slugify } from "@/lib/format";
+import { HOME_CATEGORIES_MAX } from "@/lib/home-categories";
 import { ORDER_STATUSES, recordReturn, setOrderStatus, updateOrderMeta, type OrderStatus } from "@/lib/orders";
-import { getStore, isDemoMode, saveSetting } from "@/lib/store";
+import { getStore, saveSetting } from "@/lib/store";
 import { promoSchema, categorySchema, fieldErrors, firstError, loginSchema, productSchema, settingsSchema } from "@/lib/validation";
 
 export type ActionResult = { ok: true; id?: number | string } | { ok: false; error: string; fields?: Record<string, string> };
@@ -96,8 +96,8 @@ export async function saveProduct(id: number | null, payload: Record<string, unk
     if (id) {
       await db.query(
         `UPDATE products SET slug=$1, sku=$2, name=$3, brand=$4, category=$5, price_cents=$6, promo_cents=$7, stock=$8, short_description=$9,
-           description=$10, images=$11::text::jsonb, attributes=$12::text::jsonb, variant_group=$13, variant_label=$14, featured=$15, active=$16,
-           extra=$17::text::jsonb, updated_at=now()
+           description=$10, images=$11, attributes=$12, variant_group=$13, variant_label=$14, featured=$15, active=$16,
+           extra=$17, updated_at=strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
          WHERE id=$18`,
         [...values, id],
       );
@@ -105,7 +105,7 @@ export async function saveProduct(id: number | null, payload: Record<string, unk
       const [row] = await db.query<{ id: number }>(
         `INSERT INTO products (slug, sku, name, brand, category, price_cents, promo_cents, stock, short_description, description,
                                images, attributes, variant_group, variant_label, featured, active, extra)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::text::jsonb,$12::text::jsonb,$13,$14,$15,$16,$17::text::jsonb) RETURNING id`,
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17) RETURNING id`,
         values,
       );
       savedId = row.id;
@@ -139,7 +139,7 @@ export async function quickUpdateProduct(id: number, patch: { price?: number; st
   if (!sets.length) return { ok: true };
   const db = await getDb();
   const [before] = patch.stock !== undefined ? await db.query<{ stock: number }>(`SELECT stock FROM products WHERE id = $1`, [id]) : [];
-  await db.query(`UPDATE products SET ${sets.join(", ")}, updated_at = now() WHERE id = $${params.push(id)}`, params);
+  await db.query(`UPDATE products SET ${sets.join(", ")}, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = $${params.push(id)}`, params);
   if (before && patch.stock !== undefined && before.stock !== patch.stock) await logStock(db.query, id, patch.stock - before.stock, "ajustement", { note: "Liste des produits" });
   const [pn] = await db.query<{ name: string }>(`SELECT name FROM products WHERE id = $1`, [id]);
   await audit(
@@ -179,11 +179,11 @@ export async function bulkProducts(ids: number[], action: "show" | "hide" | "fea
   if (!list.length) return { ok: false, error: "Aucun produit sélectionné." };
   const db = await getDb();
   const sql = {
-    show: `UPDATE products SET active = true, updated_at = now() WHERE id = ANY($1::int[])`,
-    hide: `UPDATE products SET active = false, updated_at = now() WHERE id = ANY($1::int[])`,
-    feature: `UPDATE products SET featured = true, updated_at = now() WHERE id = ANY($1::int[])`,
-    unfeature: `UPDATE products SET featured = false, updated_at = now() WHERE id = ANY($1::int[])`,
-    delete: `DELETE FROM products WHERE id = ANY($1::int[])`,
+    show: `UPDATE products SET active = true, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id IN (SELECT value FROM json_each($1))`,
+    hide: `UPDATE products SET active = false, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id IN (SELECT value FROM json_each($1))`,
+    feature: `UPDATE products SET featured = true, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id IN (SELECT value FROM json_each($1))`,
+    unfeature: `UPDATE products SET featured = false, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id IN (SELECT value FROM json_each($1))`,
+    delete: `DELETE FROM products WHERE id IN (SELECT value FROM json_each($1))`,
   }[action];
   if (!sql) return { ok: false, error: "Action inconnue." };
   await db.query(sql, [list]);
@@ -198,14 +198,17 @@ export async function saveStockLevels(changes: { id: number; stock: number }[], 
   const db = await getDb();
   const list = changes.filter((c) => Number.isInteger(c.id) && Number.isInteger(c.stock) && c.stock >= 0 && c.stock <= 100000).slice(0, 500);
   if (!list.length) return { ok: false, error: "Aucune quantité modifiée." };
-  await db.tx(async (q) => {
-    for (const c of list) {
-      const [b] = await q<{ stock: number }>(`SELECT stock FROM products WHERE id = $1 FOR UPDATE`, [c.id]);
-      if (!b || b.stock === c.stock) continue;
-      await q(`UPDATE products SET stock = $2, updated_at = now() WHERE id = $1`, [c.id, c.stock]);
-      await logStock(q, c.id, c.stock - b.stock, reason === "reception" ? "reception" : "ajustement", { note: String(note ?? "") });
-    }
-  });
+  const ids = list.map((c) => c.id);
+  const current = await db.query<{ id: number; stock: number }>(`SELECT id, stock FROM products WHERE id IN (SELECT value FROM json_each($1))`, [ids]);
+  const before = new Map(current.map((r) => [r.id, r.stock]));
+  const statements: Statement[] = [];
+  for (const c of list) {
+    const old = before.get(c.id);
+    if (old === undefined || old === c.stock) continue;
+    statements.push({ text: `UPDATE products SET stock = $2, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = $1`, params: [c.id, c.stock] });
+    statements.push(stockLogStatement(c.id, c.stock - old, reason === "reception" ? "reception" : "ajustement", { note: String(note ?? "") }));
+  }
+  if (statements.length) await db.batch(statements);
   await audit("stock.enregistre", `${list.length} produit(s)`, `${reason === "reception" ? "Réception fournisseur" : "Ajustement"}${note ? ` · ${note}` : ""}`);
   revalidateTag("catalog");
   return { ok: true };
@@ -226,12 +229,12 @@ export async function savePromo(original: string | null, payload: Record<string,
   const values = [p.code, p.kind, p.kind === "shipping" ? 0 : p.value, Math.round(p.minAmount * 100), p.startsOn || null, p.endsOn || null, p.maxUses, JSON.stringify(p.categories), p.active];
   if (original) {
     await db.query(
-      `UPDATE promo_codes SET code=$1, kind=$2, value=$3, min_cents=$4, starts_on=$5, ends_on=$6, max_uses=$7, categories=$8::text::jsonb, active=$9 WHERE code=$10`,
+      `UPDATE promo_codes SET code=$1, kind=$2, value=$3, min_cents=$4, starts_on=$5, ends_on=$6, max_uses=$7, categories=$8, active=$9 WHERE code=$10`,
       [...values, normalizeCode(original)],
     );
   } else {
     await db.query(
-      `INSERT INTO promo_codes (code, kind, value, min_cents, starts_on, ends_on, max_uses, categories, active) VALUES ($1,$2,$3,$4,$5,$6,$7,$8::text::jsonb,$9)`,
+      `INSERT INTO promo_codes (code, kind, value, min_cents, starts_on, ends_on, max_uses, categories, active) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
       values,
     );
   }
@@ -279,13 +282,13 @@ export async function saveCategory(originalSlug: string | null, payload: Record<
 
     const seo = JSON.stringify(c.seo ?? {});
     if (originalSlug) {
-      await db.query(`UPDATE categories SET name=$2, position=$3, spec_keys=$4::text::jsonb, active=$5, seo=$6::text::jsonb ${image !== undefined ? ", image=$7" : ""} WHERE slug=$1`, [
+      await db.query(`UPDATE categories SET name=$2, position=$3, spec_keys=$4, active=$5, seo=$6 ${image !== undefined ? ", image=$7" : ""} WHERE slug=$1`, [
         originalSlug, c.name, c.position, JSON.stringify(c.specKeys), c.active, seo, ...(image !== undefined ? [image] : []),
       ]);
     } else {
       const [dup] = await db.query(`SELECT 1 FROM categories WHERE slug = $1`, [c.slug]);
       if (dup) return { ok: false, error: "Une catégorie porte déjà ce nom." };
-      await db.query(`INSERT INTO categories (slug, name, image, position, spec_keys, active, seo) VALUES ($1,$2,$3,$4,$5::text::jsonb,$6,$7::text::jsonb)`, [
+      await db.query(`INSERT INTO categories (slug, name, image, position, spec_keys, active, seo) VALUES ($1,$2,$3,$4,$5,$6,$7)`, [
         c.slug, c.name, image ?? null, c.position, JSON.stringify(c.specKeys), c.active, seo,
       ]);
     }
@@ -300,7 +303,7 @@ export async function saveCategory(originalSlug: string | null, payload: Record<
 export async function deleteCategory(slug: string): Promise<ActionResult> {
   await requireManager();
   const db = await getDb();
-  const [{ n }] = await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM products WHERE category = $1`, [slug]);
+  const [{ n }] = await db.query<{ n: number }>(`SELECT count(*) AS n FROM products WHERE category = $1`, [slug]);
   if (n > 0) return { ok: false, error: `Cette catégorie contient ${n} produit${n > 1 ? "s" : ""}. Déplacez-les ou supprimez-les d'abord.` };
   await db.query(`DELETE FROM categories WHERE slug = $1`, [slug]);
   await audit("rayon.supprime", slug);
@@ -405,16 +408,6 @@ export async function saveSettings(payload: Record<string, unknown>): Promise<Ac
   }
 }
 
-/** Démo uniquement : efface les commandes fictives et recharge le catalogue de départ. */
-export async function resetDemo(): Promise<ActionResult> {
-  await requireOwner();
-  if (!isDemoMode()) return { ok: false, error: "Disponible uniquement en mode démonstration." };
-  await resetDemoData(await getDb());
-  await audit("demo.reinitialise");
-  revalidateTag("catalog");
-  return { ok: true };
-}
-
 /** Logo d'une marque : nouvelle image (data-URL) ou suppression (null). */
 export async function saveBrandLogo(slug: string, dataUrl: string | null): Promise<ActionResult> {
   await requireManager();
@@ -429,6 +422,45 @@ export async function saveBrandLogo(slug: string, dataUrl: string | null): Promi
   }
 }
 
+/** Rayons de l'accueil : 6 au plus sur téléphone, 8 au plus sur ordinateur (dans l'ordre donné). */
+export async function saveHomeCategories(mobile: string[], desktop: string[]): Promise<ActionResult> {
+  await requireManager();
+  try {
+    const db = await getDb();
+    const known = new Set((await db.query<{ slug: string }>(`SELECT slug FROM categories`)).map((r) => r.slug));
+    const clean = (list: unknown, max: number) => [...new Set(Array.isArray(list) ? list.map(String) : [])].filter((s) => known.has(s)).slice(0, max);
+    const choice = { mobile: clean(mobile, HOME_CATEGORIES_MAX.mobile), desktop: clean(desktop, HOME_CATEGORIES_MAX.desktop) };
+    const current = await getStore();
+    await saveSetting("home", { ...current.home, categories: choice });
+    await audit("accueil.categories", `${choice.mobile.length} sur téléphone, ${choice.desktop.length} sur ordinateur`);
+    revalidateTag("store");
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "Enregistrement impossible." };
+  }
+}
+
+/** Nouvelle marque (nom obligatoire, logo facultatif en data-URL). */
+export async function createBrand(name: string, dataUrl: string | null): Promise<ActionResult> {
+  await requireManager();
+  const clean = String(name ?? "").replace(/\s+/g, " ").trim();
+  if (clean.length < 2 || clean.length > 60) return { ok: false, error: "Indiquez le nom de la marque (2 à 60 caractères)." };
+  const slug = slugify(clean);
+  if (!slug) return { ok: false, error: "Ce nom ne peut pas être utilisé : ajoutez au moins une lettre ou un chiffre." };
+  try {
+    const db = await getDb();
+    const [exists] = await db.query<{ name: string }>(`SELECT name FROM brands WHERE slug = $1`, [slug]);
+    if (exists) return { ok: false, error: `La marque « ${exists.name} » existe déjà.` };
+    const logo = dataUrl ? await storeDataUrl(dataUrl, [...IMAGE_MIMES, "image/svg+xml"], 400 * 1024) : null;
+    await db.query(`INSERT INTO brands (slug, name, logo) VALUES ($1, $2, $3)`, [slug, clean, logo]);
+    await audit("marque.creee", clean, logo ? "avec logo" : "sans logo");
+    revalidateTag("catalog");
+    return { ok: true, id: slug };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "Enregistrement impossible." };
+  }
+}
+
 /* ───────── Clients ───────── */
 
 /** Supprime le compte client (les commandes sont conservées, sans lien vers le compte) et clôt ses demandes. */
@@ -437,7 +469,7 @@ export async function deleteCustomerAccount(customerId: number): Promise<ActionR
   const db = await getDb();
   const [c] = await db.query<{ phone: string; name: string }>(`SELECT phone, name FROM customers WHERE id = $1`, [customerId]);
   if (!c) return { ok: false, error: "Compte introuvable." };
-  await db.query(`UPDATE deletion_requests SET status = 'traitee', closed_at = now() WHERE customer_id = $1 AND status = 'ouverte'`, [customerId]);
+  await db.query(`UPDATE deletion_requests SET status = 'traitee', closed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE customer_id = $1 AND status = 'ouverte'`, [customerId]);
   await db.query(`DELETE FROM customers WHERE id = $1`, [customerId]);
   await audit("client.supprime", `${c.name} (${c.phone})`);
   return { ok: true };
@@ -446,7 +478,7 @@ export async function deleteCustomerAccount(customerId: number): Promise<ActionR
 export async function closeDeletionRequest(id: number): Promise<ActionResult> {
   await requireManager();
   const db = await getDb();
-  const [r] = await db.query<{ phone: string }>(`UPDATE deletion_requests SET status = 'close', closed_at = now() WHERE id = $1 RETURNING phone`, [id]);
+  const [r] = await db.query<{ phone: string }>(`UPDATE deletion_requests SET status = 'close', closed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = $1 RETURNING phone`, [id]);
   await audit("client.demande", r?.phone ?? `#${id}`, "clôturée sans suppression");
   return { ok: true };
 }
@@ -456,7 +488,7 @@ export async function closeDeletionRequest(id: number): Promise<ActionResult> {
 export async function setMessageStatus(id: number, done: boolean): Promise<ActionResult> {
   const me = await requireAdmin();
   await (await getDb()).query(
-    `UPDATE messages SET status = $2, handled_by = $3, handled_at = ${done ? "now()" : "NULL"} WHERE id = $1`,
+    `UPDATE messages SET status = $2, handled_by = $3, handled_at = ${done ? "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')" : "NULL"} WHERE id = $1`,
     [id, done ? "traite" : "nouveau", done ? me.email : ""],
   );
   await audit("message.statut", `#${id}`, done ? "traité" : "rouvert");

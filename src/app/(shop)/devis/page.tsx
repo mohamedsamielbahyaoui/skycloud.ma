@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { Camera } from "lucide-react";
 import { storeConfig } from "@config/store.config";
 import { getStore } from "@/lib/store";

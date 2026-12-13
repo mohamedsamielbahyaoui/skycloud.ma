@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { fetchProducts } from "@/lib/catalog";
 import { getDb } from "@/lib/db";
 import { formatDate, formatPrice } from "@/lib/format";

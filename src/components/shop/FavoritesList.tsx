@@ -1,7 +1,7 @@
 "use client";
 import { useT } from "@/lib/i18n-client";
 
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { useEffect, useState } from "react";
 import { Heart } from "lucide-react";
 import { productCards } from "@/app/actions/cart";

@@ -7,16 +7,11 @@ import { storeConfig, type StoreSettings } from "@config/store.config";
 import { getDb } from "./db";
 
 export type { StoreSettings, ShippingZone, HeroSlide } from "@config/store.config";
-export type Store = StoreSettings & { demoMode: boolean; currency: string; domain: string };
+export type Store = StoreSettings & { currency: string; domain: string };
 
 import { mergeSettings, type SettingsKey } from "./store-pure";
 
 export * from "./store-pure";
-
-export function isDemoMode() {
-  const env = process.env.STORE_DEMO_MODE;
-  return env === undefined ? storeConfig.demoMode : env !== "false";
-}
 
 async function loadOverrides(): Promise<Partial<StoreSettings>> {
   const db = await getDb();
@@ -28,14 +23,14 @@ const cachedOverrides = unstable_cache(loadOverrides, ["store-settings"], { tags
 
 export async function getStore(): Promise<Store> {
   const settings = mergeSettings(await cachedOverrides());
-  return { ...settings, demoMode: isDemoMode(), currency: storeConfig.currency, domain: process.env.STORE_DOMAIN || storeConfig.domain };
+  return { ...settings, currency: storeConfig.currency, domain: process.env.STORE_DOMAIN || storeConfig.domain };
 }
 
 export async function saveSetting<K extends SettingsKey>(key: K, value: StoreSettings[K]) {
   const db = await getDb();
   await db.query(
-    `INSERT INTO settings (key, value) VALUES ($1, $2::text::jsonb)
-     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()`,
+    `INSERT INTO settings (key, value) VALUES ($1, $2)
+     ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')`,
     [key, JSON.stringify(value)],
   );
 }
@@ -46,7 +41,6 @@ export type PublicStore = {
   closedMessage: string;
   name: string;
   shortName: string;
-  demoMode: boolean;
   phone: string;
   whatsapp: string;
   cashOnDelivery: boolean;
@@ -61,7 +55,6 @@ export function toPublicStore(s: Store): PublicStore {
     closedMessage: s.commerce.closedMessage || "Les commandes en ligne sont fermées pour le moment. Contactez-nous par téléphone ou WhatsApp.",
     name: s.identity.name,
     shortName: s.identity.shortName,
-    demoMode: s.demoMode,
     phone: s.contact.phone,
     whatsapp: s.contact.whatsapp,
     cashOnDelivery: s.commerce.cashOnDelivery,

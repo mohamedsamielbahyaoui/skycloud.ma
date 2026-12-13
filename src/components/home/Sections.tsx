@@ -1,8 +1,5 @@
-import { MapPlaceholder } from "../shop/MapPlaceholder";
-import fs from "node:fs";
-import path from "node:path";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { ArrowRight, ArrowUpRight, ChevronRight, Clock, MapPin, Phone, Star } from "lucide-react";
 import { categoryStats, toCard, type Category, type Product } from "@/lib/catalog";
 import type { Store } from "@/lib/store";
@@ -13,6 +10,8 @@ import { AutoScroller } from "./AutoScroller";
 import { ProductCard } from "../shop/ProductCard";
 import { StoreMap } from "../shop/StoreMap";
 import { Rail } from "./Rail";
+import { brandLogo } from "@/lib/brand-logos";
+import { pickHomeCategories, type HomeCategoriesChoice } from "@/lib/home-categories";
 
 export function SectionTitle({ title, href, linkLabel }: { title: string; href?: string; linkLabel?: string }) {
   return (
@@ -27,58 +26,190 @@ export function SectionTitle({ title, href, linkLabel }: { title: string; href?:
   );
 }
 
-/** Deux encarts photo à côté de la bannière : nouveautés et contact. */
-export function SideTiles({ store }: { store: Store }) {
-  const tiles = [
-    { href: "/boutique?tri=nouveautes", image: store.home.scenes?.nouveautes || "/brand/scenes/nouveautes.webp", title: t("Nouveautés"), text: t("Les derniers produits arrivés en magasin."), cta: t("Découvrir") },
-    { href: "/contact", image: store.home.scenes?.contact || "/brand/scenes/contact.webp", title: t("Contactez-nous"), text: store.contact.phone ? `${t("Un conseil avant d'acheter ?")} \u2066${store.contact.phone}\u2069` : t("Un conseil avant d'acheter ?"), cta: t("Nous écrire") },
+const TILE = "relative isolate flex flex-col overflow-hidden rounded-card p-3.5 md:min-h-[190px] md:p-6";
+
+/** Encart avec la photo choisie dans le back-office (Paramètres → images de l'accueil). */
+function PhotoTile({ href, image, title, text, cta }: { href: string; image: string; title: string; text: string; cta: string }) {
+  return (
+    <Link href={href} className={`group ${TILE} justify-end bg-dark text-white`}>
+      <Image src={image} alt="" fill sizes="(min-width:1024px) 340px, 50vw" className="-z-20 object-cover object-[68%_30%] transition-transform duration-700 ease-out group-hover:scale-105" />
+      <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+      <h2 className="text-[17px] font-bold leading-tight md:text-[22px]">{title}</h2>
+      <p className="mt-1 line-clamp-2 text-[12.5px] text-white/85 md:text-[14px]">{text}</p>
+      <span className="mt-2.5 flex items-center gap-1 text-[13px] font-semibold md:text-[14px]">
+        {cta} <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
+      </span>
+    </Link>
+  );
+}
+
+/** Nouveautés : les vraies photos des 3 derniers produits arrivés, posées en éventail. */
+function NewestTile({ products }: { products: Product[] }) {
+  const tilt = [
+    "-rotate-[7deg] translate-y-1.5 group-hover:-rotate-[10deg] group-hover:-translate-x-1",
+    "z-10 -translate-y-1 group-hover:-translate-y-2.5",
+    "rotate-[7deg] translate-y-1.5 group-hover:rotate-[10deg] group-hover:translate-x-1",
   ];
   return (
-    <div className="grid grid-cols-2 gap-2.5 max-lg:mt-2.5 max-md:px-4 md:gap-4 md:max-lg:mt-4 lg:grid-cols-1">
-      {tiles.map((x) => (
-        <Link key={x.href} href={x.href} className="group relative isolate flex min-h-[230px] flex-col justify-end overflow-hidden rounded-card bg-dark p-4 text-white md:min-h-[190px] md:p-6">
-          <Image src={x.image} alt="" fill sizes="(min-width:1024px) 340px, 50vw" className="-z-20 object-cover object-[68%_30%] transition-transform duration-700 ease-out group-hover:scale-105" />
-          <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-          <h2 className="text-[17px] font-bold leading-tight md:text-[22px]">{x.title}</h2>
-          <p className="mt-1 line-clamp-2 text-[12.5px] text-white/85 md:text-[14px]">{x.text}</p>
-          <span className="mt-2.5 flex items-center gap-1 text-[13px] font-semibold md:text-[14px]">
-            {x.cta} <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
+    <Link
+      href="/boutique?tri=nouveautes"
+      className={`group ${TILE} bg-accent-soft ring-1 ring-inset ring-accent/10`}
+      style={{ backgroundImage: "radial-gradient(circle at 100% 100%, #fff, transparent 55%)" }}
+    >
+      <h2 className="text-[17px] font-bold leading-tight text-ink md:text-[22px]">{t("Nouveautés")}</h2>
+      <p className="mt-1 line-clamp-2 text-[12.5px] text-muted max-md:[@media(max-height:720px)]:hidden md:text-[14px]">{t("Les derniers produits arrivés en magasin.")}</p>
+      <span className="mt-2 flex items-center gap-1 text-[13px] font-semibold text-accent-ink md:text-[14px]">
+        {t("Découvrir")} <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
+      </span>
+      <span className="mt-auto flex items-end justify-center pb-2 pt-4 md:pb-0 lg:justify-end">
+        {products.map((p, i) => (
+          <span
+            key={p.slug}
+            className={`relative grid aspect-square w-[38%] max-w-[104px] shrink-0 place-items-center rounded-[18px] bg-white p-2 shadow-pop ring-1 ring-black/5 transition-transform duration-500 ease-out ${i ? "-ms-[7%]" : ""} ${tilt[i]}`}
+          >
+            <Image src={p.images[0]} alt="" width={104} height={104} sizes="104px" className="size-full object-contain" />
           </span>
-        </Link>
-      ))}
+        ))}
+      </span>
+    </Link>
+  );
+}
+
+/** Contact : le numéro sur une ligne, et les deux gestes utiles (WhatsApp, appel). */
+function ContactTile({ phone, whatsapp }: { phone: string; whatsapp: string }) {
+  const button = "inline-flex h-11 shrink-0 items-center md:flex-1 justify-center gap-2 whitespace-nowrap rounded-full px-4 text-[15px] font-semibold transition active:scale-[0.97] md:text-[15px]";
+  // Halos lumineux peints dans le fond même (des éléments flous débordaient des coins arrondis sur iPhone)
+  const glow =
+    "radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 60%), radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%)";
+  return (
+    <div className={`${TILE} bg-dark text-white`} style={{ backgroundImage: glow }}>
+      <p className="text-[12px] leading-tight text-white/70 max-md:[@media(max-height:720px)]:hidden md:text-[14px] md:leading-snug">{t("Un conseil avant d'acheter ?")}</p>
+      <h2 className="mt-0.5 text-[17px] font-bold leading-tight md:text-[22px]">
+        <Link href="/contact" className="after:absolute after:inset-0 after:content-['']">{t("Contactez-nous")}</Link>
+      </h2>
+      {phone && (
+        <p dir="ltr" className="mt-1 whitespace-nowrap text-[17px] md:mt-2 font-semibold tabular-nums tracking-[-0.01em] md:text-[24px] rtl:text-end">
+          {phone}
+        </p>
+      )}
+      <div className="relative z-10 mt-auto flex gap-2 pt-3 max-md:flex-col md:gap-2.5 md:pt-4">
+        {whatsapp ? (
+          <a href={whatsappUrl(whatsapp, "Bonjour, j'ai une question sur un produit.")} target="_blank" rel="noopener" className={`${button} bg-[#0D7A3E] hover:bg-[#0A6534]`}>
+            <WhatsAppIcon className="size-5" /> {t("WhatsApp")}
+          </a>
+        ) : (
+          <Link href="/contact" className={`${button} bg-white text-ink hover:bg-white/90`}>
+            {t("Nous écrire")}
+          </Link>
+        )}
+        {phone && (
+          <a href={telLink(phone)} className={`${button} bg-white/10 ring-1 ring-inset ring-white/15 hover:bg-white/15`}>
+            <Phone className="size-5" /> {t("Appeler")}
+          </a>
+        )}
+      </div>
     </div>
   );
 }
 
-export function CategoryGrid({ categories, products }: { categories: Category[]; products: Product[] }) {
-  const cats = categories
+/**
+ * Deux encarts à côté de la bannière : nouveautés et contact. Une photo choisie dans le back-office
+ * reste prioritaire ; sinon, les vraies photos du catalogue et un encart de contact sans image.
+ */
+export function SideTiles({ store, newest }: { store: Store; newest: Product[] }) {
+  const scenes = store.home.scenes ?? {};
+  const shots = newest.filter((p) => p.images[0]).slice(0, 3);
+  const { phone, whatsapp } = store.contact;
+  const contactText = phone ? `${t("Un conseil avant d'acheter ?")} ⁦${phone}⁩` : t("Un conseil avant d'acheter ?");
+  return (
+    <div className="grid shrink-0 grid-cols-2 gap-2.5 max-lg:mt-2.5 max-md:px-4 md:gap-4 md:max-lg:mt-4 lg:grid-cols-1">
+      {scenes.nouveautes || shots.length < 2 ? (
+        <PhotoTile href="/boutique?tri=nouveautes" image={scenes.nouveautes || "/brand/scenes/nouveautes-v2.webp"} title={t("Nouveautés")} text={t("Les derniers produits arrivés en magasin.")} cta={t("Découvrir")} />
+      ) : (
+        <NewestTile products={shots} />
+      )}
+      {scenes.contact ? (
+        <PhotoTile href="/contact" image={scenes.contact} title={t("Contactez-nous")} text={contactText} cta={t("Nous écrire")} />
+      ) : (
+        <ContactTile phone={phone} whatsapp={whatsapp} />
+      )}
+    </div>
+  );
+}
+
+type CategoryCard = Category & { count: number; image: string | null };
+
+/** Rayons non vides, avec leur nombre de produits et une image (celle du rayon, sinon la photo d'un de ses produits). */
+export function categoryCards(categories: Category[], products: Product[]): CategoryCard[] {
+  return categories
     .map((c) => ({ ...c, ...categoryStats(products, c.slug), image: c.image ?? products.find((p) => p.category === c.slug)?.images[0] ?? null }))
     .filter((c) => c.count > 0);
-  if (!cats.length) return null;
+}
+
+/** Tuile d'un rayon : grande photo, nom et nombre de produits en bas. `fill` : remplit la cellule de la grille (accueil) ; sinon format presque carré. */
+export function CategoryTile({ c, i, fill = false }: { c: CategoryCard; i: number; fill?: boolean }) {
   return (
-    <section className="container-x mt-12 md:mt-16">
-      <div className="mb-5 flex md:mb-7">
-        <SectionTitle title={t("Catégories")} href="/boutique" linkLabel={t("Tout le catalogue")} />
+    <Link
+      href={`/categorie/${c.slug}`}
+      className={`group relative flex flex-col overflow-hidden rounded-[24px] p-3 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-pop md:rounded-[28px] md:p-4 ${fill ? "h-full" : "aspect-[1/1.05]"}`}
+      style={{ backgroundColor: `color-mix(in srgb, var(--accent) ${[7, 11, 5, 9][i % 4]}%, white)` }}
+    >
+      <span className="relative block min-h-0 w-full flex-1">
+        {c.image && (
+          <Image
+            src={c.image}
+            alt=""
+            fill
+            sizes="(min-width:768px) 300px, 46vw"
+            className="object-contain p-1 mix-blend-multiply transition-transform duration-500 ease-out group-hover:-rotate-3 group-hover:scale-110 md:p-2"
+          />
+        )}
+      </span>
+      <span className="relative z-10 mt-2 flex items-end justify-between gap-2">
+        <span className="min-w-0">
+          <span className="line-clamp-2 block text-[14px] font-bold leading-tight md:text-[18px]">{t(c.name)}</span>
+          <span className="mt-0.5 block text-[11.5px] text-ink/70 md:text-[13px]">{c.count > 1 ? t("{n} produits", { n: c.count }) : t("1 produit")}</span>
+        </span>
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-ink shadow-soft transition duration-300 group-hover:bg-accent group-hover:text-on-accent md:size-10">
+          <ArrowUpRight className="size-4 md:size-[18px] rtl:-scale-x-100" />
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+/**
+ * Rayons de l'accueil : 6 sur téléphone (2 × 3), 8 sur ordinateur (4 × 2), choisis dans le back-office.
+ * La grille est calée sur la hauteur de l'écran : tous les rayons se voient d'un coup, sans défiler.
+ */
+export function CategoryGrid({ categories, products, choice }: { categories: Category[]; products: Product[]; choice?: Partial<HomeCategoriesChoice> | null }) {
+  const cats = categoryCards(categories, products);
+  if (!cats.length) return null;
+  const { mobile, desktop } = pickHomeCategories(cats, choice);
+  return (
+    <section id="categories" className="container-x mt-12 md:mt-16">
+      <div className="mb-4 flex md:mb-6">
+        <SectionTitle title={t("Catégories")} href="/categories" linkLabel={t("Toutes les catégories")} />
       </div>
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
-        {cats.map((c, i) => (
-          <li key={c.slug}>
-            <Link
-              href={`/categorie/${c.slug}`}
-              className="group relative flex aspect-[1/1.05] flex-col overflow-hidden rounded-[28px] p-4 transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-pop md:rounded-[32px] md:p-6"
-              style={{ backgroundColor: `color-mix(in srgb, var(--accent) ${[7, 11, 5, 9][i % 4]}%, white)` }}
-            >
-              <span className="relative z-10">
-                <span className="block text-[15.5px] font-bold leading-tight md:text-[20px]">{t(c.name)}</span>
-                <span className="mt-0.5 block text-[12px] text-ink/75 md:text-[13.5px]">{c.count > 1 ? t("{n} produits", { n: c.count }) : t("1 produit")}</span>
-              </span>
-              <span className="relative mt-auto block h-[62%] w-full">
-                {c.image && <Image src={c.image} alt="" fill sizes="(min-width:768px) 280px, 46vw" className="object-contain object-bottom mix-blend-multiply transition-transform duration-500 ease-out group-hover:-rotate-3 group-hover:scale-110" />}
-              </span>
-              <span className="absolute bottom-3 end-3 z-10 grid size-9 place-items-center rounded-full bg-white text-ink shadow-soft transition duration-300 group-hover:bg-accent group-hover:text-on-accent md:bottom-5 md:end-5 md:size-10">
-                <ArrowUpRight className="size-[18px] rtl:-scale-x-100" />
-              </span>
-            </Link>
+      {/* Téléphone : écran moins l'en-tête (110 px), la barre du bas (58 px) et le titre */}
+      <ul
+        className="grid grid-cols-2 gap-2.5 md:hidden"
+        style={{ gridTemplateRows: `repeat(${Math.ceil(mobile.length / 2)}, minmax(0, 1fr))`, height: `clamp(${Math.ceil(mobile.length / 2) * 130}px, calc((100svh - 240px - env(safe-area-inset-bottom)) * ${Math.ceil(mobile.length / 2) / 3}), ${Math.ceil(mobile.length / 2) * 210}px)` }}
+      >
+        {mobile.map((c, i) => (
+          <li key={c.slug} className="min-h-0">
+            <CategoryTile c={c} i={i} fill />
+          </li>
+        ))}
+      </ul>
+      {/* Ordinateur : écran moins l'en-tête fixe (≈ 160 px) et le titre */}
+      <ul
+        className="hidden grid-cols-4 gap-4 md:grid lg:gap-5"
+        style={{ gridTemplateRows: `repeat(${Math.ceil(desktop.length / 4)}, minmax(0, 1fr))`, height: `clamp(${Math.ceil(desktop.length / 4) * 190}px, calc((100vh - 270px) * ${Math.ceil(desktop.length / 4) / 2}), ${Math.ceil(desktop.length / 4) * 330}px)` }}
+      >
+        {desktop.map((c, i) => (
+          <li key={c.slug} className="min-h-0">
+            <CategoryTile c={c} i={i} fill />
           </li>
         ))}
       </ul>
@@ -102,19 +233,10 @@ export function ProductRail({ title, href, products }: { title: string; href?: s
   );
 }
 
-/** Logo officiel d'une marque s'il est présent dans public/brands, sinon son nom. */
-const BRAND_LOGOS = (() => {
-  try {
-    return new Map(fs.readdirSync(path.join(process.cwd(), "public", "brands")).map((f) => [f.replace(/\.\w+$/, ""), `/brands/${f}`]));
-  } catch {
-    return new Map<string, string>();
-  }
-})();
-
 export function BrandGrid({ brands }: { brands: { slug: string; name: string; logo?: string | null }[] }) {
   if (brands.length < 4) return null;
   return (
-    <section className="container-x mt-12 md:mt-16" aria-label={t("Nos marques")}>
+    <section id="marques" className="container-x mt-12 md:mt-16" aria-label={t("Nos marques")}>
       <div className="mb-5 flex md:mb-7">
         <SectionTitle title={t("Nos marques")} />
       </div>
@@ -123,7 +245,7 @@ export function BrandGrid({ brands }: { brands: { slug: string; name: string; lo
           {[0, 1].map((copy) => (
             <ul key={copy} aria-hidden={copy === 1 || undefined} className="flex shrink-0 items-center">
               {brands.map((b) => {
-                const logo = b.logo || BRAND_LOGOS.get(b.slug);
+                const logo = brandLogo(b.slug, b.logo);
                 return (
                   <li key={b.slug} className="px-2 md:px-3">
                     <Link
@@ -134,7 +256,7 @@ export function BrandGrid({ brands }: { brands: { slug: string; name: string; lo
                     >
                       {logo ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={logo} alt={b.name} loading="lazy" className="max-h-9 max-w-full object-contain transition duration-300 group-hover:scale-105 md:max-h-11" />
+                        <img src={logo} alt={b.name} loading="lazy" draggable={false} className="h-9 w-auto max-w-full object-contain transition duration-300 group-hover:scale-105 md:h-11" />
                       ) : (
                         <span className="text-center text-[15px] font-extrabold uppercase tracking-[0.06em] text-ink transition duration-300 group-hover:text-accent md:text-[18px]">{b.name}</span>
                       )}
@@ -277,7 +399,7 @@ export function StoreTeaser({ store }: { store: Store }) {
 
 export function StoreSection({ store }: { store: Store }) {
   const { contact, identity } = store;
-  if (!contact.address && !contact.mapsQuery && !contact.phone && !contact.whatsapp && !store.demoMode) return null;
+  if (!contact.address && !contact.mapsQuery && !contact.phone && !contact.whatsapp) return null;
   return (
     <section className="container-x mt-12 md:mt-16">
       <div className="mb-5 flex md:mb-7">
@@ -286,9 +408,9 @@ export function StoreSection({ store }: { store: Store }) {
       <div className="grid gap-4 lg:grid-cols-[400px_1fr] lg:gap-6">
         <div className="rounded-card bg-surface p-6 md:p-8">
           <h3 className="text-[19px] font-bold">{identity.name}</h3>
-          {(contact.address || store.demoMode) && (
-            <p className={`mt-3 flex items-start gap-2.5 text-[14.5px] ${contact.address ? "text-ink/80" : "text-muted"}`}>
-              <MapPin className="mt-0.5 size-[18px] shrink-0 text-accent" /> {contact.address || t("Adresse de votre magasin")}
+          {contact.address && (
+            <p className="mt-3 flex items-start gap-2.5 text-[14.5px] text-ink/80">
+              <MapPin className="mt-0.5 size-[18px] shrink-0 text-accent" /> {contact.address}
             </p>
           )}
           {contact.hours.length > 0 && (
@@ -310,28 +432,20 @@ export function StoreSection({ store }: { store: Store }) {
                 <WhatsAppIcon className="size-5" /> {t("Écrire sur WhatsApp")}
               </a>
             )}
-            {contact.phone ? (
+            {contact.phone && (
               <a href={telLink(contact.phone)} className="btn bg-white text-ink hover:bg-white/70">
                 <Phone className="size-[18px]" /> <span dir="ltr">{contact.phone}</span>
               </a>
-            ) : store.demoMode && (
-              <span className="btn bg-white text-muted">
-                <Phone className="size-[18px]" /> {t("Votre numéro")}
-              </span>
             )}
-            {contact.mapsUrl ? (
+            {contact.mapsUrl && (
               <a href={contact.mapsUrl} target="_blank" rel="noopener" className="btn btn-dark">
                 <MapPin className="size-[18px]" /> {t("Itinéraire")}
               </a>
-            ) : store.demoMode && (
-              <span className="btn btn-dark cursor-default opacity-50" title={t("Ajoutez votre lien Google Maps dans Paramètres.")}>
-                <MapPin className="size-[18px]" /> {t("Itinéraire")}
-              </span>
             )}
           </div>
         </div>
         <div className="relative min-h-[300px] overflow-hidden rounded-card bg-surface lg:min-h-[400px]">
-          {contact.mapsQuery ? <StoreMap query={contact.mapsQuery} name={identity.name} className="absolute inset-0 h-full" /> : store.demoMode ? <MapPlaceholder className="absolute inset-0 h-full" /> : <div className="grid h-full place-items-center p-8 text-center text-sm text-muted">{contact.address}</div>}
+          {contact.mapsQuery ? <StoreMap query={contact.mapsQuery} place={contact.mapsPlace} name={identity.name} className="absolute inset-0 h-full" /> : <div className="grid h-full place-items-center p-8 text-center text-sm text-muted">{contact.address}</div>}
         </div>
       </div>
     </section>

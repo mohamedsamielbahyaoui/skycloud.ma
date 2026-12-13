@@ -1,10 +1,11 @@
 import { getLang, t } from "@/lib/i18n";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { notFound } from "next/navigation";
 import { Banknote, PackageCheck, Truck, Store } from "lucide-react";
 import { discountPercent, effectivePrice, getCatalog, toCard } from "@/lib/catalog";
 import { getStore } from "@/lib/store";
+import { productGoogleTitle } from "@/lib/seo-title";
 import { formatPrice } from "@/lib/format";
 import { Price } from "@/components/Price";
 import { Breadcrumb } from "@/components/shop/Listing";
@@ -16,11 +17,17 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const p = (await getCatalog()).products.find((x) => x.slug === slug);
+  const [store, { products }] = await Promise.all([getStore(), getCatalog()]);
+  const p = products.find((x) => x.slug === slug);
   if (!p) return {};
-  const description = (p.extra.seoDescription || p.shortDescription || p.description).slice(0, 320);
+  const description = (
+    p.extra.seoDescription ||
+    p.shortDescription ||
+    p.description ||
+    `${p.name} chez ${store.identity.name} : prix en dirhams, paiement à la livraison partout au Maroc.`
+  ).slice(0, 320);
   return {
-    title: p.extra.seoTitle ? { absolute: p.extra.seoTitle } : p.name,
+    title: { absolute: productGoogleTitle(p.name, store.identity.name, p.extra.seoTitle) },
     description,
     alternates: { canonical: `/produit/${slug}` },
     openGraph: { title: p.name, description, images: p.images[0] ? [{ url: p.images[0] }] : undefined },
@@ -57,7 +64,6 @@ export default async function ProductPage({ params }: Props) {
   const lang = await getLang();
   const loc = (fr: string, ar?: string, en?: string) => (lang === "ar" && ar ? ar : lang === "en" && en ? en : fr);
   const pName = loc(p.name, p.extra.nameAr, p.extra.nameEn);
-  const pShort = loc(p.shortDescription, p.extra.shortAr, p.extra.shortEn);
   const pDesc = loc(p.description, p.extra.descriptionAr, p.extra.descriptionEn);
   const isNew = !etat || /^neuf/i.test(etat);
   const url = `https://${store.domain}/produit/${p.slug}`;
@@ -81,13 +87,66 @@ export default async function ProductPage({ params }: Props) {
     },
   };
 
-  return (
-    <div className="container-x pt-5 md:pt-7">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <Breadcrumb items={[{ label: "Catalogue", href: "/boutique" }, ...(cat ? [{ label: cat.name, href: `/categorie/${cat.slug}` }] : []), { label: p.name }]} />
+  // Livraison, retrait, paiement, garantie : à droite sur ordinateur, sous le premier écran sur téléphone
+  const services = (className: string) => (
+    <ul className={`divide-y divide-line rounded-card bg-white shadow-soft text-sm ${className}`}>
+      <li className="flex gap-3.5 p-4">
+        <Truck className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.7} />
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold">{t("Livraison à domicile")}</p>
+          <ul className="mt-1.5 space-y-1 text-muted">
+            {zones.map((z) => (
+              <li key={z.id} className="flex justify-between gap-4">
+                <span>
+                  {z.name}
+                  {z.delay && ` · ${z.delay}`}
+                </span>
+                <span className="tabular font-semibold text-ink">{z.fee === 0 ? t("Offerte") : formatPrice(z.fee)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </li>
+      {store.commerce.storePickup && (
+        <li className="flex gap-3.5 p-4">
+          <Store className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.7} />
+          <div>
+            <p className="font-semibold">{t("Retrait en magasin gratuit")}</p>
+            <p className="mt-0.5 text-muted">{store.contact.address || store.identity.name}. Paiement sur place.</p>
+          </div>
+        </li>
+      )}
+      {store.commerce.cashOnDelivery && (
+        <li className="flex gap-3.5 p-4">
+          <Banknote className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.7} />
+          <div>
+            <p className="font-semibold">{t("Paiement à la livraison")}</p>
+            <p className="mt-0.5 text-muted">{t("Vous payez en espèces à la réception. Aucun compte à créer.")}</p>
+          </div>
+        </li>
+      )}
+      <li className="flex gap-3.5 p-4">
+        <PackageCheck className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.7} />
+        <div>
+          <p className="font-semibold">{p.extra.warranty ? `${t("Garantie magasin")} : ${p.extra.warranty}` : t("Garantie magasin")}</p>
+          <p className="mt-0.5 text-muted">
+            {t("Service après-vente assuré par le magasin.")}
+          </p>
+        </div>
+      </li>
+    </ul>
+  );
 
-      <div className="grid gap-7 lg:grid-cols-[1.08fr_1fr] lg:gap-14">
-        <div className="lg:sticky lg:top-[150px] lg:self-start">
+  return (
+    <div className="container-x pt-3 md:pt-7">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      {/* Téléphone et tablette : photos, titre, prix et boutons d'achat tiennent dans le premier écran
+          (hauteur de l'écran moins l'en-tête collant de 110 px et la marge du haut) ; la photo prend la place qui reste. */}
+      <div className="max-lg:flex max-lg:h-[calc(100svh-128px)] max-lg:min-h-[460px] max-lg:flex-col">
+      <Breadcrumb compact items={[{ label: "Catalogue", href: "/boutique" }, ...(cat ? [{ label: cat.name, href: `/categorie/${cat.slug}` }] : []), { label: p.name }]} />
+
+      <div className="grid gap-7 max-lg:flex max-lg:min-h-0 max-lg:flex-1 max-lg:flex-col max-lg:gap-3 lg:grid-cols-[1.08fr_1fr] lg:gap-x-14 lg:gap-y-6">
+        <div className="max-lg:min-h-[150px] max-lg:flex-1 lg:sticky lg:top-[150px] lg:row-span-2 lg:self-start">
           <Gallery
             images={p.images}
             name={p.name}
@@ -95,14 +154,23 @@ export default async function ProductPage({ params }: Props) {
           />
         </div>
 
-        <div>
+        <div className="max-lg:shrink-0 lg:col-start-2">
           {p.brandName && (
-            <Link href={`/boutique?marque=${p.brand}`} className="text-[13px] font-semibold uppercase tracking-wide text-accent-ink hover:underline">
-              {p.brandName}
+            <Link
+              href={`/boutique?marque=${p.brand}`}
+              title={t("Tous les produits {brand}", { brand: p.brandName })}
+              className="inline-flex h-7 items-center text-[12px] font-semibold uppercase tracking-wide text-accent-ink transition hover:opacity-75 hover:underline lg:h-9 lg:text-[13px]"
+            >
+              {p.brandLogo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={p.brandLogo} alt={p.brandName} className="h-[22px] w-auto max-w-[140px] object-contain object-left lg:h-7 lg:max-w-[170px]" />
+              ) : (
+                p.brandName
+              )}
             </Link>
           )}
-          <h1 className="mt-2 text-[26px] font-bold leading-[1.12] tracking-[-0.01em] md:text-[36px]">{pName}</h1>
-          <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-muted">
+          <h1 className="mt-0.5 line-clamp-2 text-[20px] font-bold leading-[1.15] tracking-[-0.01em] md:text-[28px] lg:mt-2 lg:line-clamp-none lg:text-[36px] lg:leading-[1.12]">{pName}</h1>
+          <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-muted lg:mt-2">
             {p.sku && (
               <span>
                 {t("Réf.")} <span className="tabular text-ink/80">{p.sku}</span>
@@ -124,20 +192,21 @@ export default async function ProductPage({ params }: Props) {
               </span>
             )}
           </p>
-          {pShort && <p className="mt-3 text-[15px] leading-relaxed text-muted md:text-base">{pShort}</p>}
-
-          <div className="mt-6 flex flex-wrap items-end gap-x-4 gap-y-1">
-            <Price value={price} size="xl" className={discount > 0 ? "text-danger" : ""} />
-            {discount > 0 && <span className="tabular pb-1.5 text-lg text-muted line-through">{formatPrice(p.price)}</span>}
-            {price > 0 && <span className="pb-2 text-xs text-muted">TTC</span>}
+          {/* Téléphone : prix et stock sur la même ligne ; ordinateur : l'un sous l'autre, comme avant */}
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 lg:mt-6 lg:block">
+            <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
+              <Price value={price} size="xl" className={discount > 0 ? "text-danger" : ""} />
+              {discount > 0 && <span className="tabular pb-1.5 text-lg text-muted line-through">{formatPrice(p.price)}</span>}
+              {price > 0 && <span className="pb-2 text-xs text-muted">TTC</span>}
+            </div>
+            <p className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[13px] font-semibold lg:mt-3 ${out ? "bg-surface text-muted" : low ? "bg-accent-soft text-accent-ink" : "bg-emerald-50 text-success"}`}>
+              <span className={`size-2 rounded-full ${out ? "bg-muted" : low ? "bg-accent" : "bg-success"}`} />
+              {out ? t("Rupture de stock") : low ? t("Plus que {n} en stock", { n: p.stock }) : t("En stock")}
+            </p>
           </div>
-          <p className={`mt-3 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[13px] font-semibold ${out ? "bg-surface text-muted" : low ? "bg-amber-50 text-amber-800" : "bg-emerald-50 text-success"}`}>
-            <span className={`size-2 rounded-full ${out ? "bg-muted" : low ? "bg-amber-500" : "bg-success"}`} />
-            {out ? t("Rupture de stock") : low ? t("Plus que {n} en stock", { n: p.stock }) : t("En stock")}
-          </p>
 
           {variants.length > 1 && (
-            <div className="mt-6">
+            <div className="mt-3 lg:mt-6">
               <p className="text-[13px] font-semibold">
                 {t("Version :")} <span className="font-normal text-muted">{p.variantLabel}</span>
               </p>
@@ -160,66 +229,15 @@ export default async function ProductPage({ params }: Props) {
             </div>
           )}
 
-          <div className="mt-7">
+          <div className="mt-3 lg:mt-7">
             <BuyBox slug={p.slug} name={p.name} price={price} image={p.images[0] ?? null} stock={p.stock} url={url} />
           </div>
 
-          <ul className="mt-6 divide-y divide-line rounded-card bg-white shadow-soft text-sm">
-            <li className="flex gap-3.5 p-4">
-              <Truck className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.7} />
-              <div className="min-w-0 flex-1">
-                <p className="font-semibold">{t("Livraison à domicile")}</p>
-                <ul className="mt-1.5 space-y-1 text-muted">
-                  {zones.map((z) => (
-                    <li key={z.id} className="flex justify-between gap-4">
-                      <span>
-                        {z.name}
-                        {z.delay && ` · ${z.delay}`}
-                      </span>
-                      <span className="tabular font-semibold text-ink">{z.fee === 0 ? t("Offerte") : formatPrice(z.fee)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-            {store.commerce.storePickup && (
-              <li className="flex gap-3.5 p-4">
-                <Store className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.7} />
-                <div>
-                  <p className="font-semibold">{t("Retrait en magasin gratuit")}</p>
-                  <p className="mt-0.5 text-muted">{store.contact.address || store.identity.name}. Paiement sur place.</p>
-                </div>
-              </li>
-            )}
-            {store.commerce.cashOnDelivery && (
-              <li className="flex gap-3.5 p-4">
-                <Banknote className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.7} />
-                <div>
-                  <p className="font-semibold">{t("Paiement à la livraison")}</p>
-                  <p className="mt-0.5 text-muted">{t("Vous payez en espèces à la réception. Aucun compte à créer.")}</p>
-                </div>
-              </li>
-            )}
-            <li className="flex gap-3.5 p-4">
-              <PackageCheck className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.7} />
-              <div>
-                <p className="font-semibold">{p.extra.warranty ? `${t("Garantie magasin")} : ${p.extra.warranty}` : t("Garantie magasin")}</p>
-                <p className="mt-0.5 text-muted">
-                  {t("Service après-vente assuré par le magasin.")}
-                  {store.legal.retours.trim() && (
-                    <>
-                      {" "}
-                      <Link href="/retours" className="font-medium text-ink underline underline-offset-2">
-                        {t("Retours et garanties")}
-                      </Link>
-                    </>
-                  )}
-                </p>
-              </div>
-            </li>
-          </ul>
         </div>
+        {services("hidden lg:col-start-2 lg:block")}
       </div>
+      </div>
+      {services("mt-6 lg:hidden")}
 
       {(pDesc || specs.length > 0) && (
         <div className="mt-10 grid gap-10 border-t border-line pt-8 md:mt-14 md:pt-10 lg:grid-cols-[1.08fr_1fr] lg:gap-14">

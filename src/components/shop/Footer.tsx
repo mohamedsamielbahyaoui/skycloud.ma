@@ -1,6 +1,6 @@
 import { SOCIALS, SocialIcon } from "../SocialIcon";
 import { t } from "@/lib/i18n";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { Banknote, Mail, MapPin, Phone, Truck } from "lucide-react";
 import { getCatalog } from "@/lib/catalog";
 import type { Store } from "@/lib/store";
@@ -18,15 +18,11 @@ export async function Footer({ store }: { store: Store }) {
           <Logo name={identity.name} src={identity.logoDark} onDark className="h-12" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed">{t(identity.tagline)}.</p>
           <ul className="mt-5 space-y-2.5 text-sm">
-            {contact.phone ? (
+            {contact.phone && (
               <li>
                 <a href={telLink(contact.phone)} className="flex items-center gap-2.5 font-semibold text-white transition hover:text-highlight">
                   <Phone className="size-4" /> <span dir="ltr">{contact.phone}</span>
                 </a>
-              </li>
-            ) : store.demoMode && (
-              <li className="flex items-center gap-2.5 text-white/50">
-                <Phone className="size-4" /> {t("Votre numéro")}
               </li>
             )}
             {contact.email && (
@@ -36,9 +32,9 @@ export async function Footer({ store }: { store: Store }) {
                 </a>
               </li>
             )}
-            {(contact.address || store.demoMode) && (
-              <li className={`flex items-start gap-2.5 ${contact.address ? "" : "text-white/50"}`}>
-                <MapPin className="mt-0.5 size-4 shrink-0" /> {contact.address || t("Adresse de votre magasin")}
+            {contact.address && (
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 size-4 shrink-0" /> {contact.address}
               </li>
             )}
           </ul>
@@ -63,14 +59,14 @@ export async function Footer({ store }: { store: Store }) {
         <FooterCol
           title={t("Informations")}
           links={[
+            { href: "/boutique", label: t("Tout le catalogue") },
+            { href: "/categories", label: t("Toutes les catégories") },
+            { href: "/contact", label: t("Contact et magasin") },
             { href: "/compte", label: t("Mon compte") },
             { href: "/livraison", label: t("Livraison et paiement") },
-            ...(store.legal.retours.trim() ? [{ href: "/retours", label: t("Retours et garanties") }] : []),
-            ...((store.home.faq ?? []).some((x) => x.q && x.a) ? [{ href: "/faq", label: t("Questions fréquentes") }] : []),
             { href: "/cgv", label: t("Conditions générales de vente") },
             { href: "/mentions-legales", label: t("Mentions légales") },
             { href: "/confidentialite", label: t("Confidentialité") },
-            { href: "/contact", label: t("Contact et magasin") },
             { href: "/devis", label: t("Demander un devis") },
             { href: "/devis-cameras", label: t("Devis caméras de surveillance") },
           ]}

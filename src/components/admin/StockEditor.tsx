@@ -76,7 +76,7 @@ export function StockEditor({ rows }: { rows: Row[] }) {
           <tbody className="divide-y divide-line">
             {shown.map((r) => {
               const v = val(r);
-              const st = v <= 0 ? ["Rupture", "bg-red-50 text-danger"] : v <= r.threshold ? ["Stock limité", "bg-amber-50 text-amber-800"] : ["En stock", "bg-emerald-50 text-success"];
+              const st = v <= 0 ? ["Rupture", "bg-red-50 text-danger"] : v <= r.threshold ? ["Stock limité", "bg-accent-soft text-accent-ink"] : ["En stock", "bg-emerald-50 text-success"];
               return (
                 <tr key={r.id} className={`${edits[r.id] !== undefined ? "bg-accent-soft/60" : ""} ${r.active ? "" : "opacity-60"}`}>
                   <td className="px-5 py-2.5">

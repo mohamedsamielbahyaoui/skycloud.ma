@@ -2,9 +2,10 @@ import { effectivePrice, getCatalog, getPopularSlugs, toCard } from "@/lib/catal
 import { getStore } from "@/lib/store";
 import { getHomeLayout, type SectionId } from "@/lib/studio";
 import { formatPrice } from "@/lib/format";
-import { HeroShowcase } from "@/components/home/HeroShowcase";
+import { HeroSlider, type HeroSlide } from "@/components/home/HeroSlider";
 import heroSpots from "@/components/home/hero-spots.json";
 import { getLang, t } from "@/lib/i18n";
+import { storeJsonLd } from "@/lib/local-seo";
 import { FeaturedTabs } from "@/components/home/FeaturedTabs";
 import { BrandGrid, CategoryGrid, ProductRail, Reassurance, Reviews, SectionTitle, SideTiles, StoreSection, StoreTeaser } from "@/components/home/Sections";
 
@@ -13,11 +14,42 @@ export default async function HomePage() {
   const [store, { products, categories, brands }, popularSlugs, { layout }] = await Promise.all([getStore(), getCatalog(), getPopularSlugs(), getHomeLayout()]);
   const { home } = store;
   const banner = layout.banner;
-  const heroImage = banner.image || home.scenes?.hero || "/brand/scenes/hero.webp";
+  // Visuel de la 1re diapositive : celui choisi dans le back-office, sinon le visuel « cloud » (les anciens visuels par défaut sont remplacés)
+  const HERO_DEFAULT = "/brand/scenes/slide-produits.webp";
+  const chosen = banner.image || home.scenes?.hero || "";
+  const heroImage = !chosen || /^\/brand\/scenes\/hero(-v\d+)?\.webp$/.test(chosen) ? HERO_DEFAULT : chosen;
   // Points cliquables de la bannière : seulement avec le visuel d'origine, et pour les produits encore au catalogue
-  const heroLinks = heroImage !== "/brand/scenes/hero.webp"
+  const heroLinks = heroImage !== HERO_DEFAULT
     ? undefined
     : { width: heroSpots.width, height: heroSpots.height, spots: heroSpots.spots.flatMap((s) => products.filter((p) => p.slug === s.slug).map((p) => ({ ...s, name: p.name, price: effectivePrice(p) }))) };
+  const slides: HeroSlide[] = [
+    {
+      key: "produits",
+      title: banner.title || t(store.identity.tagline),
+      text: banner.text || t(home.messages[0] ?? ""),
+      image: heroImage,
+      spots: heroLinks,
+      buttons: [{ label: banner.ctaLabel || t("Voir le catalogue"), href: banner.ctaHref || "/boutique" }],
+    },
+    {
+      key: "catalogue",
+      title: t("Tout notre catalogue"),
+      text: t("Trouvez votre produit par catégorie, par marque ou parmi tous nos articles."),
+      image: "/brand/scenes/slide-catalogue.webp",
+      buttons: [
+        { label: t("Produits"), href: "/boutique" },
+        { label: t("Catégories"), href: "/#categories" },
+        { label: t("Marques"), href: "/#marques" },
+      ],
+    },
+    {
+      key: "contact",
+      title: t("Besoin d'un conseil ?"),
+      text: t("Notre équipe vous répond en magasin à Tamesna, par téléphone ou sur WhatsApp."),
+      image: "/brand/scenes/slide-contact.webp",
+      buttons: [{ label: t("Nous contacter"), href: "/contact" }],
+    },
+  ];
 
 
   // Chaque section puise d'abord dans les produits que les précédentes n'ont pas déjà montrés ;
@@ -53,43 +85,39 @@ export default async function HomePage() {
   ];
   const usedBrands = brands.filter((b) => products.some((p) => p.brand === b.slug));
 
-  const [lat, lng] = store.contact.mapsQuery.split(",").map(Number);
-  const storeLd = {
-    "@context": "https://schema.org",
-    "@type": "ElectronicsStore",
-    name: store.identity.name,
-    url: `https://${store.domain}`,
-    telephone: store.contact.phone || undefined,
-    image: store.identity.logoLight ? `https://${store.domain}${store.identity.logoLight}` : undefined,
-    address: store.contact.address ? { "@type": "PostalAddress", streetAddress: store.contact.address, addressCountry: "MA" } : undefined,
-    geo: Number.isFinite(lat) && Number.isFinite(lng) ? { "@type": "GeoCoordinates", latitude: lat, longitude: lng } : undefined,
-    hasMap: store.contact.mapsUrl || undefined,
-    currenciesAccepted: "MAD",
-    paymentAccepted: store.commerce.cashOnDelivery ? "Cash" : undefined,
-  };
+  // Fiche magasin pour Google (référencement local) : voir src/lib/local-seo.ts
+  const storeLd = storeJsonLd(store);
+
+  // Nom du site affiché par Google au-dessus du lien
+  const siteLd = { "@context": "https://schema.org", "@type": "WebSite", name: store.identity.name, url: `https://${store.domain}/` };
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storeLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd).replace(/</g, "\\u003c") }} />
       <h1 className="sr-only">
         {store.identity.name} : {store.identity.tagline}
       </h1>
-      <div className={`md:mx-auto md:max-w-[1320px] md:px-7 md:pt-5 ${banner.sideTiles ? "lg:grid lg:grid-cols-[1fr_340px] lg:gap-4" : ""}`}>
-        <HeroShowcase
-          title={banner.title || t(store.identity.tagline)}
-          text={banner.text || t(home.messages[0] ?? "")}
-          image={heroImage}
-          spots={heroLinks}
-          ctaLabel={banner.ctaLabel || t("Voir le catalogue")}
-          ctaHref={banner.ctaHref || "/boutique"}
-        />
-        {banner.sideTiles && <SideTiles store={store} />}
+      {/* Téléphone : diaporama + les deux encarts tiennent dans le premier écran
+          (hauteur moins l'en-tête de 110 px et la barre d'onglets du bas de 58 px) */}
+      <div
+        className={`max-md:flex max-md:h-[calc(100svh-178px-env(safe-area-inset-bottom))] max-md:min-h-[480px] max-md:flex-col max-md:pb-2.5 md:mx-auto md:max-w-[1320px] md:px-7 md:pt-5 ${banner.sideTiles ? "lg:grid lg:grid-cols-[1fr_340px] lg:gap-4" : ""}`}
+      >
+        <div className="max-md:min-h-[220px] max-md:flex-1">
+          <HeroSlider slides={slides} />
+        </div>
+        {banner.sideTiles && (
+          <SideTiles
+            store={store}
+            newest={[...products].filter((p) => p.stock > 0 && p.images.length > 0).sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.id - a.id).slice(0, 3)}
+          />
+        )}
       </div>
       {products.length === 0 && <p className="container-x mt-10 text-center text-muted">{t("Le catalogue est en cours de préparation. Revenez bientôt, ou contactez le magasin.")}</p>}
       {visible.map(({ id }) => {
         switch (id) {
           case "categories":
-            return <CategoryGrid key={id} categories={categories} products={products} />;
+            return <CategoryGrid key={id} categories={categories} products={products} choice={store.home.categories} />;
           case "selection":
             return products.length ? (
               <section key={id} className="container-x mt-12 md:mt-16">

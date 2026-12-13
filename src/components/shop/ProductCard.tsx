@@ -2,7 +2,7 @@
 import { useT } from "@/lib/i18n-client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { useState } from "react";
 import { Check, ShoppingCart } from "lucide-react";
 import { discountPercent, effectivePrice, type ProductCardData } from "@/lib/catalog-types";
@@ -41,14 +41,22 @@ export function ProductCard({ product: p, priority }: { product: ProductCardData
       <FavButton slug={p.slug} name={p.name} className="absolute end-2 top-2 z-10" />
 
       <div className="flex flex-1 flex-col px-2.5 pb-3 pt-1 md:px-4 md:pb-4">
-        <p className="text-[11.5px] font-medium uppercase tracking-wide text-muted">{p.brandName}</p>
+        {/* Logo de la marque (sinon son nom), sur une ligne de hauteur fixe pour aligner les cartes */}
+        <p className="flex h-[26px] items-center text-[11.5px] font-medium uppercase tracking-wide text-muted">
+          {p.brandLogo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={p.brandLogo} alt={p.brandName} title={p.brandName} loading="lazy" className="h-[18px] w-auto max-w-[96px] object-contain object-left md:h-[21px] md:max-w-[112px]" />
+          ) : (
+            p.brandName
+          )}
+        </p>
         <h3 className="mt-0.5 line-clamp-2 min-h-[2.6em] text-[13.5px] font-medium leading-[1.3] text-ink md:text-[14.5px]">
           <Link href={`/produit/${p.slug}`} className="after:absolute after:inset-0 group-hover/card:text-accent-ink">
             {p.name}
           </Link>
         </h3>
-        <p className={`mt-1.5 flex items-center gap-1.5 text-[12px] font-medium ${out ? "text-muted" : low ? "text-amber-700" : "text-success"}`}>
-          <span className={`size-1.5 rounded-full ${out ? "bg-muted" : low ? "bg-amber-600" : "bg-success"}`} />
+        <p className={`mt-1.5 flex items-center gap-1.5 text-[12px] font-medium ${out ? "text-muted" : low ? "text-accent-ink" : "text-success"}`}>
+          <span className={`size-1.5 rounded-full ${out ? "bg-muted" : low ? "bg-accent" : "bg-success"}`} />
           {out ? t("Indisponible") : low ? t("Plus que {n} en stock", { n: p.stock }) : t("En stock")}
         </p>
 

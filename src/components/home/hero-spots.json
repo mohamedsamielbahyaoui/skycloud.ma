@@ -3,29 +3,34 @@
   "height": 1100,
   "spots": [
     {
-      "slug": "jbl-tune-520bt",
+      "slug": "samsung-55-qled-q7f",
       "x": 0.6927,
-      "y": 0.3927
+      "y": 0.4
     },
     {
-      "slug": "apple-watch-series-11-gps-46-mm-aluminium-noir-de-jais-bracelet-sport-noir-m-l",
-      "x": 0.526,
-      "y": 0.6
+      "slug": "tp-link-archer-ax53",
+      "x": 0.4688,
+      "y": 0.6364
     },
     {
-      "slug": "soundpeats-air5-pro",
-      "x": 0.8594,
-      "y": 0.6041
+      "slug": "ezviz-h6c-pro-3k",
+      "x": 0.9167,
+      "y": 0.6045
     },
     {
-      "slug": "anker-zolo-30-w",
-      "x": 0.6146,
-      "y": 0.875
+      "slug": "logitech-c270-webcam-hd",
+      "x": 0.5625,
+      "y": 0.8318
     },
     {
-      "slug": "usams-chargeur-gan-65-w-eu-noir-3-ports",
-      "x": 0.7812,
-      "y": 0.8727
+      "slug": "samsung-chargeur-50w-duo",
+      "x": 0.7448,
+      "y": 0.85
+    },
+    {
+      "slug": "redragon-luna-h540",
+      "x": 0.9089,
+      "y": 0.8318
     }
   ]
 }

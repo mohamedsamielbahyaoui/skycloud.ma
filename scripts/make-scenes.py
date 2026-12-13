@@ -152,15 +152,15 @@ def hero():
     podium(s, 1650, 760, 185, 190, pc)
     podium(s, 1330, 640, 235, 310, pc)
     spots = [
-        place(s, "jbl-tune-520bt", 1330, 652, 440),
-        place(s, "apple-watch-series-11-gps-46-mm-aluminium-noir-de-jais-bracelet-sport-noir-m-l", 1010, 810, 300, rotate=-6),
-        place(s, "soundpeats-air5-pro", 1650, 772, 215),
-        place(s, "anker-zolo-30-w", 1180, 1045, 165),
-        place(s, "usams-chargeur-gan-65-w-eu-noir-3-ports", 1500, 1060, 200, rotate=4),
+        place(s, "redragon-luna-h540", 1330, 652, 430),
+        place(s, "tapo-c645d-kit-solaire", 1010, 810, 300),
+        place(s, "tp-link-tl-wr846n", 1650, 772, 230),
+        place(s, "xiaomi-tv-stick-4k", 1180, 1045, 190),
+        place(s, "patriot-p210-512go", 1500, 1060, 200, rotate=4),
     ]
-    # positions des produits : la bannière y pose un point cliquable vers chaque fiche
-    (ROOT / "src/components/home/hero-spots.json").write_text(json.dumps({"width": W, "height": H, "spots": spots}, indent=2) + "\n")
-    finish(s, "hero")
+    # ancien visuel : les points cliquables de la bannière viennent désormais de make-hero-slides.py
+    del spots
+    finish(s, "hero-v2")
 
 
 def nouveautes():
@@ -169,19 +169,19 @@ def nouveautes():
     pc = rgb("#8472F0")
     podium(s, 380, 400, 135, 120, pc)
     podium(s, 715, 330, 170, 190, pc)
-    place(s, "kieslect-pura-ele-rose", 715, 340, 300, rotate=8)
-    place(s, "ugreen-lightbuds-magic", 380, 410, 235)
-    finish(s, "nouveautes")
+    place(s, "imou-aov-dual-solaire", 715, 340, 290)
+    place(s, "tp-link-archer-a64", 380, 410, 220)
+    finish(s, "nouveautes-v2")
 
 
 def contact():
     W, H = 1000, 760
     s = backdrop(W, H, rgb("#12766B"), rgb("#082E36"), rgb("#58D6B8"), (0.6, 0.36), 0.6)
     podium(s, 640, 370, 200, 150, rgb("#1FA08C"))
-    place(s, "ugreen-studio-plus", 640, 382, 330)
+    place(s, "redragon-scream-h231", 640, 382, 330)
     bubble(s, (130, 90, 370, 180), (255, 255, 255, 60), tail_left=True)
     bubble(s, (200, 215, 400, 290), rgb("#25D366") + (255,), tail_left=False)
-    finish(s, "contact")
+    finish(s, "contact-v2")
 
 
 if __name__ == "__main__":

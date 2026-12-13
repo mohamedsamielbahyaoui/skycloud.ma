@@ -1,7 +1,7 @@
 "use client";
 import { useT } from "@/lib/i18n-client";
 
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { usePathname } from "next/navigation";
 import { Heart, Home, LayoutGrid, ShoppingBag } from "lucide-react";
 import { useCart } from "@/lib/cart";
@@ -35,7 +35,7 @@ export function MobileTabBar() {
   return (
     <nav aria-label={t("Navigation principale")} className="fixed inset-x-0 bottom-0 z-40 flex border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden" style={{ height: "calc(58px + env(safe-area-inset-bottom))" }}>
       {tab("/", "Accueil", Home, pathname === "/")}
-      {tab("/boutique", "Catégories", LayoutGrid, pathname.startsWith("/boutique") || pathname.startsWith("/categorie"))}
+      {tab("/categories", "Catégories", LayoutGrid, pathname.startsWith("/boutique") || pathname.startsWith("/categorie"))}
       {tab("/favoris", "Favoris", Heart, pathname === "/favoris", fav.ready ? fav.slugs.length : 0)}
       {(
         <a href={whatsappUrl(whatsapp, "Bonjour, j'ai une question sur un produit.")} target="_blank" rel="noopener" className={`${item} text-[#0D7A3E]`}>

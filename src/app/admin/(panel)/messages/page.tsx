@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { Mail, Phone } from "lucide-react";
 import { getDb } from "@/lib/db";
 import { formatDate, telLink, whatsappUrl } from "@/lib/format";
@@ -22,9 +22,9 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
   const where = vue === "traites" ? "WHERE status = 'traite'" : vue === "tous" ? "" : "WHERE status = 'nouveau'";
   const [list, [counts]] = await Promise.all([
     db.query<Msg>(`SELECT * FROM messages ${where} ORDER BY created_at DESC LIMIT 300`),
-    db.query<{ open: number; done: number; all: number }>(`SELECT count(*) FILTER (WHERE status = 'nouveau')::int AS open, count(*) FILTER (WHERE status = 'traite')::int AS done, count(*)::int AS all FROM messages`),
+    db.query<{ open: number; done: number; total: number }>(`SELECT count(*) FILTER (WHERE status = 'nouveau') AS open, count(*) FILTER (WHERE status = 'traite') AS done, count(*) AS total FROM messages`),
   ]);
-  const n = { "": counts.open, traites: counts.done, tous: counts.all } as Record<string, number>;
+  const n = { "": counts.open, traites: counts.done, tous: counts.total } as Record<string, number>;
   const sel = (id && /^\d+$/.test(id) ? (await db.query<Msg>(`SELECT * FROM messages WHERE id = $1`, [Number(id)]))[0] : undefined) ?? list[0];
   const href = (x: Record<string, string>) => `/admin/messages?${new URLSearchParams({ ...(vue && { vue }), ...x })}`;
   const wa = sel?.phone ? `212${sel.phone.replace(/\D/g, "").replace(/^0/, "")}` : "";

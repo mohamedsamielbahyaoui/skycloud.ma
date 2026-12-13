@@ -1,7 +1,17 @@
 /** Validation côté serveur de tout ce qui vient du navigateur. */
 import { z } from "zod";
+import { MAX_LINES, MAX_QTY_PER_LINE, MAX_UNITS, QTY_LIMIT_MESSAGE } from "./order-limits";
 
 const text = (max: number) => z.string().trim().max(max);
+
+/** E-mail facultatif (vide accepté), mis en minuscules. */
+export const optionalEmail = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .max(120)
+  .refine((v) => v === "" || z.string().email().safeParse(v).success, "Adresse e-mail invalide (ex. nom@gmail.com).")
+  .default("");
 
 /** Téléphone marocain : 06 12 34 56 78, 0612345678, +212 6 12 34 56 78… → « 0612345678 » */
 export function normalizePhone(input: string): string | null {
@@ -19,6 +29,7 @@ export const checkoutSchema = z
       .string()
       .transform((v) => normalizePhone(v))
       .refine((v): v is string => v !== null, "Numéro de téléphone marocain invalide (ex. 06 12 34 56 78)."),
+    email: optionalEmail,
     mode: z.enum(["livraison", "retrait"]).default("livraison"),
     city: text(60).default(""),
     address: text(200).default(""),
@@ -28,11 +39,12 @@ export const checkoutSchema = z
     requestId: z.string().regex(/^[\w-]{16,64}$/).optional(),
     promoCode: z.string().trim().max(30).optional(),
     items: z
-      .array(z.object({ slug: z.string().min(1).max(200), qty: z.coerce.number().int().min(1).max(99) }))
+      .array(z.object({ slug: z.string().min(1).max(200), qty: z.coerce.number().int().min(1).max(MAX_QTY_PER_LINE, QTY_LIMIT_MESSAGE) }))
       .min(1, "Votre panier est vide.")
-      .max(50),
+      .max(MAX_LINES, `Une commande en ligne compte au plus ${MAX_LINES} articles différents. ${QTY_LIMIT_MESSAGE}`),
   })
   .superRefine((v, ctx) => {
+    if (v.items.reduce((n, i) => n + i.qty, 0) > MAX_UNITS) ctx.addIssue({ code: "custom", path: ["items"], message: QTY_LIMIT_MESSAGE });
     if (v.mode === "retrait") return; // retrait en magasin : ni zone ni adresse
     if (!v.zoneId) ctx.addIssue({ code: "custom", path: ["zoneId"], message: "Choisissez une zone de livraison." });
     if (v.city.length < 2) ctx.addIssue({ code: "custom", path: ["city"], message: "Indiquez votre ville." });
@@ -60,7 +72,11 @@ export const productSchema = z
     sku: text(60).default(""),
     brand: text(60).default(""),
     category: z.string().min(1, "Choisissez une catégorie."),
-    price,
+    // Prix vide : on le demande (0 reste possible pour « Prix sur demande »)
+    price: z.preprocess(
+      (v) => (v === "" || v == null ? undefined : v),
+      z.coerce.number({ message: "Indiquez le prix (0 = « Prix sur demande »)." }).min(0, "Prix invalide.").max(1_000_000),
+    ),
     promoPrice: z.preprocess((v) => (v === "" || v == null ? null : v), price.nullable()),
     stock: z.coerce.number().int("Stock invalide.").min(0, "Stock invalide.").max(100000),
     shortDescription: text(240).default(""),
@@ -118,6 +134,7 @@ export const settingsSchema = z.object({
     address: text(200),
     mapsUrl: z.union([z.literal(""), z.string().trim().url("Lien Google Maps invalide.").max(500)]),
     mapsQuery: text(160).default(""),
+    mapsPlace: text(200).default(""),
     hours: z.array(z.object({ days: text(40).min(1), time: text(40).min(1) })).max(7),
     social: z
       .object({
@@ -145,6 +162,7 @@ export const settingsSchema = z.object({
       .min(1, "Au moins une zone de livraison est nécessaire.")
       .max(12),
     ordersOpen: z.boolean().optional(),
+    notifyEmail: z.union([z.literal(""), z.string().trim().toLowerCase().email("E-mail des alertes de commande invalide.").max(120)]).optional(),
     closedMessage: text(240).optional(),
   }),
   faq: z.array(z.object({ q: text(200).min(3, "Question trop courte."), a: text(2000).min(2, "Réponse manquante.") })).max(30).default([]),

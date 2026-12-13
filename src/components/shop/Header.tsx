@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { ChevronDown, Clock, LayoutGrid, Phone, UserRound } from "lucide-react";
-import { categoryStats, effectivePrice, getCatalog } from "@/lib/catalog";
+import { categoryStats, getCatalog } from "@/lib/catalog";
 import type { Store } from "@/lib/store";
 import { formatPrice, telLink, whatsappUrl } from "@/lib/format";
 import { t } from "@/lib/i18n";
@@ -22,8 +22,6 @@ export async function Header({ store }: { store: Store }) {
   const cats = categories
     .map((c) => ({ ...c, name: t(c.name), ...categoryStats(products, c.slug), image: c.image ?? products.find((p) => p.category === c.slug)?.images[0] ?? null }))
     .filter((c) => c.count > 0);
-  const catName = new Map(cats.map((c) => [c.slug, c.name]));
-  const index = products.map((p) => ({ slug: p.slug, name: p.name, brand: p.brandName, sku: p.sku, category: catName.get(p.category) ?? "", price: effectivePrice(p), image: p.images[0] ?? null }));
   const shortcuts = cats.slice(0, 6).map((c) => ({ href: `/categorie/${c.slug}`, label: c.name }));
   const { contact, identity, home } = store;
   // Menu choisi dans le Studio de l'accueil, sinon automatique
@@ -51,15 +49,11 @@ export async function Header({ store }: { store: Store }) {
                   <Clock className="size-3.5" /> {t(contact.hours[0].days)} · {t(contact.hours[0].time)}
                 </li>
               )}
-              {contact.phone ? (
+              {contact.phone && (
                 <li>
                   <a href={telLink(contact.phone)} className="flex items-center gap-1.5 transition hover:text-white">
                     <Phone className="size-3.5" /> <span dir="ltr">{contact.phone}</span>
                   </a>
-                </li>
-              ) : store.demoMode && (
-                <li className="flex items-center gap-1.5 text-white/50">
-                  <Phone className="size-3.5" /> {t("Votre numéro")}
                 </li>
               )}
               <li>
@@ -73,19 +67,21 @@ export async function Header({ store }: { store: Store }) {
       {/* Ligne principale */}
       <div className="container-x flex h-[56px] items-center gap-1.5 md:h-[74px] md:gap-6">
         <MobileMenu categories={cats.map((c) => ({ slug: c.slug, name: c.name, image: c.image, count: c.count }))} budgetMax={home.budgetMax} links={isAuto ? undefined : menu.filter((m) => !m.href.startsWith("/categorie/"))} />
-        <Logo name={identity.name} src={identity.logoLight} className="h-8 md:h-[42px]" />
-        <SearchBox index={index} shortcuts={shortcuts} className="hidden flex-1 md:block lg:mx-4" />
+        <Logo name={identity.name} src={identity.logoLight} srcCompact={identity.logoCompact ?? null} className="h-[38px] lg:h-[44px]" compactClassName="h-[30px] min-[400px]:h-[32px]" />
+        <SearchBox shortcuts={shortcuts} className="hidden flex-1 md:block lg:mx-4" />
         <div className="ms-auto flex items-center gap-0.5 md:ms-0 md:gap-1">
+          {/* Langue sur téléphone : version resserrée sur les petits écrans pour laisser la place au compte et au panier */}
           <div className="md:hidden">
-            <LangSwitch />
+            <LangSwitch compact />
           </div>
           {(
             <a href={whatsappUrl(contact.whatsapp, "Bonjour, j'ai une question sur un produit.")} target="_blank" rel="noopener" className={`${action} xl:flex`}>
               <WhatsAppIcon className="size-5 text-[#0D7A3E]" /> WhatsApp
             </a>
           )}
-          <Link href="/compte" className={`${action} md:flex`} aria-label={t("Mon compte")}>
-            <UserRound className="size-[22px]" strokeWidth={1.7} /> <span className="max-lg:hidden">{t("Compte")}</span>
+          {/* Compte : icône seule sur téléphone, icône + texte sur grand écran */}
+          <Link href="/compte" className={action.replace("hidden ", "flex ") + " max-md:size-11 max-md:justify-center max-md:px-0"} aria-label={t("Mon compte")}>
+            <UserRound className="size-[23px] md:size-[22px]" strokeWidth={1.7} /> <span className="max-lg:hidden">{t("Compte")}</span>
           </Link>
           <FavLink className={`${action} md:flex`} />
           <CartButton />
@@ -93,7 +89,7 @@ export async function Header({ store }: { store: Store }) {
       </div>
       {/* Recherche mobile : toujours visible */}
       <div className="container-x pb-2.5 group-data-[compact=true]/header:hidden md:hidden">
-        <SearchBox index={index} shortcuts={shortcuts} inputId="recherche-mobile" />
+        <SearchBox shortcuts={shortcuts} inputId="recherche-mobile" />
       </div>
 
       {/* Catégories */}
@@ -121,6 +117,9 @@ export async function Header({ store }: { store: Store }) {
                 <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line px-1 pt-3 text-[13.5px] font-semibold">
                   <Link href="/boutique" className="rounded-full bg-ink px-4 py-2 text-white transition hover:bg-accent">
                     {t("Tout le catalogue")}
+                  </Link>
+                  <Link href="/categories" className="rounded-full bg-surface px-4 py-2 transition hover:bg-accent-soft">
+                    {t("Toutes les catégories")}
                   </Link>
                   <Link href="/boutique?tri=nouveautes" className="rounded-full bg-surface px-4 py-2 transition hover:bg-accent-soft">
                     {t("Nouveautés")}

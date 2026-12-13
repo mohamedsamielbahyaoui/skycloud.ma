@@ -31,7 +31,7 @@ export default async function BonDeCommande({ params, searchParams }: Props) {
   const [order, store, { print }] = await Promise.all([getOrder(db.query, "id", id), getStore(), searchParams]);
   if (!order) notFound();
   const skus = new Map(
-    (await db.query<{ slug: string; sku: string | null }>(`SELECT slug, sku FROM products WHERE slug = ANY($1::text[])`, [order.items.map((i) => i.slug)])).map((r) => [r.slug, r.sku]),
+    (await db.query<{ slug: string; sku: string | null }>(`SELECT slug, sku FROM products WHERE slug IN (SELECT value FROM json_each($1))`, [order.items.map((i) => i.slug)])).map((r) => [r.slug, r.sku]),
   );
   const biz = store.contact.business ?? {};
   const pickup = order.zoneName === "Retrait en magasin";
@@ -57,9 +57,7 @@ export default async function BonDeCommande({ params, searchParams }: Props) {
           <div className="text-right">
             <p className="text-[24px] font-extrabold tracking-[-0.01em]">Bon de commande</p>
             <p className="tabular mt-1 font-mono text-[15px] font-bold">{order.number}</p>
-            <p className="mt-0.5 text-muted">{formatDate(order.createdAt)}</p>
-            {order.isDemo && <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-muted">Commande fictive (démonstration)</p>}
-          </div>
+            <p className="mt-0.5 text-muted">{formatDate(order.createdAt)}</p>          </div>
         </header>
         <div className="mt-5 h-[2px] bg-accent" />
 

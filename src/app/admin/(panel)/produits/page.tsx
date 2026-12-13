@@ -1,8 +1,8 @@
 import { requireManager } from "@/lib/auth";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { Plus, Search } from "lucide-react";
+import Link from "@/components/PlainLink";
+import { ChevronLeft, ChevronRight, Plus, Search } from "lucide-react";
 import { fetchCategories, fetchProducts, missingInfo, promoActive } from "@/lib/catalog";
 import { normalize } from "@/lib/catalog-filter";
 import { getDb } from "@/lib/db";
@@ -11,6 +11,9 @@ import { QuickNumber, QuickToggles } from "@/components/admin/ProductRowControls
 import { BulkBar, DuplicateButton } from "@/components/admin/ProductBulk";
 
 export const metadata: Metadata = { title: "Produits" };
+
+/** Produits par page : la liste complète d'un coup demandait trop de calcul au serveur (plan gratuit Cloudflare). */
+const PAGE_SIZE = 25;
 
 const FLASH: Record<string, string> = { supprime: "Produit supprimé.", enregistre: "Produit enregistré." };
 const VIEWS = [
@@ -29,9 +32,9 @@ const SORTS = [
   ["nom", "Nom (A → Z)"],
 ] as const;
 
-export default async function ProductsPage({ searchParams }: { searchParams: Promise<{ q?: string; rayon?: string; marque?: string; vue?: string; tri?: string; ok?: string }> }) {
+export default async function ProductsPage({ searchParams }: { searchParams: Promise<{ q?: string; rayon?: string; marque?: string; vue?: string; tri?: string; ok?: string; page?: string }> }) {
   await requireManager();
-  const { q = "", rayon = "", marque = "", vue = "", tri = "", ok } = await searchParams;
+  const { q = "", rayon = "", marque = "", vue = "", tri = "", ok, page: pageParam = "" } = await searchParams;
   const db = await getDb();
   const [all, categories] = await Promise.all([fetchProducts(db.query), fetchCategories(db.query)]);
   const terms = normalize(q).split(/\s+/).filter(Boolean);
@@ -50,10 +53,13 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
     .sort((a, b) =>
       tri === "prix" ? a.price - b.price : tri === "stock" ? a.stock - b.stock : tri === "nom" ? a.name.localeCompare(b.name, "fr") : tri === "modifies" ? b.id - a.id : b.createdAt.localeCompare(a.createdAt) || b.id - a.id,
     );
+  const pages = Math.max(1, Math.ceil(products.length / PAGE_SIZE));
+  const page = Math.min(pages, Math.max(1, Math.floor(Number(pageParam)) || 1));
+  const shown = products.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const catName = new Map(categories.map((c) => [c.slug, c.name]));
   const brandList = [...new Map(all.filter((p) => p.brand).map((p) => [p.brand, p.brandName])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
-  const qs = (v: string) => {
-    const u = new URLSearchParams({ ...(q && { q }), ...(rayon && { rayon }), ...(marque && { marque }), ...(tri && { tri }), ...(v && { vue: v }) });
+  const qs = (v: string, n = 1) => {
+    const u = new URLSearchParams({ ...(q && { q }), ...(rayon && { rayon }), ...(marque && { marque }), ...(tri && { tri }), ...(v && { vue: v }), ...(n > 1 && { page: String(n) }) });
     return `/admin/produits${u.size ? `?${u}` : ""}`;
   };
 
@@ -111,11 +117,11 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
         <button className="h-10 rounded-btn bg-ink px-4 text-[13.5px] font-semibold text-white transition hover:bg-accent">Filtrer</button>
       </form>
 
-      {products.length > 0 && <BulkBar total={products.length} />}
+      {shown.length > 0 && <BulkBar total={shown.length} />}
       <Card className="overflow-x-auto">
         {products.length > 0 && (
           <ul className="divide-y divide-line md:hidden">
-            {products.map((p) => (
+            {shown.map((p) => (
               <li key={p.id} className={`px-4 py-3 ${p.active ? "" : "opacity-60"}`}>
                 <Link href={`/admin/produits/${p.id}`} className="flex items-center gap-3">
                   <span className="relative size-12 shrink-0 overflow-hidden rounded-[10px] border border-line bg-white">{p.images[0] && <Image src={p.images[0]} alt="" fill sizes="48px" className="object-contain p-1" />}</span>
@@ -153,7 +159,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
-              {products.map((p) => (
+              {shown.map((p) => (
                 <tr key={p.id} className={`transition hover:bg-surface/70 ${p.active ? "" : "opacity-60"}`}>
                   <td className="py-2.5 pl-5">
                     <input type="checkbox" name="ids" value={p.id} form="bulk" className="size-4 accent-[var(--accent)]" aria-label={`Sélectionner ${p.name}`} />
@@ -167,7 +173,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
                           {p.sku && `${p.sku} · `}
                           {p.brandName}
                           {p.promoPrice != null && (promoActive(p.extra) ? " · en promotion" : " · promo programmée")}
-                          {missingInfo(p).length > 0 && <span className="ms-1.5 rounded bg-amber-50 px-1.5 py-px font-semibold text-amber-800">à compléter</span>}
+                          {missingInfo(p).length > 0 && <span className="ms-1.5 rounded bg-accent-soft px-1.5 py-px font-semibold text-accent-ink">à compléter</span>}
                           {low(p) && <span className="ms-1.5 rounded bg-red-50 px-1.5 py-px font-semibold text-danger">stock bas</span>}
                         </span>
                       </span>
@@ -194,6 +200,35 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
           <p className="px-5 py-14 text-center text-sm text-muted">Aucun produit ne correspond.</p>
         )}
       </Card>
+      {pages > 1 && (
+        <nav className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm" aria-label="Pages">
+          <span className="text-muted">
+            {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, products.length)} sur {products.length} produits
+          </span>
+          <span className="flex flex-wrap items-center gap-1">
+            {page > 1 && (
+              <Link href={qs(vue, page - 1)} className="grid size-9 place-items-center rounded-btn bg-white ring-1 ring-line transition hover:ring-ink/40" aria-label="Page précédente">
+                <ChevronLeft className="size-4" />
+              </Link>
+            )}
+            {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+              <Link
+                key={n}
+                href={qs(vue, n)}
+                aria-current={n === page ? "page" : undefined}
+                className={`tabular grid h-9 min-w-9 place-items-center rounded-btn px-2 font-semibold transition ${n === page ? "bg-ink text-white" : "bg-white ring-1 ring-line hover:ring-ink/40"}`}
+              >
+                {n}
+              </Link>
+            ))}
+            {page < pages && (
+              <Link href={qs(vue, page + 1)} className="grid size-9 place-items-center rounded-btn bg-white ring-1 ring-line transition hover:ring-ink/40" aria-label="Page suivante">
+                <ChevronRight className="size-4" />
+              </Link>
+            )}
+          </span>
+        </nav>
+      )}
     </>
   );
 }

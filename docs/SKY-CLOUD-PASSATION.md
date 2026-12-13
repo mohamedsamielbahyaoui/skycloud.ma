@@ -17,26 +17,24 @@ du compte de Hamza**. Son propre compte (« Default account ») héberge son sit
 - OpenNext (le vrai Next.js sur Workers), déjà configuré, voir **`docs/CLOUDFLARE.md`** :
   `wrangler.jsonc` (Worker `sky-cloud`), `open-next.config.ts`, scripts `cf:build` / `cf:preview` / `cf:deploy`,
   `src/lib/db.ts` (une connexion PostgreSQL par requête sur Workers, sinon erreurs 500).
-- Vérifié dans le moteur Cloudflare local avec une vraie base PostgreSQL : parcours complet 24/24
-  (`E2E_URL=http://localhost:8787 npm run test:e2e`), devis, formulaire caméras, images optimisées.
+- Base passée de PostgreSQL à D1 (SQLite), photos dans R2 : tests unitaires 40/40, build Next.js et build Workers OK.
+  Le test e2e navigateur (`tests/e2e/parcours.mjs`) reste à lancer : Playwright n'est pas installé dans le dépôt.
 - Le test unitaire `tests/demo-orders.test.ts` est instable (données aléatoires), sans lien avec Cloudflare.
 
 ## 🚀 Étapes de mise en ligne
 1. `npx wrangler whoami` : vérifier la connexion et que le compte de Hamza est visible.
    Publier **dans ce compte** : `account_id` dans `wrangler.jsonc` ou variable `CLOUDFLARE_ACCOUNT_ID`.
-2. **Base de données** (faire valider le choix avant d'agir) :
-   - **b) recommandé** : nouvelle base **Neon au nom de Hamza** (compte Neon gratuit avec hamzadouiri22@gmail.com),
-     pour ne plus dépendre de Vercel. Puis
-     `DATABASE_URL=… ADMIN_EMAIL=… ADMIN_PASSWORD=… npx tsx scripts/db-setup.ts`
-     (tables, catalogue de démo de 51 produits, compte admin).
-     Commandes fictives : back-office → Tableau de bord → « Générer des commandes fictives ».
-   - a) garder la base Neon actuelle, créée via Vercel (projet `douiri-info`, équipe `digitex4`, variable `DATABASE_URL`).
-3. Secrets du Worker : `DATABASE_URL` et `SESSION_SECRET` (32 caractères aléatoires min.) avec `npx wrangler secret put`.
+2. **Base de données : D1 + R2, comme Digitex** (dans le compte de Hamza) :
+   - `npx wrangler d1 create sky-cloud-db` puis mettre l'`database_id` dans `wrangler.jsonc` ;
+   - `npx wrangler r2 bucket create sky-cloud-media` ;
+   - `ADMIN_EMAIL=… ADMIN_PASSWORD=… npm run d1:init` puis `npx wrangler d1 execute sky-cloud-db --remote --file=.data/d1-init.sql`
+     (tables, catalogue de démo de 51 produits, compte admin). Détail : `docs/CLOUDFLARE.md`.
+3. Secret du Worker : `SESSION_SECRET` (32 caractères aléatoires min.) avec `npx wrangler secret put SESSION_SECRET`.
 4. `npm run cf:deploy`, puis vérifier `sky-cloud.<sous-domaine>.workers.dev` : accueil, /boutique, /devis,
    /devis-cameras, /admin. Lancer le test e2e contre cette adresse.
 5. **Vérifier le nom et le logo** : les réglages enregistrés dans le back-office (Paramètres) passent avant
    `config/store.overrides.json`. Si « Douiri Info » apparaît : Paramètres → Identité → nom « Sky Cloud »,
-   logos `/brand/logo.png` (clair) et `/brand/logo-blanc.png` (sombre).
+   logos `/brand/logo-v3.png (PC) et /brand/logo-compact-v3.png (téléphone)` (clair) et `/brand/logo-blanc-v3.png` (sombre).
 6. Donner à l'utilisateur : lien du site, lien /admin, e-mail admin, et le mot de passe admin généré
    (dans la conversation seulement, jamais dans le dépôt).
 
@@ -49,7 +47,7 @@ du compte de Hamza**. Son propre compte (« Default account ») héberge son sit
 - Livraison : Tamesna / Témara 20 DH, autres villes 40 DH, retrait gratuit en magasin. Paiement à la livraison.
   Aucune mention de retours.
 - Couleurs : bleu #1565C0, bleu nuit #0B1426, accroche cyan #00B8D4. Mode démo activé.
-- **Logo officiel** (nuage + « S », circuit) : `public/brand/logo.png`, `public/brand/logo-blanc.png`,
+- **Logo officiel** (nuage + « S », circuit) : `public/brand/logo-v3.png (PC) et /brand/logo-compact-v3.png (téléphone)`, `public/brand/logo-blanc-v3.png`,
   `public/brand/sky-cloud-logo.png` (carré), `src/app/icon.png`, `src/app/apple-icon.png`, `src/app/opengraph-image.png`.
 
 ## ✅ Fonctions déjà développées

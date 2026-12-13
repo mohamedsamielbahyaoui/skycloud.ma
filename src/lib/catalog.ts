@@ -1,6 +1,7 @@
 /** Lecture du catalogue depuis la base (mise en cache, invalidée par le back-office). */
 import { unstable_cache } from "next/cache";
 import { fromCents, getDb, type Query } from "./db";
+import { brandLogo } from "./brand-logos";
 import { promoActive, type Brand, type Category, type CategorySeo, type Product, type ProductExtra } from "./catalog-types";
 
 export * from "./catalog-types";
@@ -12,6 +13,7 @@ type ProductRow = {
   name: string;
   brand: string;
   brand_name: string | null;
+  brand_logo: string | null;
   category: string;
   price_cents: number;
   promo_cents: number | null;
@@ -25,10 +27,11 @@ type ProductRow = {
   featured: boolean;
   active: boolean;
   created_at: Date | string;
+  updated_at?: Date | string | null;
   extra: ProductExtra | null;
 };
 
-export const PRODUCT_SELECT = `SELECT p.*, b.name AS brand_name FROM products p LEFT JOIN brands b ON b.slug = p.brand`;
+export const PRODUCT_SELECT = `SELECT p.*, b.name AS brand_name, b.logo AS brand_logo FROM products p LEFT JOIN brands b ON b.slug = p.brand`;
 
 export function mapProduct(r: ProductRow): Product {
   return {
@@ -38,6 +41,7 @@ export function mapProduct(r: ProductRow): Product {
     name: r.name,
     brand: r.brand,
     brandName: r.brand_name ?? r.brand,
+    brandLogo: brandLogo(r.brand, r.brand_logo),
     category: r.category,
     price: fromCents(r.price_cents),
     promoPrice: r.promo_cents == null ? null : fromCents(r.promo_cents),
@@ -51,6 +55,7 @@ export function mapProduct(r: ProductRow): Product {
     featured: r.featured,
     active: r.active,
     createdAt: new Date(r.created_at).toISOString(),
+    updatedAt: r.updated_at && !Number.isNaN(new Date(r.updated_at).getTime()) ? new Date(r.updated_at).toISOString() : undefined,
     extra: r.extra ?? {},
   };
 }
@@ -102,13 +107,13 @@ export function categoryStats(products: Product[], slug: string) {
   return { count: list.length, minPrice: prices.length ? Math.min(...prices) : null };
 }
 
-/** Produits les plus vendus (commandes réelles non annulées). Vide tant qu'il n'y a pas assez de ventes. */
+/** Produits les plus vendus (commandes non annulées). Vide tant qu'il n'y a pas assez de ventes. */
 export const getPopularSlugs = unstable_cache(
   async (): Promise<string[]> => {
     const db = await getDb();
     const rows = await db.query<{ slug: string }>(
       `SELECT i.slug FROM order_items i JOIN orders o ON o.id = i.order_id
-       WHERE o.status <> 'annulee' AND NOT o.is_demo
+       WHERE o.status <> 'annulee'
        GROUP BY i.slug ORDER BY sum(i.qty) DESC, i.slug LIMIT 12`,
     );
     return rows.map((r) => r.slug);

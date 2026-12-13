@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { readInvite } from "@/app/admin/invite-actions";
 import { ROLE_HELP, ROLE_LABELS, type AdminRole } from "@/lib/auth";
 import { getStore } from "@/lib/store";

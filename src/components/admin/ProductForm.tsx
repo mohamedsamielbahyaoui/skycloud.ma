@@ -1,13 +1,14 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
-import { AlertCircle, ArrowLeft, ArrowRight, Copy, ImagePlus, Loader2, Plus, Sparkles, Star, Trash2, X } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowRight, Copy, ImagePlus, Loader2, Plus, Sparkles, Trash2, X } from "lucide-react";
 import { deleteProduct, duplicateProduct, saveProduct } from "@/app/admin/actions";
 import { CONDITIONS, WARRANTIES, missingInfo, type Category, type Product, type ProductExtra } from "@/lib/catalog-types";
 import { compressImage } from "./image-utils";
+import { GOOGLE_TITLE_MAX, productGoogleTitle } from "@/lib/seo-title";
 
 type Attr = { k: string; v: string };
 type Lang = "fr" | "ar" | "en";
@@ -37,7 +38,7 @@ function LangSwitch({ value, onChange, missing }: { value: Lang; onChange: (l: L
           className={`relative h-7 rounded-[8px] px-2.5 text-[11.5px] font-bold uppercase transition ${value === l ? "bg-white text-ink shadow-soft" : "text-muted hover:text-ink"}`}
         >
           {l}
-          {missing[l] && <span className="absolute right-1 top-1 size-1.5 rounded-full bg-amber-500" aria-label="à traduire" />}
+          {missing[l] && <span className="absolute right-1 top-1 size-1.5 rounded-full bg-accent" aria-label="à traduire" />}
         </button>
       ))}
     </span>
@@ -63,7 +64,7 @@ export function ProductForm({ product, categories, brands, siteName, domain }: {
     category: product?.category ?? categories[0]?.slug ?? "",
     price: product ? String(product.price) : "",
     promoPrice: product?.promoPrice != null ? String(product.promoPrice) : "",
-    stock: product ? String(product.stock) : "1",
+    stock: product ? String(product.stock) : "10",
     shortDescription: product?.shortDescription ?? "",
     description: product?.description ?? "",
     variantGroup: product?.variantGroup ?? "",
@@ -160,6 +161,7 @@ export function ProductForm({ product, categories, brands, siteName, domain }: {
       if (res.ok) router.push("/admin/produits?ok=enregistre");
       else {
         setError(res.error);
+        window.scrollTo({ top: 0, behavior: "smooth" });
         const flds = res.fields ?? {};
         setFields(flds);
         const first = Object.keys(flds)[0]?.split(".").pop();
@@ -194,8 +196,8 @@ export function ProductForm({ product, categories, brands, siteName, domain }: {
   const put = (k: string, v: string) => (k in f ? set(k as keyof typeof f, v as never) : setE(k as keyof ProductExtra, v));
 
   // Aperçu Google
-  const autoTitle = `${f.name || "Nom du produit"} | ${siteName}`;
-  const gTitle = x.seoTitle || autoTitle;
+  const autoTitle = productGoogleTitle(f.name || "Nom du produit", siteName);
+  const gTitle = productGoogleTitle(f.name || "Nom du produit", siteName, x.seoTitle);
   const gDesc = x.seoDescription || f.shortDescription || f.description.replace(/\s+/g, " ").slice(0, 160);
   const slugPreview =
     f.slug ||
@@ -211,7 +213,7 @@ export function ProductForm({ product, categories, brands, siteName, domain }: {
     prix: "Prix & stock",
     descriptions: (
       <>
-        Descriptions{(missingAr || missingEn || !f.shortDescription) && <span className="ms-1.5 inline-block size-1.5 rounded-full bg-amber-500 align-middle" />}
+        Descriptions{(missingAr || missingEn || !f.shortDescription) && <span className="ms-1.5 inline-block size-1.5 rounded-full bg-accent align-middle" />}
       </>
     ),
     caracteristiques: `Caractéristiques (${attrs.filter((a) => a.k && a.v).length})`,
@@ -222,15 +224,11 @@ export function ProductForm({ product, categories, brands, siteName, domain }: {
   const unit = "grid place-items-center rounded-e-btn border border-s-0 border-line bg-surface px-3 text-xs font-bold text-muted";
 
   return (
-    <form onSubmit={submit}>
+    <form onSubmit={submit} noValidate>
       {missing.length > 0 && (
-        <div className="mb-4 flex items-start gap-3 rounded-card bg-amber-50 p-4 text-amber-900 ring-1 ring-amber-200">
-          <Star className="mt-0.5 size-5 shrink-0" strokeWidth={1.8} />
-          <div>
-            <p className="text-sm font-bold">Fiche à compléter</p>
-            <p className="text-[13px]">{missing.join(" · ")}</p>
-          </div>
-        </div>
+        <p className="mb-4 rounded-card bg-white p-4 text-[13.5px] text-muted ring-1 ring-line">
+          <span className="font-semibold text-ink">Remarques</span> — Ajoutez : {missing.join(", ")}.
+        </p>
       )}
       {error && (
         <p className="mb-4 flex items-start gap-2 rounded-btn bg-red-50 p-3.5 text-sm font-medium text-danger" role="alert">
@@ -524,8 +522,8 @@ export function ProductForm({ product, categories, brands, siteName, domain }: {
               <p className="mt-1 line-clamp-1 text-[19px] leading-snug text-[#1a0dab]">{gTitle}</p>
               <p className="mt-0.5 line-clamp-2 text-[13.5px] text-ink/75">{gDesc || "Ajoutez une description courte pour donner envie de cliquer."}</p>
               <p className="mt-2 text-xs">
-                <span className={gTitle.length > 60 ? "text-amber-700" : "text-muted"}>Titre : {gTitle.length}/60</span>
-                <span className={`ms-4 ${gDesc.length > 160 ? "text-amber-700" : "text-muted"}`}>Description : {gDesc.length}/160</span>
+                <span className={gTitle.length > GOOGLE_TITLE_MAX ? "text-accent-ink" : "text-muted"}>Titre : {gTitle.length}/{GOOGLE_TITLE_MAX}</span>
+                <span className={`ms-4 ${gDesc.length > 160 ? "text-accent-ink" : "text-muted"}`}>Description : {gDesc.length}/160</span>
               </p>
             </div>
           </div>

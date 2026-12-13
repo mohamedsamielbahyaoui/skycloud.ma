@@ -6,20 +6,43 @@ import { formatPrice } from "@/lib/format";
 import { Breadcrumb } from "@/components/shop/Listing";
 
 /** Pages d'information : le texte se modifie dans le back-office (Paramètres → Textes légaux). */
-const PAGES: Record<string, { title: string; key: "livraison" | "retours" | "cgv" | "mentions" | "confidentialite" }> = {
-  livraison: { title: "Livraison et paiement", key: "livraison" },
-  retours: { title: "Retours et garanties", key: "retours" },
-  cgv: { title: "Conditions générales de vente", key: "cgv" },
-  "mentions-legales": { title: "Mentions légales", key: "mentions" },
-  confidentialite: { title: "Confidentialité", key: "confidentialite" },
+const PAGES: Record<string, { title: string; key: "livraison" | "retours" | "cgv" | "mentions" | "confidentialite"; description: (name: string) => string }> = {
+  livraison: {
+    title: "Livraison et paiement",
+    key: "livraison",
+    description: (n) => `Zones, délais et frais de livraison ${n} partout au Maroc. Paiement en espèces à la livraison, retrait gratuit en magasin.`,
+  },
+  cgv: {
+    title: "Conditions générales de vente",
+    key: "cgv",
+    description: (n) => `Conditions générales de vente ${n} : commande, prix en dirhams, livraison, paiement à la livraison et service après-vente.`,
+  },
+  "mentions-legales": {
+    title: "Mentions légales",
+    key: "mentions",
+    description: (n) => `Mentions légales du site ${n} : éditeur du site, contact et propriété des contenus.`,
+  },
+  confidentialite: {
+    title: "Confidentialité",
+    key: "confidentialite",
+    description: (n) => `Comment ${n} utilise et protège vos données personnelles lors d'une commande, d'une demande de devis ou d'un message.`,
+  },
 };
 
 type Props = { params: Promise<{ page: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const def = PAGES[(await params).page];
   const slug = (await params).page;
-  return def ? { title: def.title, alternates: { canonical: `/${slug}` } } : {};
+  const def = PAGES[slug];
+  if (!def) return {};
+  const store = await getStore();
+  return {
+    title: def.title,
+    description: def.description(store.identity.name),
+    alternates: { canonical: `/${slug}` },
+    // Pages légales : utiles aux clients, sans intérêt dans les résultats Google
+    robots: slug === "livraison" ? undefined : { index: false, follow: true },
+  };
 }
 
 /** Texte simple : une ligne courte suivie d'un paragraphe devient un intertitre. */

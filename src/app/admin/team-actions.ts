@@ -5,7 +5,7 @@ import { z } from "zod";
 import { requireAdmin, requireManager, requireOwner, ROLE_LABELS } from "@/lib/auth";
 import { audit } from "@/lib/audit";
 import { parseBool, parseCsv, parseNumber } from "@/lib/csv";
-import { getDb, toCents } from "@/lib/db";
+import { getDb, toCents, type Statement } from "@/lib/db";
 import { slugify } from "@/lib/format";
 import { hashPassword, verifyPassword } from "@/lib/password";
 
@@ -95,29 +95,29 @@ export async function importProducts(text: string): Promise<Result> {
 
   let created = 0;
   let updated = 0;
-  await db.tx(async (q) => {
-    for (const l of lines) {
-      const brand = l.brand ? slugify(l.brand) : "";
-      if (brand) await q(`INSERT INTO brands (slug, name) VALUES ($1,$2) ON CONFLICT (slug) DO NOTHING`, [brand, l.brand]);
-      if (l.isNew) {
-        await q(`INSERT INTO products (slug, sku, name, brand, category, price_cents, promo_cents, stock, active, featured) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`, [
-          l.slug, l.sku ?? "", l.name, brand, l.category, toCents(l.price!), typeof l.promo === "number" ? toCents(l.promo) : null, l.stock ?? 0, l.active ?? true, l.featured ?? false,
-        ]);
-        created++;
-      } else {
-        await q(
-          `UPDATE products SET name = coalesce($2, name), price_cents = coalesce($3, price_cents),
-             promo_cents = CASE WHEN $4::boolean THEN $5::int ELSE promo_cents END,
+  const statements: Statement[] = [];
+  for (const l of lines) {
+    const brand = l.brand ? slugify(l.brand) : "";
+    if (brand) statements.push({ text: `INSERT INTO brands (slug, name) VALUES ($1,$2) ON CONFLICT (slug) DO NOTHING`, params: [brand, l.brand] });
+    if (l.isNew) {
+      statements.push({
+        text: `INSERT INTO products (slug, sku, name, brand, category, price_cents, promo_cents, stock, active, featured) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+        params: [l.slug, l.sku ?? "", l.name, brand, l.category, toCents(l.price!), typeof l.promo === "number" ? toCents(l.promo) : null, l.stock ?? 0, l.active ?? true, l.featured ?? false],
+      });
+      created++;
+    } else {
+      statements.push({
+        text: `UPDATE products SET name = coalesce($2, name), price_cents = coalesce($3, price_cents),
+             promo_cents = CASE WHEN $4 THEN $5 ELSE promo_cents END,
              stock = coalesce($6, stock), active = coalesce($7, active), featured = coalesce($8, featured),
-             category = coalesce($9, category), updated_at = now()
+             category = coalesce($9, category), updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
            WHERE slug = $1`,
-          [l.slug, l.name ?? null, l.price === null ? null : toCents(l.price), l.promo !== undefined, typeof l.promo === "number" ? toCents(l.promo) : null, l.stock, l.active ?? null, l.featured ?? null, l.category ?? null],
-        );
-        updated++;
-      }
+        params: [l.slug, l.name ?? null, l.price === null ? null : toCents(l.price), l.promo !== undefined, typeof l.promo === "number" ? toCents(l.promo) : null, l.stock, l.active ?? null, l.featured ?? null, l.category ?? null],
+      });
+      updated++;
     }
-  });
-  revalidateTag("catalog");
+  }
+  await db.batch(statements);  revalidateTag("catalog");
   revalidatePath("/admin/produits");
   await audit("import.produits", `${updated} mis à jour, ${created} créé(s)`);
   return { ok: true, message: `${updated} produit${updated > 1 ? "s" : ""} mis à jour, ${created} créé${created > 1 ? "s" : ""}.` };

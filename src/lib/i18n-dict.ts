@@ -444,10 +444,6 @@ export const DICT: Record<string, { en: string; ar: string }> = {
     "en": "Confirm my order",
     "ar": "تأكيد طلبي"
   },
-  "Site de démonstration : cette commande sera enregistrée comme fictive. Elle ne sera ni préparée, ni livrée, et personne ne vous contactera.": {
-    "en": "Demo site: this order will be saved as a test. It will not be prepared or delivered, and nobody will contact you.",
-    "ar": "موقع تجريبي: سيُسجَّل هذا الطلب كطلب وهمي. لن يتم تحضيره ولا توصيله، ولن يتصل بك أحد."
-  },
   "Votre commande": {
     "en": "Your order",
     "ar": "طلبك"
@@ -784,9 +780,73 @@ export const DICT: Record<string, { en: string; ar: string }> = {
     "en": "Thank you, your order has been placed",
     "ar": "شكراً، تم تسجيل طلبك"
   },
-  "Commande fictive (site de démonstration) : elle ne sera ni préparée, ni livrée, et aucun message n'a été envoyé.": {
-    "en": "Test order (demo site): it will not be prepared or delivered, and no message has been sent.",
-    "ar": "طلب وهمي (موقع تجريبي): لن يتم تحضيره ولا توصيله، ولم تُرسل أي رسالة."
+  "Il sert à vous connecter et à recevoir la confirmation de vos commandes.": {
+    "en": "You use it to sign in and to receive your order confirmations.",
+    "ar": "يُستخدم لتسجيل الدخول ولتلقي تأكيد طلباتك."
+  },
+  "Pour vous appeler et vous livrer.": {
+    "en": "So we can call you and deliver your order.",
+    "ar": "للاتصال بك وتوصيل طلبك."
+  },
+  "E-mail (pour vous connecter)": {
+    "en": "Email (to sign in)",
+    "ar": "البريد الإلكتروني (لتسجيل الدخول)"
+  },
+  "Gardez le suivi de vos commandes": {
+    "en": "Keep track of your orders",
+    "ar": "تابع طلباتك دائماً"
+  },
+  "Sans compte, vos commandes ne restent visibles que pendant cette visite. Créez votre compte en quelques secondes : elles y seront rattachées, et vos coordonnées seront pré-remplies à votre prochaine commande.": {
+    "en": "Without an account, your orders are only visible during this visit. Create your account in a few seconds: they will be linked to it, and your details will be pre-filled for your next order.",
+    "ar": "بدون حساب، تبقى طلباتك ظاهرة خلال هذه الزيارة فقط. أنشئ حسابك في ثوانٍ: ستُربط به طلباتك وستُملأ بياناتك تلقائياً في طلبك القادم."
+  },
+  "J'ai déjà un compte": {
+    "en": "I already have an account",
+    "ar": "لدي حساب بالفعل"
+  },
+  "Aucune commande pendant cette visite": {
+    "en": "No orders during this visit",
+    "ar": "لا توجد طلبات خلال هذه الزيارة"
+  },
+  "Retrouvez toutes vos commandes dans votre compte.": {
+    "en": "Find all your orders in your account.",
+    "ar": "تجد جميع طلباتك في حسابك."
+  },
+  "Le lien « Voir ma commande » de l'e-mail de confirmation reste valable à tout moment.": {
+    "en": "The “View my order” link in the confirmation email works at any time.",
+    "ar": "رابط « عرض طلبي » في رسالة التأكيد صالح في أي وقت."
+  },
+  "Commandes de cette visite": {
+    "en": "Orders from this visit",
+    "ar": "طلبات هذه الزيارة"
+  },
+  "Vos commandes de cette visite": {
+    "en": "Your orders from this visit",
+    "ar": "طلباتك خلال هذه الزيارة"
+  },
+  "Voir toutes mes commandes": {
+    "en": "See all my orders",
+    "ar": "عرض كل طلباتي"
+  },
+  "Les commandes passées pendant cette visite. Toutes vos commandes sont aussi dans votre compte.": {
+    "en": "Orders placed during this visit. All your orders are also in your account.",
+    "ar": "الطلبات المسجلة خلال هذه الزيارة. كل طلباتك موجودة أيضاً في حسابك."
+  },
+  "Les commandes passées pendant cette visite, avec leur suivi.": {
+    "en": "Orders placed during this visit, with their tracking.",
+    "ar": "الطلبات المسجلة خلال هذه الزيارة مع تتبعها."
+  },
+  "Vos prochaines commandes apparaîtront ici.": {
+    "en": "Your next orders will appear here.",
+    "ar": "ستظهر طلباتك القادمة هنا."
+  },
+  "E-mail (facultatif)": {
+    "en": "Email (optional)",
+    "ar": "البريد الإلكتروني (اختياري)"
+  },
+  "Pour recevoir la confirmation de vos commandes par e-mail.": {
+    "en": "To receive your order confirmations by email.",
+    "ar": "لتلقي تأكيد طلباتك عبر البريد الإلكتروني."
   },
   "Et maintenant ?": {
     "en": "What happens next?",
@@ -967,6 +1027,10 @@ export const DICT: Record<string, { en: string; ar: string }> = {
   "Informatique, téléphonie et accessoires": {
     "en": "Computers, phones and accessories",
     "ar": "المعلوميات، الهواتف والإكسسوارات"
+  },
+  "Tous les jours": {
+    "en": "Every day",
+    "ar": "كل يوم"
   },
   "Lundi – Jeudi": {
     "en": "Monday – Thursday",
@@ -1196,6 +1260,10 @@ export const DICT: Record<string, { en: string; ar: string }> = {
     "en": "Condition:",
     "ar": "الحالة:"
   },
+  "Tous les produits {brand}": {
+    "en": "All {brand} products",
+    "ar": "جميع منتجات {brand}"
+  },
   "Prix sur demande": {
     "en": "Price on request",
     "ar": "السعر عند الطلب"
@@ -1351,6 +1419,18 @@ export const DICT: Record<string, { en: string; ar: string }> = {
   "facultatif": {
     "en": "optional",
     "ar": "اختياري"
+  },
+  "{n} rayons, {p} produits": {
+    "en": "{n} departments, {p} products",
+    "ar": "{n} أقسام، {p} منتجات"
+  },
+  "Écrire": {
+    "en": "Chat",
+    "ar": "راسلنا"
+  },
+  "Itinéraire Google Maps": {
+    "en": "Directions on Google Maps",
+    "ar": "الاتجاهات على خرائط Google"
   },
   "Suivez-nous": {
     "en": "Follow us",

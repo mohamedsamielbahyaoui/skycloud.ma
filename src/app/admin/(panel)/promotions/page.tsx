@@ -1,7 +1,7 @@
 import { requireManager } from "@/lib/auth";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { fetchCategories, fetchProducts, promoActive } from "@/lib/catalog";
 import { getDb } from "@/lib/db";
 import { formatPrice } from "@/lib/format";
@@ -19,7 +19,7 @@ export default async function PromotionsPage() {
     listPromos(db.query),
     fetchCategories(db.query),
     fetchProducts(db.query),
-    db.query<{ n: number }>(`SELECT count(*)::int AS n FROM orders WHERE promo_code IS NOT NULL AND status <> 'annulee'`),
+    db.query<{ n: number }>(`SELECT count(*) AS n FROM orders WHERE promo_code IS NOT NULL AND status <> 'annulee'`),
   ]);
   const sales = products.filter((p) => p.promoPrice != null && p.promoPrice < p.price);
   return (

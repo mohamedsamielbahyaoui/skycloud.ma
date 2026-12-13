@@ -32,13 +32,14 @@ export function promoActive(extra: ProductExtra | undefined, now = new Date()) {
 
 /** Éléments manquants d'une fiche (bandeau « Fiche à compléter »). */
 export function missingInfo(p: Pick<Product, "images" | "shortDescription" | "description" | "price" | "extra" | "attributes">) {
+  // Ce qu'il reste à ajouter sur la fiche (affiché « Ajoutez : … » dans le back-office)
   const out: string[] = [];
-  if (!p.images.length) out.push("Aucune photo");
-  if (!p.shortDescription.trim()) out.push("Description courte manquante");
-  if (!p.description.trim()) out.push("Description manquante");
-  if (!Object.keys(p.attributes).length) out.push("Caractéristiques manquantes");
-  if (!p.extra.warranty) out.push("Garantie non renseignée");
-  if (!p.extra.condition && !p.attributes["État"]) out.push("État non renseigné");
+  if (!p.images.length) out.push("des photos");
+  if (!p.shortDescription.trim()) out.push("une description courte");
+  if (!p.description.trim()) out.push("une description détaillée");
+  if (!Object.keys(p.attributes).length) out.push("des caractéristiques");
+  if (!p.extra.warranty) out.push("la garantie");
+  if (!p.extra.condition && !p.attributes["État"]) out.push("l'état (neuf ou occasion)");
   return out;
 }
 
@@ -49,6 +50,8 @@ export type Product = {
   name: string;
   brand: string; // slug de la marque
   brandName: string;
+  /** Logo de la marque (envoyé depuis le back-office ou livré avec le site), sinon null : le nom est affiché. */
+  brandLogo: string | null;
   category: string;
   price: number; // prix public en DH
   promoPrice: number | null;
@@ -62,6 +65,8 @@ export type Product = {
   featured: boolean;
   active: boolean;
   createdAt: string;
+  /** Dernière modification (plan du site : Google repasse plus vite sur les fiches changées). */
+  updatedAt?: string;
   extra: ProductExtra;
 };
 
@@ -79,7 +84,7 @@ export const discountPercent = (p: Pick<Product, "price" | "promoPrice">) =>
   p.promoPrice != null && p.promoPrice < p.price ? Math.round((1 - p.promoPrice / p.price) * 100) : 0;
 
 /** Version allégée pour les cartes produit (envoyée au navigateur). */
-export type ProductCardData = Pick<Product, "slug" | "name" | "brandName" | "price" | "promoPrice" | "stock" | "category"> & {
+export type ProductCardData = Pick<Product, "slug" | "name" | "brandName" | "brandLogo" | "price" | "promoPrice" | "stock" | "category"> & {
   image: string | null;
   hoverImage: string | null;
 };
@@ -88,6 +93,7 @@ export const toCard = (p: Product): ProductCardData => ({
   slug: p.slug,
   name: p.name,
   brandName: p.brandName,
+  brandLogo: p.brandLogo,
   price: p.price,
   promoPrice: p.promoPrice,
   stock: p.stock,

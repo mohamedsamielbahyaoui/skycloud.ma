@@ -6,7 +6,7 @@ import { Loader2, Trash2, Upload } from "lucide-react";
 import { saveBrandLogo } from "@/app/admin/actions";
 import { readAsDataUrl } from "./image-utils";
 
-export function BrandLogoRow({ slug, name, logo, uploaded }: { slug: string; name: string; logo: string | null; uploaded: boolean }) {
+export function BrandLogoRow({ slug, name, logo, uploaded, products }: { slug: string; name: string; logo: string | null; uploaded: boolean; products: number }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -23,13 +23,15 @@ export function BrandLogoRow({ slug, name, logo, uploaded }: { slug: string; nam
   }
   return (
     <li className="flex flex-wrap items-center gap-3 px-4 py-3 md:px-5">
-      <span className="grid h-14 w-28 shrink-0 place-items-center rounded-[12px] bg-surface px-3">
+      <span className="grid h-12 w-20 shrink-0 place-items-center rounded-[12px] bg-surface px-2.5 md:h-14 md:w-28 md:px-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {logo ? <img src={logo} alt="" className="max-h-8 max-w-full object-contain" /> : <span className="text-[11px] font-bold uppercase text-muted">{name}</span>}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[14.5px] font-semibold">{name}</span>
-        <span className="text-xs text-muted">{logo ? (uploaded ? "Logo envoyé" : "Logo fourni avec le site") : "Aucun logo : le nom est affiché"}</span>
+        <span className="text-xs text-muted">
+          {products} produit{products > 1 ? "s" : ""} · {logo ? (uploaded ? "Logo envoyé" : "Logo officiel") : "Sans logo : le nom est affiché"}
+        </span>
         {error && <span className="block text-xs text-danger">{error}</span>}
       </span>
       <label className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-btn bg-surface px-3 text-[13px] font-semibold transition hover:bg-line">

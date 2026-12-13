@@ -20,7 +20,6 @@ export default async function StudioPage() {
     { group: "Pages", label: "Nouveautés", href: "/boutique?tri=nouveautes" },
     { group: "Pages", label: "Petits prix", href: budget },
     { group: "Pages", label: "Magasin et contact", href: "/contact" },
-    ...(store.home.faq?.length ? [{ group: "Pages", label: "Questions fréquentes", href: "/faq" }] : []),
     ...cats.map((c) => ({ group: "Rayons", label: c.name, href: `/categorie/${c.slug}` })),
     ...brands.filter((b) => products.some((p) => p.brand === b.slug)).map((b) => ({ group: "Marques", label: b.name, href: `/boutique?marque=${b.slug}` })),
   ];
@@ -33,7 +32,7 @@ export default async function StudioPage() {
         live={live}
         draftInfo={draft ? { savedAt: draft.savedAt, by: draft.by } : null}
         versions={versions}
-        defaults={{ title: store.identity.tagline, text: store.home.messages[0] ?? "", image: store.home.scenes?.hero || "/brand/scenes/hero.webp", budget: formatPrice(store.home.budgetMax) }}
+        defaults={{ title: store.identity.tagline, text: store.home.messages[0] ?? "", image: store.home.scenes?.hero || "/brand/scenes/slide-produits.webp", budget: formatPrice(store.home.budgetMax) }}
         presets={presets}
         autoMenu={autoMenu}
       />

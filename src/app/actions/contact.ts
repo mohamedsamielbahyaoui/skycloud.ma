@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { clientIp } from "@/lib/client-ip";
 import { z } from "zod";
 import { getDb } from "@/lib/db";
 import { normalizePhone } from "@/lib/validation";
@@ -29,10 +30,10 @@ export async function sendMessage(_p: State, form: FormData): Promise<State> {
     return { error: parsed.error.issues[0].message, fields };
   }
   const h = await headers();
-  const ip = (h.get("x-forwarded-for") ?? "").split(",")[0].trim() || h.get("x-real-ip") || "";
+  const ip = clientIp(h);
   const db = await getDb();
   if (ip) {
-    const [{ n }] = await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM messages WHERE ip = $1 AND created_at > now() - interval '1 hour'`, [ip]);
+    const [{ n }] = await db.query<{ n: number }>(`SELECT count(*) AS n FROM messages WHERE ip = $1 AND created_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-1 hour')`, [ip]);
     if (n >= 5) return { error: "Vous avez déjà envoyé plusieurs messages. Merci de patienter ou de nous appeler." };
   }
   const m = parsed.data;

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { AlertCircle, Check, Copy, ExternalLink, ImagePlus, Loader2, RefreshCw, Search, Trash2, X } from "lucide-react";
@@ -147,11 +147,11 @@ export function MediaLibrary({ items }: { items: MediaItem[] }) {
       </div>
 
       {filter === "libres" && freeUploaded.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-btn bg-amber-50 p-3 text-sm text-amber-900">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-btn bg-accent-soft p-3 text-sm text-accent-ink">
           <span>
             <b>{freeUploaded.length}</b> photo{freeUploaded.length > 1 ? "s envoyées ne servent" : " envoyée ne sert"} nulle part.
           </span>
-          <button type="button" disabled={pending} onClick={() => remove(freeUploaded.map((m) => m.url))} className="inline-flex items-center gap-1.5 rounded-btn bg-white px-3 py-2 text-[13px] font-semibold text-danger ring-1 ring-amber-200 transition hover:bg-red-50">
+          <button type="button" disabled={pending} onClick={() => remove(freeUploaded.map((m) => m.url))} className="inline-flex items-center gap-1.5 rounded-btn bg-white px-3 py-2 text-[13px] font-semibold text-danger ring-1 ring-accent/15 transition hover:bg-red-50">
             <Trash2 className="size-4" /> Tout supprimer
           </button>
         </div>
@@ -166,7 +166,7 @@ export function MediaLibrary({ items }: { items: MediaItem[] }) {
               <button type="button" onClick={() => setOpen(m.url)} className="group block w-full overflow-hidden rounded-card bg-white text-start ring-1 ring-line transition hover:-translate-y-0.5 hover:shadow-pop hover:ring-accent">
                 <span className="relative block aspect-square bg-white">
                   <Image src={m.url} alt="" fill sizes="(min-width:1280px) 200px, (min-width:640px) 30vw, 45vw" className="object-contain p-3 transition duration-300 group-hover:scale-[1.03]" />
-                  {m.uses.length === 0 && <span className="absolute start-2 top-2 rounded-full bg-amber-100 px-2 py-0.5 text-[10.5px] font-bold text-amber-900">Non utilisée</span>}
+                  {m.uses.length === 0 && <span className="absolute start-2 top-2 rounded-full bg-accent-soft px-2 py-0.5 text-[10.5px] font-bold text-accent-ink">Non utilisée</span>}
                 </span>
                 <span className="block border-t border-line px-3 py-2.5">
                   <span className="line-clamp-1 text-[12.5px] font-semibold">{m.uses[0]?.label ?? "Photo envoyée"}</span>
@@ -223,7 +223,7 @@ export function MediaLibrary({ items }: { items: MediaItem[] }) {
                   ))}
                 </ul>
               ) : (
-                <p className="mt-2 rounded-[10px] bg-amber-50 px-3 py-2 text-[13px] text-amber-900">Utilisable dans le Studio de l&apos;accueil, ou à supprimer.</p>
+                <p className="mt-2 rounded-[10px] bg-accent-soft px-3 py-2 text-[13px] text-accent-ink">Utilisable dans le Studio de l&apos;accueil, ou à supprimer.</p>
               )}
 
               <div className="mt-5 flex items-center gap-2 rounded-[10px] bg-surface p-1.5 ps-3">

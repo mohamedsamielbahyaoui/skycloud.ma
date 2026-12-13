@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Plus } from "lucide-react";
 import { priceLabel } from "@/lib/format";
@@ -22,8 +22,9 @@ export function HeroSpots({ spots, width, height }: { spots: HeroSpot[]; width: 
     const place = () => {
       const { width: cw, height: ch } = el.getBoundingClientRect();
       const desktop = window.matchMedia("(min-width: 768px)").matches;
-      // mêmes réglages que l'image dans HeroShowcase
-      const box = desktop ? { top: 0, h: ch, px: 1, py: 0.7 } : { top: ch * 0.38, h: ch * 0.62, px: 0.76, py: 1 };
+      // mêmes réglages que l'image dans HeroSlider (object-[80%_100%] puis md:object-[100%_70%]) ;
+      // le calque des points occupe exactement le cadre de l'image
+      const box = desktop ? { top: 0, h: ch, px: 1, py: 0.7 } : { top: 0, h: ch, px: 0.8, py: 1 };
       const scale = Math.max(cw / width, box.h / height);
       const ox = (cw - width * scale) * box.px;
       const oy = box.top + (box.h - height * scale) * box.py;

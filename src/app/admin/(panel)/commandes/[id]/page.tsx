@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { notFound } from "next/navigation";
 import { ArrowLeft, MapPin, Phone, Printer, StickyNote } from "lucide-react";
 import { getDb } from "@/lib/db";
 import { getOrder } from "@/lib/orders";
 import { formatDate, formatPrice, telLink, whatsappUrl } from "@/lib/format";
 import { WhatsAppIcon } from "@/components/Icon";
-import { Card, DemoTag, StatusBadge } from "@/components/admin/ui";
+import { Card, StatusBadge } from "@/components/admin/ui";
 import { OrderStatusControl } from "@/components/admin/OrderStatusControl";
 import { OrderMoney, OrderNote } from "@/components/admin/OrderTools";
 
@@ -28,7 +28,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="tabular flex flex-wrap items-center gap-3 text-2xl font-extrabold md:text-[28px]">
-            Commande {order.number} <StatusBadge status={order.status} /> {order.isDemo && <DemoTag />}
+            Commande {order.number} <StatusBadge status={order.status} />
           </h1>
           <p className="mt-1 text-sm text-muted">Passée le {formatDate(order.createdAt)}</p>
         </div>
@@ -37,8 +37,6 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
         </a>
       </div>
 
-      {order.isDemo && <p className="mb-5 rounded-btn bg-highlight-soft px-4 py-3 text-sm font-medium">Commande fictive passée sur le site de démonstration : ne pas préparer ni expédier.</p>}
-
       <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
         <div className="space-y-5">
           <Card className="p-5 print:hidden">
@@ -46,7 +44,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
             <OrderStatusControl id={order.id} status={order.status} />
           </Card>
           <Card className="p-5">
-            <OrderMoney id={order.id} status={order.status} paidAt={order.paidAt} returnedAt={order.returnedAt} isDemo={order.isDemo} />
+            <OrderMoney id={order.id} status={order.status} paidAt={order.paidAt} returnedAt={order.returnedAt} />
           </Card>
           <Card>
             <h2 className="border-b border-line px-5 py-4 font-extrabold">Articles</h2>
@@ -108,16 +106,14 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
               <StickyNote className="mt-0.5 size-4 shrink-0 text-muted" /> {order.note}
             </p>
           )}
-          {!order.isDemo && (
-            <div className="mt-4 grid grid-cols-2 gap-2 print:hidden">
-              <a href={telLink(order.phone)} className="flex h-10 items-center justify-center gap-2 rounded-btn bg-ink text-[13px] font-semibold text-white transition hover:bg-accent">
-                <Phone className="size-4" /> Appeler
-              </a>
-              <a href={whatsappUrl(wa, `Bonjour ${order.customerName}, nous confirmons votre commande ${order.number} (${formatPrice(order.total)}).`)} target="_blank" rel="noopener" className="flex h-10 items-center justify-center gap-2 rounded-btn bg-[#0D7A3E] text-[13px] font-semibold text-white transition hover:bg-[#0A6534]">
-                <WhatsAppIcon className="size-4" /> WhatsApp
-              </a>
-            </div>
-          )}
+          <div className="mt-4 grid grid-cols-2 gap-2 print:hidden">
+            <a href={telLink(order.phone)} className="flex h-10 items-center justify-center gap-2 rounded-btn bg-ink text-[13px] font-semibold text-white transition hover:bg-accent">
+              <Phone className="size-4" /> Appeler
+            </a>
+            <a href={whatsappUrl(wa, `Bonjour ${order.customerName}, nous confirmons votre commande ${order.number} (${formatPrice(order.total)}).`)} target="_blank" rel="noopener" className="flex h-10 items-center justify-center gap-2 rounded-btn bg-[#0D7A3E] text-[13px] font-semibold text-white transition hover:bg-[#0A6534]">
+              <WhatsAppIcon className="size-4" /> WhatsApp
+            </a>
+          </div>
           <div className="mt-5 border-t border-line pt-4">
             <OrderNote id={order.id} note={order.adminNote} />
           </div>

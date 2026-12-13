@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { AlertCircle, Check, Loader2 } from "lucide-react";
 import { loginCustomerAction, registerCustomerAction, requestDeletionAction, updateProfileAction } from "@/app/actions/account";
 import { useT } from "@/lib/i18n-client";
+import { lastCheckoutDetails, sessionOrderTokens } from "@/lib/session-orders";
 
 const lab = "mb-1.5 block text-[13.5px] font-semibold";
 function Alert({ state }: { state: { error?: string; ok?: string } | undefined }) {
@@ -24,9 +25,16 @@ function Alert({ state }: { state: { error?: string; ok?: string } | undefined }
 }
 
 /** Connexion et création de compte dans une même carte, avec deux onglets. */
-export function AuthCard({ next }: { next?: string }) {
+export function AuthCard({ next, initialTab = "login" }: { next?: string; initialTab?: "login" | "register" }) {
   const t = useT();
-  const [tab, setTab] = useState<"login" | "register">("login");
+  const [tab, setTab] = useState<"login" | "register">(initialTab);
+  // Commandes passées sans compte pendant la visite (rattachées au compte) et coordonnées de la dernière commande
+  const [orders, setOrders] = useState("");
+  const [prefill, setPrefill] = useState<{ name?: string; phone?: string; email?: string } | null>(null);
+  useEffect(() => {
+    setOrders(sessionOrderTokens().join(","));
+    setPrefill(lastCheckoutDetails());
+  }, []);
   const [login, loginAction, loginPending] = useActionState(loginCustomerAction, undefined);
   const [reg, regAction, regPending] = useActionState(registerCustomerAction, undefined);
   return (
@@ -39,13 +47,14 @@ export function AuthCard({ next }: { next?: string }) {
         ))}
       </div>
       {tab === "login" ? (
-        <form action={loginAction} className="mt-5 grid gap-3.5">
+        <form action={loginAction} className="mt-5 grid gap-3.5" key={`l-${prefill ? 1 : 0}`}>
           <input type="hidden" name="next" value={next ?? ""} />
+          <input type="hidden" name="orders" value={orders} />
           <div>
-            <label htmlFor="l-phone" className={lab}>
-              {t("Téléphone")}
+            <label htmlFor="l-email" className={lab}>
+              {t("E-mail")}
             </label>
-            <input id="l-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required defaultValue={login?.values?.phone} placeholder="06 12 34 56 78" className="field" />
+            <input id="l-email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} dir="ltr" required defaultValue={login?.values?.email ?? prefill?.email} placeholder="nom@gmail.com" className="field" />
           </div>
           <div>
             <label htmlFor="l-pass" className={lab}>
@@ -59,19 +68,28 @@ export function AuthCard({ next }: { next?: string }) {
           </button>
         </form>
       ) : (
-        <form action={regAction} className="mt-5 grid gap-3.5">
+        <form action={regAction} className="mt-5 grid gap-3.5" key={`r-${prefill ? 1 : 0}`}>
           <input type="hidden" name="next" value={next ?? ""} />
+          <input type="hidden" name="orders" value={orders} />
           <div>
             <label htmlFor="r-name" className={lab}>
               {t("Nom et prénom")}
             </label>
-            <input id="r-name" name="name" autoComplete="name" required defaultValue={reg?.values?.name} className="field" />
+            <input id="r-name" name="name" autoComplete="name" required defaultValue={reg?.values?.name ?? prefill?.name} className="field" />
+          </div>
+          <div>
+            <label htmlFor="r-email" className={lab}>
+              {t("E-mail")}
+            </label>
+            <input id="r-email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} dir="ltr" required defaultValue={reg?.values?.email ?? prefill?.email} placeholder="nom@gmail.com" className="field" />
+            <p className="mt-1 text-[12px] text-muted">{t("Il sert à vous connecter et à recevoir la confirmation de vos commandes.")}</p>
           </div>
           <div>
             <label htmlFor="r-phone" className={lab}>
               {t("Téléphone")}
             </label>
-            <input id="r-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required defaultValue={reg?.values?.phone} placeholder="06 12 34 56 78" className="field" />
+            <input id="r-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required defaultValue={reg?.values?.phone ?? prefill?.phone} placeholder="06 12 34 56 78" className="field" />
+            <p className="mt-1 text-[12px] text-muted">{t("Pour vous appeler et vous livrer.")}</p>
           </div>
           <div>
             <label htmlFor="r-pass" className={lab}>
@@ -90,7 +108,7 @@ export function AuthCard({ next }: { next?: string }) {
   );
 }
 
-export function ProfileForm({ customer }: { customer: { name: string; phone: string; city: string; address: string; marketingOptin?: boolean } }) {
+export function ProfileForm({ customer }: { customer: { name: string; phone: string; email?: string; city: string; address: string; marketingOptin?: boolean } }) {
   const t = useT();
   const [state, action, pending] = useActionState(updateProfileAction, undefined);
   return (
@@ -107,6 +125,12 @@ export function ProfileForm({ customer }: { customer: { name: string; phone: str
             {t("Téléphone")}
           </label>
           <input id="p-phone" value={customer.phone} readOnly dir="ltr" className="field bg-surface text-muted" />
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="p-email" className={lab}>
+            {t("E-mail (pour vous connecter)")}
+          </label>
+          <input id="p-email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} dir="ltr" required defaultValue={customer.email ?? ""} placeholder="nom@gmail.com" className="field" />
         </div>
         <div>
           <label htmlFor="p-city" className={lab}>

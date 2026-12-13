@@ -1,6 +1,5 @@
 {
-  "demoMode": true,
-  "domain": "douiri-info.vercel.app",
+  "domain": "skycloud.ma",
   "quotes": {
     "validityDays": 15,
     "discounts": [
@@ -19,8 +18,9 @@
       "name": "Sky Cloud",
       "shortName": "Sky Cloud",
       "tagline": "Matériel informatique à Tamesna",
-      "logoLight": "/brand/logo.png",
-      "logoDark": "/brand/logo-blanc.png"
+      "logoLight": "/brand/logo-v3.png",
+      "logoCompact": "/brand/logo-v3.png",
+      "logoDark": "/brand/logo-blanc-v3.png"
     },
     "theme": {
       "accent": "#1565C0",
@@ -30,20 +30,23 @@
     "contact": {
       "phone": "06 72 49 22 86",
       "whatsapp": "212672492286",
-      "email": "",
+      "email": "hamzadouiri22@gmail.com",
       "address": "Magasin 11, Amal 1 phase 3, Imm. 9, Tamesna 12150",
-      "mapsUrl": "https://maps.app.goo.gl/aMr8hwta8rw7hLSc7",
+      "mapsUrl": "https://maps.app.goo.gl/P5Ew4bRfocPXCfcP8",
       "mapsQuery": "33.8281536,-6.9130086",
-      "hours": [],
+      "mapsPlace": "Douiri Info, MAGAZINE 11, Amal 1 phase 3 IMM 9, Tamesna 12150",
+      "hours": [{ "days": "Tous les jours", "time": "08h00 – 22h00" }],
       "social": {
         "instagram": "https://www.instagram.com/douiri.info/"
       }
     },
     "seo": {
       "title": "Sky Cloud — Matériel informatique à Tamesna",
-      "description": "Ordinateurs, accessoires informatiques et high-tech à Tamesna. Prix en dirhams, paiement à la livraison partout au Maroc, retrait gratuit en magasin."
+      "description": "Caméras de surveillance, Wi-Fi, disques durs, TV et accessoires à Tamesna, près de Rabat et Témara. Prix en dirhams, paiement à la livraison partout au Maroc.",
+      "areaServed": ["Tamesna", "Témara", "Rabat"]
     },
     "commerce": {
+      "notifyEmail": "hamzadouiri22@gmail.com",
       "cashOnDelivery": true,
       "storePickup": true,
       "shippingZones": [
@@ -67,7 +70,7 @@
       "reviews": {
         "rating": 4,
         "count": 6,
-        "url": "https://maps.app.goo.gl/aMr8hwta8rw7hLSc7",
+        "url": "https://maps.app.goo.gl/P5Ew4bRfocPXCfcP8",
         "items": [
           {
             "author": "Sali Benbarek",

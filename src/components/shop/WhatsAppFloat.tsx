@@ -19,7 +19,8 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener"
       aria-label={t("Nous écrire sur WhatsApp")}
-      className={`fixed bottom-[calc(86px+env(safe-area-inset-bottom))] end-4 z-30 size-12 place-items-center rounded-full bg-[#0D7A3E] text-white shadow-pop transition-colors hover:bg-[#0A6534] md:bottom-6 md:end-6 md:grid md:size-[52px] ${noTabBar ? "grid" : "hidden"}`}
+      /* En bas de l'écran ; remonte seulement quand la barre d'achat flottante de la fiche produit est affichée */
+      className={`fixed bottom-[calc(6px+env(safe-area-inset-bottom))] end-4 z-30 transition-[bottom,background-color] duration-300 [[data-buybar]_&]:bottom-[calc(86px+env(safe-area-inset-bottom))] size-11 place-items-center rounded-full bg-[#0D7A3E] text-white shadow-pop hover:bg-[#0A6534] md:bottom-6 md:end-6 md:grid md:size-[52px] ${noTabBar ? "grid" : "hidden"}`}
     >
       <WhatsAppIcon className="size-[26px]" />
     </a>

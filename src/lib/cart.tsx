@@ -5,6 +5,7 @@
  * le serveur recalcule tout depuis la base au moment de la commande.
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { MAX_QTY_PER_LINE } from "./order-limits";
 
 export type CartLine = { slug: string; name: string; price: number; image: string | null; qty: number; stock?: number };
 export type CartFresh = { slug: string; name: string; price: number; image: string | null; stock: number; available: boolean };
@@ -26,7 +27,7 @@ type CartCtx = {
 
 const KEY = "cart:v2";
 const Ctx = createContext<CartCtx | null>(null);
-const clamp = (n: number, max = 99) => Math.max(1, Math.min(max, Math.floor(n) || 1));
+const clamp = (n: number, max = MAX_QTY_PER_LINE) => Math.max(1, Math.min(max, Math.floor(n) || 1));
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([]);
@@ -67,7 +68,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       subtotal: lines.reduce((a, l) => a + l.qty * l.price, 0),
       add(line, qty = 1) {
         const cur = ref.current;
-        const max = line.stock && line.stock > 0 ? Math.min(99, line.stock) : 99;
+        const max = line.stock && line.stock > 0 ? Math.min(MAX_QTY_PER_LINE, line.stock) : MAX_QTY_PER_LINE;
         const existing = cur.find((l) => l.slug === line.slug);
         persist(
           existing
@@ -78,7 +79,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         setOpen(true);
       },
       setQty: (slug, qty) =>
-        persist(ref.current.map((l) => (l.slug === slug ? { ...l, qty: clamp(qty, l.stock && l.stock > 0 ? Math.min(99, l.stock) : 99) } : l))),
+        persist(ref.current.map((l) => (l.slug === slug ? { ...l, qty: clamp(qty, l.stock && l.stock > 0 ? Math.min(MAX_QTY_PER_LINE, l.stock) : MAX_QTY_PER_LINE) } : l))),
       remove: (slug) => persist(ref.current.filter((l) => l.slug !== slug)),
       clear: () => persist([]),
       sync(fresh) {
@@ -91,7 +92,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
             removed.push(l.name);
             continue;
           }
-          next.push({ slug: l.slug, name: f.name, price: f.price, image: f.image, stock: f.stock, qty: clamp(l.qty, Math.min(99, f.stock)) });
+          next.push({ slug: l.slug, name: f.name, price: f.price, image: f.image, stock: f.stock, qty: clamp(l.qty, Math.min(MAX_QTY_PER_LINE, f.stock)) });
         }
         if (JSON.stringify(next) !== JSON.stringify(ref.current)) persist(next);
         return removed;

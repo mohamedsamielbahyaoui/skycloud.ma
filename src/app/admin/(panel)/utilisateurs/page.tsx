@@ -14,7 +14,7 @@ export default async function UsersPage() {
   const db = await getDb();
   const [users, invites] = await Promise.all([
     db.query<{ id: number; email: string; role: AdminRole; created_at: Date; last_login_at: Date | null; totp_enabled: boolean }>(`SELECT id, email, role, created_at, last_login_at, totp_enabled FROM admin_users ORDER BY id`),
-    db.query<{ email: string; role: AdminRole; expires_at: Date; created_by: string }>(`SELECT email, role, expires_at, created_by FROM admin_invites WHERE used_at IS NULL AND expires_at > now() ORDER BY created_at DESC`),
+    db.query<{ email: string; role: AdminRole; expires_at: Date; created_by: string }>(`SELECT email, role, expires_at, created_by FROM admin_invites WHERE used_at IS NULL AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') ORDER BY created_at DESC`),
   ]);
   return (
     <>
@@ -29,7 +29,7 @@ export default async function UsersPage() {
                   {u.totp_enabled ? (
                     <span className="ms-1 rounded bg-emerald-50 px-1.5 py-px text-[11px] font-semibold text-success">2FA</span>
                   ) : (
-                    <span className="ms-1 rounded bg-amber-50 px-1.5 py-px text-[11px] font-semibold text-amber-800">sans 2FA</span>
+                    <span className="ms-1 rounded bg-accent-soft px-1.5 py-px text-[11px] font-semibold text-accent-ink">sans 2FA</span>
                   )}
                 </p>
                 <p className="text-[13px] text-muted">

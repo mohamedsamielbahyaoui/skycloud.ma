@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { getDb } from "@/lib/db";
 import { delta, periodOf, salesStats, spark } from "@/lib/analytics";
 import { formatPrice } from "@/lib/format";
-import { isDemoMode } from "@/lib/store";
 import { STATUS_LABELS, ORDER_STATUSES } from "@/lib/order-status";
 import { Card, PageHeader } from "@/components/admin/ui";
 import { HBars, Heatmap, PeriodTabs, SegmentedBar, StatTile, STATUS_COLORS, VBars } from "@/components/admin/charts";
@@ -14,7 +13,7 @@ export const metadata: Metadata = { title: "Statistiques" };
 export default async function StatsPage({ searchParams }: { searchParams: Promise<{ periode?: string }> }) {
   await requireManager();
   const days = periodOf((await searchParams).periode);
-  const s = await salesStats((await getDb()).query, days, { includeDemo: isDemoMode() });
+  const s = await salesStats((await getDb()).query, days);
   const versus = `vs ${days} j précédents`;
   const per = s.granularity === "week" ? "par semaine" : "par jour";
   const box = "p-5 md:p-6";

@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { openPglite, type Db } from "@/lib/db";
+import { openLocalDb, type Db } from "@/lib/db";
 import { setupDatabase } from "@/lib/db-setup";
 import { createOrder, getOrder, OrderError, setOrderStatus } from "@/lib/orders";
 import { checkoutSchema } from "@/lib/validation";
@@ -8,7 +8,7 @@ const zones = [
   { id: "local", name: "Rabat", fee: 30, freeAbove: null, delay: "" },
   { id: "maroc", name: "Maroc", fee: 50, freeAbove: 1000, delay: "" },
 ];
-const ctx = { zones, demoMode: true };
+const ctx = { zones };
 const base = { acceptCgv: true as const, name: "Client Test", phone: "06 12 34 56 78", city: "Rabat", address: "12 rue de l'Exemple", zoneId: "local" };
 const order = (items: { slug: string; qty: number }[], extra = {}) => checkoutSchema.parse({ ...base, ...extra, items });
 
@@ -26,7 +26,7 @@ const FIXTURES: [string, number, number][] = [
 ];
 
 beforeAll(async () => {
-  db = await openPglite();
+  db = await openLocalDb();
   await setupDatabase(db, { quiet: true });
   await db.query(`INSERT INTO categories (slug, name) VALUES ('t-rayon', 'Rayon de test')`);
   for (const [slug, price, stock] of FIXTURES) {
@@ -36,7 +36,7 @@ beforeAll(async () => {
 
 describe("commandes", () => {
   it("prépare la base (tables et produits de test)", async () => {
-    const [{ n }] = await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM products WHERE category = 't-rayon'`);
+    const [{ n }] = await db.query<{ n: number }>(`SELECT count(*) AS n FROM products WHERE category = 't-rayon'`);
     expect(n).toBe(FIXTURES.length);
   });
 
@@ -48,7 +48,9 @@ describe("commandes", () => {
     expect(o.total).toBe(988);
     expect(o.phone).toBe("0612345678");
     expect(o.number).toMatch(/^C\d{4}-\d{5}$/);
-    expect(o.isDemo).toBe(true);
+    // Colonne historique is_demo : toujours à 0 (valeur par défaut)
+    const [{ is_demo }] = await db.query<{ is_demo: boolean }>(`SELECT is_demo FROM orders WHERE id = $1`, [o.id]);
+    expect(is_demo).toBe(false);
     expect(o.status).toBe("nouvelle");
     expect(await stock("t-casque")).toBe(before - 2);
   });
@@ -83,11 +85,11 @@ describe("commandes", () => {
   it("refuse une commande au-delà du stock et n'enregistre rien", async () => {
     await db.query(`UPDATE products SET stock = 1 WHERE slug = 't-chargeur'`);
     const jbl = await stock("t-casque");
-    const [{ n: before }] = await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM orders`);
+    const [{ n: before }] = await db.query<{ n: number }>(`SELECT count(*) AS n FROM orders`);
     await expect(
       createOrder(db, order([{ slug: "t-casque", qty: 1 }, { slug: "t-chargeur", qty: 2 }]), ctx),
     ).rejects.toMatchObject({ code: "stock" });
-    const [{ n: after }] = await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM orders`);
+    const [{ n: after }] = await db.query<{ n: number }>(`SELECT count(*) AS n FROM orders`);
     expect(after).toBe(before);
     expect(await stock("t-casque")).toBe(jbl); // transaction annulée en entier
     expect(await stock("t-chargeur")).toBe(1);

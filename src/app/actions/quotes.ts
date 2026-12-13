@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { clientIp } from "@/lib/client-ip";
 import { z } from "zod";
 import { storeConfig } from "@config/store.config";
 import { effectivePrice, getCatalog } from "@/lib/catalog";
@@ -31,9 +32,8 @@ const phoneField = z
   .min(1, "Indiquez votre numéro de téléphone.")
   .refine((v) => normalizePhone(v) !== null, "Numéro de téléphone marocain invalide (ex. 06 12 34 56 78).");
 
-async function clientIp() {
-  const h = await headers();
-  return (h.get("x-forwarded-for") ?? "").split(",")[0].trim() || h.get("x-real-ip") || "";
+async function visitorIp() {
+  return clientIp(await headers());
 }
 function issues(e: z.ZodError) {
   const fields: Fields = {};
@@ -44,7 +44,7 @@ function issues(e: z.ZodError) {
 async function recent(ip: string, subjectLike: string) {
   if (!ip) return 0;
   const db = await getDb();
-  const [{ n }] = await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM messages WHERE ip = $1 AND subject LIKE $2 AND created_at > now() - interval '1 hour'`, [ip, subjectLike]);
+  const [{ n }] = await db.query<{ n: number }>(`SELECT count(*) AS n FROM messages WHERE ip = $1 AND subject LIKE $2 AND created_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-1 hour')`, [ip, subjectLike]);
   return n;
 }
 
@@ -84,7 +84,7 @@ export async function createQuote(items: { slug: string; qty: number }[], form: 
   });
   if (!lines.length) return { error: "Votre panier est vide : ajoutez des produits pour obtenir un devis." };
 
-  const ip = await clientIp();
+  const ip = await visitorIp();
   if ((await recent(ip, "Devis DV-%")) >= 10) return { error: "Vous avez déjà demandé plusieurs devis. Merci de patienter ou de nous appeler." };
 
   const subtotal = Math.round(lines.reduce((a, l) => a + l.total, 0) * 100) / 100;
@@ -142,7 +142,7 @@ export async function requestCameraQuote(_p: FormState, form: FormData): Promise
     location: v("location"), install: v("install"), options: form.getAll("options").map(String), body: v("body"),
   });
   if (!parsed.success) return issues(parsed.error);
-  const ip = await clientIp();
+  const ip = await visitorIp();
   if ((await recent(ip, "Devis caméras%")) >= 5) return { error: "Vous avez déjà envoyé plusieurs demandes. Merci de patienter ou de nous appeler." };
   const m = parsed.data;
   const body = [

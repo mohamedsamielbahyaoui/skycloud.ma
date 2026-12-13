@@ -2,8 +2,7 @@
 import { useT } from "@/lib/i18n-client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from "@/components/PlainLink";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { normalize } from "@/lib/catalog-filter";
@@ -13,10 +12,24 @@ export type SearchItem = { slug: string; name: string; brand: string; category: 
   sku?: string; price: number; image: string | null };
 type Shortcut = { href: string; label: string };
 
+// Liste des produits pour les suggestions : chargée une seule fois, au premier usage de la recherche
+// (avant, elle était recopiée dans chaque page ; voir src/app/search-index.json/route.ts)
+let indexPromise: Promise<SearchItem[]> | null = null;
+function loadIndex() {
+  indexPromise ??= fetch("/search-index.json")
+    .then((r) => (r.ok ? (r.json() as Promise<SearchItem[]>) : []))
+    .catch(() => {
+      indexPromise = null; // nouvel essai au prochain usage
+      return [];
+    });
+  return indexPromise;
+}
+
 /** Recherche avec suggestions instantanées (clavier : ↑ ↓ Entrée Échap). */
-export function SearchBox({ index, shortcuts, className = "", inputId }: { index: SearchItem[]; shortcuts: Shortcut[]; className?: string; inputId?: string }) {
+export function SearchBox({ shortcuts, className = "", inputId }: { shortcuts: Shortcut[]; className?: string; inputId?: string }) {
   const t = useT();
-  const router = useRouter();
+  const [index, setIndex] = useState<SearchItem[]>([]);
+  const wantIndex = () => void loadIndex().then(setIndex);
   const autoId = useId();
   const id = inputId ?? autoId;
   const [q, setQ] = useState("");
@@ -51,7 +64,7 @@ export function SearchBox({ index, shortcuts, className = "", inputId }: { index
   function go(href: string) {
     setOpen(false);
     (document.activeElement as HTMLElement | null)?.blur();
-    router.push(href);
+    window.location.assign(href);
   }
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -86,10 +99,14 @@ export function SearchBox({ index, shortcuts, className = "", inputId }: { index
           className="h-full min-w-0 flex-1 bg-transparent px-3 text-[15px] outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
           onChange={(e) => {
             setQ(e.target.value);
+            wantIndex();
             setOpen(true);
             setActive(-1);
           }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => {
+            wantIndex();
+            setOpen(true);
+          }}
           onKeyDown={onKey}
           role="combobox"
           aria-expanded={open}

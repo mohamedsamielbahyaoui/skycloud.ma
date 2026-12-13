@@ -1,10 +1,10 @@
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { STATUS_LABELS, type OrderStatus } from "@/lib/order-status";
 
 export function PageHeader({ title, subtitle, children }: { title: string; subtitle?: string; children?: React.ReactNode }) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-      <div>
+      <div className="min-w-[260px] flex-1">
         <h1 className="text-2xl font-extrabold tracking-[-0.02em] md:text-[28px]">{title}</h1>
         {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
       </div>
@@ -18,7 +18,7 @@ export function Card({ children, className = "" }: { children: React.ReactNode; 
 }
 
 const STATUS_STYLE: Record<OrderStatus, string> = {
-  nouvelle: "bg-amber-100 text-amber-900",
+  nouvelle: "bg-accent-soft text-accent-ink",
   confirmee: "bg-blue-100 text-blue-900",
   expediee: "bg-violet-100 text-violet-900",
   livree: "bg-emerald-100 text-emerald-900",
@@ -27,10 +27,6 @@ const STATUS_STYLE: Record<OrderStatus, string> = {
 
 export function StatusBadge({ status }: { status: OrderStatus }) {
   return <span className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[11.5px] font-bold ${STATUS_STYLE[status]}`}>{STATUS_LABELS[status]}</span>;
-}
-
-export function DemoTag() {
-  return <span className="rounded bg-highlight px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-on-highlight">Fictive</span>;
 }
 
 export function ButtonLink({ href, children, variant = "primary" }: { href: string; children: React.ReactNode; variant?: "primary" | "ghost" }) {

@@ -12,7 +12,7 @@ export function priceLabel(value: number) {
   return value > 0 ? formatPrice(value) : "Prix sur demande";
 }
 
-/** Lien WhatsApp. Sans numéro configuré (démo), WhatsApp laisse l'utilisateur choisir un contact. */
+/** Lien WhatsApp. Sans numéro configuré, WhatsApp laisse l'utilisateur choisir un contact. */
 export function whatsappUrl(number: string, message: string) {
   const text = encodeURIComponent(message);
   return number ? `https://wa.me/${number}?text=${text}` : `https://wa.me/?text=${text}`;

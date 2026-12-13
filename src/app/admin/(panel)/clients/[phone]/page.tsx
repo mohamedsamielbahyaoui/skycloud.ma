@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { notFound } from "next/navigation";
 import { ArrowLeft, MapPin, Phone } from "lucide-react";
 import { requireManager } from "@/lib/auth";
@@ -7,7 +7,7 @@ import { getDb } from "@/lib/db";
 import { listOrders } from "@/lib/orders";
 import { formatDate, formatPrice, telLink, whatsappUrl } from "@/lib/format";
 import { WhatsAppIcon } from "@/components/Icon";
-import { Card, DemoTag, StatusBadge } from "@/components/admin/ui";
+import { Card, StatusBadge } from "@/components/admin/ui";
 import { Kpi } from "@/components/admin/charts";
 import { DeleteAccountButton } from "@/components/admin/ClientActions";
 
@@ -65,7 +65,7 @@ export default async function ClientPage({ params }: { params: Promise<{ phone: 
                   <Link href={`/admin/commandes/${o.id}`} className="flex items-center gap-3 px-5 py-3.5 transition hover:bg-surface">
                     <div className="min-w-0 flex-1">
                       <p className="flex items-center gap-2 text-sm font-semibold">
-                        <span className="tabular">{o.number}</span> {o.isDemo && <DemoTag />}
+                        <span className="tabular">{o.number}</span>
                       </p>
                       <p className="text-xs text-muted">
                         {formatDate(o.createdAt)} · {o.itemCount} article{o.itemCount > 1 ? "s" : ""}

@@ -2,8 +2,7 @@
 
 import { useT } from "@/lib/i18n-client";
 import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from "@/components/PlainLink";
 import { useEffect, useRef, useState, useTransition } from "react";
 import {
   AlertCircle,
@@ -25,11 +24,13 @@ import { shippingFee } from "@/lib/shipping";
 import { useStore } from "../StoreProvider";
 import { Price } from "../Price";
 import { RemovedNotice, useCartSync } from "./CartPage";
+import { rememberSessionOrder } from "@/lib/session-orders";
 
 const SAVED_KEY = "checkout:v1";
 type Saved = {
   name?: string;
   phone?: string;
+  email?: string;
   city?: string;
   address?: string;
   zoneId?: string;
@@ -105,11 +106,9 @@ function Field({
 /** Commande sur un seul écran : coordonnées et livraison à gauche, récapitulatif et confirmation à droite. */
 export function CheckoutForm({ account }: { account: Saved | null }) {
   const t = useT();
-  const router = useRouter();
   const { ready, lines, subtotal, count, clear } = useCart();
   const {
     shippingZones,
-    demoMode,
     cashOnDelivery,
     storePickup,
     address: storeAddress,
@@ -140,7 +139,7 @@ export function CheckoutForm({ account }: { account: Saved | null }) {
     try {
       const local = JSON.parse(localStorage.getItem(SAVED_KEY) ?? "{}") as Saved;
       // Client connecté : ses informations de compte passent avant celles gardées sur l'appareil
-      const s: Saved = account ? { ...local, name: account.name, phone: account.phone, city: account.city || local.city, address: account.address || local.address } : local;
+      const s: Saved = account ? { ...local, name: account.name, phone: account.phone, email: account.email || local.email, city: account.city || local.city, address: account.address || local.address } : local;
       setSaved(s);
       if (s.zoneId && shippingZones.some((z) => z.id === s.zoneId))
         setZoneId(s.zoneId);
@@ -197,6 +196,7 @@ export function CheckoutForm({ account }: { account: Saved | null }) {
         res = await placeOrder({
           name: v("name"),
           phone: v("phone"),
+          email: v("email"),
           city: v("city"),
           address: v("address"),
           note: v("note"),
@@ -217,19 +217,21 @@ export function CheckoutForm({ account }: { account: Saved | null }) {
       }
       if (res.ok) {
         setDone(true);
+        rememberSessionOrder(res.token); // suivi pendant la visite, même sans compte
         try {
           localStorage.setItem(
             SAVED_KEY,
             JSON.stringify({
               name: v("name"),
               phone: v("phone"),
+              email: v("email"),
               city: v("city"),
               address: v("address"),
               zoneId,
             } satisfies Saved),
           );
         } catch {}
-        router.push(`/commande/confirmation/${res.token}`);
+        window.location.assign(`/commande/confirmation/${res.token}`);
         setTimeout(clear, 800);
         return;
       }
@@ -376,15 +378,6 @@ export function CheckoutForm({ account }: { account: Saved | null }) {
       )}
       <div className="space-y-4">
         <RemovedNotice names={removed} />
-        {demoMode && (
-          <p
-            className="flex items-start gap-2.5 rounded-card bg-highlight-soft p-4 text-sm font-medium"
-            role="note"
-          >
-            <AlertCircle className="mt-0.5 size-4 shrink-0" />
-            {t("Site de démonstration : cette commande sera enregistrée comme fictive. Elle ne sera ni préparée, ni livrée, et personne ne vous contactera.")}
-          </p>
-        )}
 
         {/* Mobile : récapitulatif repliable en tête de page */}
         <section className="rounded-card bg-white shadow-soft lg:hidden">
@@ -450,10 +443,25 @@ export function CheckoutForm({ account }: { account: Saved | null }) {
                 required
               />
             </Field>
+            <div className="sm:col-span-2">
+              <Field label={t("E-mail (facultatif)")} name="email" error={errors.email}>
+                <input
+                  {...input("email")}
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  dir="ltr"
+                  placeholder="nom@gmail.com"
+                />
+              </Field>
+            </div>
           </div>
           <p className="mt-2.5 text-[12.5px] text-muted">
             Nous vous appelons à ce numéro pour confirmer la commande avant
-            l&apos;expédition.
+            l&apos;expédition. Avec votre e-mail, vous recevez aussi le
+            récapitulatif de la commande.
           </p>
         </Card>
 

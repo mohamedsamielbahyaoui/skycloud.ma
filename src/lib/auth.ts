@@ -2,6 +2,7 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getDb } from "./db";
+import { clientIp } from "./client-ip";
 import { verifyPassword } from "./password";
 import { audit } from "./audit";
 import { read2fa, readSession, SESSION_COOKIE, SESSION_DAYS, sign2fa, signSession, TWOFA_COOKIE } from "./session-token";
@@ -64,10 +65,10 @@ export async function login(email: string, password: string): Promise<{ ok: true
   const key = email.toLowerCase();
   // Deux compteurs : par compte (5 essais) et par connexion (20 essais, quel que soit le compte visé)
   const h = await headers();
-  const ip = (h.get("x-forwarded-for") ?? "").split(",")[0].trim() || h.get("x-real-ip") || "";
+  const ip = clientIp(h);
   const ipKey = ip ? `login:ip:${ip}` : "";
   const rows = await db.query<{ key: string; n: number }>(
-    `SELECT key, count(*)::int AS n FROM login_attempts WHERE key = ANY($1::text[]) AND at > now() - interval '${WINDOW_MIN} minutes' GROUP BY key`,
+    `SELECT key, count(*) AS n FROM login_attempts WHERE key IN (SELECT value FROM json_each($1)) AND at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-${WINDOW_MIN} minutes') GROUP BY key`,
     [[key, ipKey].filter(Boolean)],
   );
   const n = rows.find((r) => r.key === key)?.n ?? 0;
@@ -77,16 +78,16 @@ export async function login(email: string, password: string): Promise<{ ok: true
   // Vérifie toujours un hachage, même si le compte n'existe pas (temps de réponse constant)
   const valid = await verifyPassword(password, user?.password_hash ?? "scrypt$00$00");
   if (!user || !valid) {
-    await db.query(`INSERT INTO login_attempts (key) SELECT unnest($1::text[])`, [[key, ipKey].filter(Boolean)]);
+    await db.query(`INSERT INTO login_attempts (key) SELECT value FROM json_each($1)`, [[key, ipKey].filter(Boolean)]);
     return { ok: false, error: "E-mail ou mot de passe incorrect." };
   }
-  await db.query(`DELETE FROM login_attempts WHERE key = $1 OR at < now() - interval '1 day'`, [key]);
+  await db.query(`DELETE FROM login_attempts WHERE key = $1 OR at < strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-1 day')`, [key]);
   // Double authentification : mot de passe correct, on attend encore le code de l'application (5 minutes)
   if (user.totp_enabled) {
     (await cookies()).set(TWOFA_COOKIE, await sign2fa(user.id), { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/admin", maxAge: 300 });
     return { ok: false, error: "", twoFactor: true };
   }
-  await db.query(`UPDATE admin_users SET last_login_at = now() WHERE id = $1`, [user.id]);
+  await db.query(`UPDATE admin_users SET last_login_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = $1`, [user.id]);
   await audit("connexion", "", ip ? `Adresse ${ip}` : "", db.query, { id: user.id, email: user.email });
   await openAdminSession(user);
   return { ok: true };
@@ -98,7 +99,7 @@ export async function loginSecondFactor(code: string): Promise<{ ok: true } | { 
   if (!id) return { ok: false, error: "Session expirée : reconnectez-vous.", expired: true };
   const db = await getDb();
   const k = `2fa:${id}`;
-  const [{ n }] = await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM login_attempts WHERE key = $1 AND at > now() - interval '${WINDOW_MIN} minutes'`, [k]);
+  const [{ n }] = await db.query<{ n: number }>(`SELECT count(*) AS n FROM login_attempts WHERE key = $1 AND at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-${WINDOW_MIN} minutes')`, [k]);
   if (n >= MAX_ATTEMPTS) return { ok: false, error: `Trop de codes incorrects. Réessayez dans ${WINDOW_MIN} minutes.` };
   const [user] = await db.query<{ id: number; email: string; totp_secret: string | null }>(`SELECT id, email, totp_secret FROM admin_users WHERE id = $1 AND totp_enabled`, [id]);
   const secret = openSecret(user?.totp_secret ?? null);
@@ -107,9 +108,9 @@ export async function loginSecondFactor(code: string): Promise<{ ok: true } | { 
     return { ok: false, error: "Code incorrect. Saisissez le code à 6 chiffres affiché dans votre application." };
   }
   await db.query(`DELETE FROM login_attempts WHERE key = $1`, [k]);
-  await db.query(`UPDATE admin_users SET last_login_at = now() WHERE id = $1`, [user.id]);
+  await db.query(`UPDATE admin_users SET last_login_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = $1`, [user.id]);
   const h = await headers();
-  const ip = (h.get("x-forwarded-for") ?? "").split(",")[0].trim();
+  const ip = clientIp(h);
   await audit("connexion", "", `double authentification${ip ? ` · adresse ${ip}` : ""}`, db.query, { id: user.id, email: user.email });
   await openAdminSession(user);
   return { ok: true };

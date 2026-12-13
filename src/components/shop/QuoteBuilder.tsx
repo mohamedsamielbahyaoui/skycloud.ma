@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/PlainLink";
 import { useState, useTransition } from "react";
 import { ArrowLeft, FileText, Loader2, Printer, ShoppingBag } from "lucide-react";
 import { createQuote, type Quote } from "@/app/actions/quotes";

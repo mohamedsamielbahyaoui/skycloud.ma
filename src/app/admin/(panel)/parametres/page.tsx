@@ -8,13 +8,13 @@ export const metadata: Metadata = { title: "Paramètres" };
 
 export default async function SettingsPage() {
   await requireOwner();
-  const { demoMode, currency, domain, ...settings } = await getStore();
+  const { currency, domain, ...settings } = await getStore();
   void currency;
   void domain;
   return (
     <>
       <PageHeader title="Paramètres du magasin" subtitle="Logo, couleurs, coordonnées, livraison et textes : tout se règle ici, sans toucher au code." />
-      <SettingsForm settings={settings} demoMode={demoMode} />
+      <SettingsForm settings={settings} />
     </>
   );
 }
