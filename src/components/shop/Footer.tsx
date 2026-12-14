@@ -98,6 +98,12 @@ export async function Footer({ store }: { store: Store }) {
           <p>
             © {new Date().getFullYear()} {identity.name} — {t("Prix en dirhams marocains, toutes taxes comprises.")}
           </p>
+          <p>
+            {t("Site réalisé par")}{" "}
+            <a href="https://digitex.ma" target="_blank" rel="noopener" className="font-semibold text-white/70 hover:text-white">
+              Digitex
+            </a>
+          </p>
         </div>
       </div>
     </footer>

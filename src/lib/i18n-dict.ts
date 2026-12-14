@@ -260,6 +260,10 @@ export const DICT: Record<string, { en: string; ar: string }> = {
     "en": "Cash on delivery",
     "ar": "الدفع عند الاستلام"
   },
+  "Site réalisé par": {
+    "en": "Website by",
+    "ar": "تصميم الموقع:"
+  },
   "Partout au Maroc": {
     "en": "Everywhere in Morocco",
     "ar": "في كل أنحاء المغرب"
